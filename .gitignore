@@ -5,3 +5,4 @@ __pycache__/
 data/raw/
 # trained models stay on the Modal volume rl-autoscaler-results; the result JSONs are committed
 results/ppo/*.zip
+results/ppo-hpa/*.zip

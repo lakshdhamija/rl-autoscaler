@@ -22,6 +22,8 @@ class ClusterConfig:
     late_penalty: float = 0.01          # cost per request not served in the minute it arrived
     window: int = 10                    # minutes of past load in the observation
     yesterday_window: int = 10          # minutes of yesterday's load from this time on (0 = off); needs a 2-day trace
+    lastweek_window: int = 0            # minutes of last week's load from this time on (0 = off); needs history_days = 7
+    history_days: int = 1               # days at the start of the trace that are history only (1 or 7)
 
 
 class AutoscaleEnv(gym.Env):
@@ -32,8 +34,8 @@ class AutoscaleEnv(gym.Env):
     minute they arrive count as late and wait in the queue.
 
     traffic: a 1-D array of requests per minute, or a function rng -> array that builds
-    a new trace on every reset. Minute 0 of a trace is taken as midnight. When
-    yesterday_window > 0 the first day of the trace is history only: the agent acts on the rest.
+    a new trace on every reset. Minute 0 of a trace is taken as midnight. When the agent sees
+    yesterday or last week, the first history_days days are history only: the agent acts on the rest.
     """
 
     metadata = {"render_modes": []}
@@ -46,7 +48,10 @@ class AutoscaleEnv(gym.Env):
         # so 0 = remove 5, 5 = no change, 10 = add 5.
         self.action_space = gym.spaces.Discrete(2 * c.max_step + 1)
         # What the agent sees: 25 numbers by default, built in _obs() below.
-        self.observation_space = gym.spaces.Box(-1.0, np.inf, shape=(c.window + c.yesterday_window + 5,), dtype=np.float32)
+        if c.lastweek_window and c.history_days < 7:
+            raise ValueError("lastweek_window > 0 needs history_days = 7")
+        size = c.window + c.yesterday_window + c.lastweek_window + 5
+        self.observation_space = gym.spaces.Box(-1.0, np.inf, shape=(size,), dtype=np.float32)
 
     def reset(self, *, seed=None, options=None):
         """Start a new episode (one traffic trace, usually one day). Returns the first observation."""
@@ -54,9 +59,10 @@ class AutoscaleEnv(gym.Env):
         c = self.config
         trace = self.traffic(self.np_random) if callable(self.traffic) else self.traffic
         self.load = np.asarray(trace, dtype=np.float64)  # requests arriving in each minute
-        self.t = 1440 if c.yesterday_window else 0  # current minute; day 1 is history when yesterday is observed
+        # current minute; the history days come first when the agent sees yesterday or last week
+        self.t = 1440 * c.history_days if (c.yesterday_window or c.lastweek_window) else 0
         if len(self.load) <= self.t:
-            raise ValueError("with yesterday_window > 0 the trace needs yesterday plus at least one minute")
+            raise ValueError("the trace needs its history days plus at least one minute")
         # Start with just enough servers for the last load seen.
         last = self.load[max(self.t - 1, 0)]
         self.running = int(np.clip(math.ceil(last / c.capacity_per_server), c.min_servers, c.max_servers))
@@ -119,9 +125,12 @@ class AutoscaleEnv(gym.Env):
         angle = 2 * math.pi * (self.t % 1440) / 1440
         y = self.t - 1440
         yesterday = self.load[y:y + c.yesterday_window] if c.yesterday_window else []
+        w = self.t - 7 * 1440
+        lastweek = self.load[w:w + c.lastweek_window] if c.lastweek_window else []
         return np.array(
             [*(np.array(self.history) / full),     # 10 numbers: load in each of the last 10 minutes
              *(np.asarray(yesterday) / full),      # 10 numbers: load yesterday from this time on (repeating bursts)
+             *(np.asarray(lastweek) / full),       # lastweek_window numbers: load last week from this time on
              self.running / c.max_servers,         # servers serving now
              len(self.booting) / c.max_servers,    # servers still booting
              self.backlog / full,                  # requests waiting in the queue

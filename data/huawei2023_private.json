@@ -1,0 +1,45 @@
+{
+  "source": "Huawei Cloud traces 2023, https://github.com/sir-lab/data-release",
+  "license": "CC BY 4.0",
+  "citation": "Joosen et al., How Does It Function? Characterizing Long-term Trends in Production Serverless Workloads, ACM SoCC 2023",
+  "content": "Requests per minute per function, 33 consecutive days (trace days 28-60), Huawei Private Cloud: all availability zones, minute 0 = day 1 00:00",
+  "selection": "traffic on all 33 days, mean >= 500 requests/minute, coefficient of variation >= 0.15, < 5% zero minutes, every day's 99th percentile within 0.05x-5x of the function's median day, near-duplicate functions (correlation > 0.95) removed",
+  "train_apps": [
+    "pri-104",
+    "pri-131",
+    "pri-132",
+    "pri-146",
+    "pri-147",
+    "pri-155",
+    "pri-160",
+    "pri-164",
+    "pri-165",
+    "pri-183",
+    "pri-190",
+    "pri-33",
+    "pri-34",
+    "pri-39",
+    "pri-42",
+    "pri-67",
+    "pri-72",
+    "pri-87"
+  ],
+  "test_apps": [
+    "pri-100",
+    "pri-133",
+    "pri-194",
+    "pri-27",
+    "pri-28",
+    "pri-40",
+    "pri-60",
+    "pri-86"
+  ],
+  "train_days": [
+    1,
+    26
+  ],
+  "test_days": [
+    27,
+    33
+  ]
+}

@@ -1,0 +1,5266 @@
+[
+ {
+  "scenario": "normal",
+  "panel": "azure/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 41200.07142857143,
+    "late_pct": 0.4481546534342804,
+    "dropped_pct": 0.048572507586319764
+   },
+   {
+    "cost_per_day": 34220.19642857143,
+    "late_pct": 0.6785233221641734,
+    "dropped_pct": 0.07363408824779147
+   },
+   {
+    "cost_per_day": 28915.14285714286,
+    "late_pct": 0.8600476516045057,
+    "dropped_pct": 0.11299490395122097
+   },
+   {
+    "cost_per_day": 24987.178571428572,
+    "late_pct": 1.088808931985194,
+    "dropped_pct": 0.15641794425750236
+   },
+   {
+    "cost_per_day": 22023.75,
+    "late_pct": 1.5073894826770198,
+    "dropped_pct": 0.20909627533927921
+   },
+   {
+    "cost_per_day": 19650.23214285714,
+    "late_pct": 2.401711039250807,
+    "dropped_pct": 0.2584566934102469
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 20540.160714285714,
+    "late_pct": 1.62995874871833,
+    "dropped_pct": 0.15535240239940815
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 20992.10714285714,
+    "late_pct": 1.7696523521449756,
+    "dropped_pct": 0.16503291044783483
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 20827.48214285714,
+    "late_pct": 1.4218945913319807,
+    "dropped_pct": 0.1518014635253159
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 21282.428571428572,
+    "late_pct": 1.284504163377432,
+    "dropped_pct": 0.14401026160425298
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21644.875,
+    "late_pct": 1.3846937040164375,
+    "dropped_pct": 0.15491195246869274
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 21041.10714285714,
+    "late_pct": 1.4332678663062162,
+    "dropped_pct": 0.14092980837945587
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 20831.10714285714,
+    "late_pct": 1.5602814155651197,
+    "dropped_pct": 0.14619135271226033
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 20951.625,
+    "late_pct": 1.4560548203279287,
+    "dropped_pct": 0.17682213244697514
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 23473.196428571428,
+    "late_pct": 1.0929559051276594,
+    "dropped_pct": 0.12779696166597818
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 23082.285714285714,
+    "late_pct": 1.1053116836620338,
+    "dropped_pct": 0.11399097739047138
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 23439.48214285714,
+    "late_pct": 1.0692316497639833,
+    "dropped_pct": 0.11326466678111245
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 25339.178571428572,
+    "late_pct": 0.8259358427761653,
+    "dropped_pct": 0.10730268084949435
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 26114.089285714286,
+    "late_pct": 0.724068904463713,
+    "dropped_pct": 0.08038766811311811
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 27476.839285714286,
+    "late_pct": 0.7268176934326394,
+    "dropped_pct": 0.08563870995336684
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 26854.303571428572,
+    "late_pct": 0.6959084480577777,
+    "dropped_pct": 0.07457029972747177
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 20958.589285714286,
+    "late_pct": 1.5484691675046085,
+    "dropped_pct": 0.17846300293495346
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 20817.589285714286,
+    "late_pct": 1.827139473284936,
+    "dropped_pct": 0.19894296306478754
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 20742.875,
+    "late_pct": 1.6175050346608462,
+    "dropped_pct": 0.18111654868520413
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 21353.60714285714,
+    "late_pct": 1.2951064302715514,
+    "dropped_pct": 0.14720999132942375
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 20828.89285714286,
+    "late_pct": 1.4945096272811784,
+    "dropped_pct": 0.17080175634587585
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 21386.785714285714,
+    "late_pct": 1.423302464830764,
+    "dropped_pct": 0.15761390650977636
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 21992.73214285714,
+    "late_pct": 1.2616879623669686,
+    "dropped_pct": 0.13523559515301609
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21703.571428571428,
+    "late_pct": 1.3141627845206796,
+    "dropped_pct": 0.14241488123474522
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 21768.660714285714,
+    "late_pct": 1.3589168689825173,
+    "dropped_pct": 0.13221043003394706
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 23258.660714285714,
+    "late_pct": 1.0723891212063377,
+    "dropped_pct": 0.12819986570044542
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 23984.85714285714,
+    "late_pct": 1.1035266880336014,
+    "dropped_pct": 0.12646147109761294
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 23908.51785714286,
+    "late_pct": 1.0107644432442735,
+    "dropped_pct": 0.11323016931130708
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 27455.23214285714,
+    "late_pct": 0.6723768521298935,
+    "dropped_pct": 0.08588228083707128
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 26665.375,
+    "late_pct": 0.7398058400443971,
+    "dropped_pct": 0.07640538200600903
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 27799.196428571428,
+    "late_pct": 0.9094670368147206,
+    "dropped_pct": 0.1091319392104928
+   }
+  }
+ },
+ {
+  "scenario": "normal",
+  "panel": "azure/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 33851.94285714286,
+    "late_pct": 2.0952181384382307,
+    "dropped_pct": 0.19462989757921148
+   },
+   {
+    "cost_per_day": 28152.542857142857,
+    "late_pct": 3.1002106677846664,
+    "dropped_pct": 0.34900222347988874
+   },
+   {
+    "cost_per_day": 23759.342857142856,
+    "late_pct": 4.09677668128979,
+    "dropped_pct": 0.5502021838225877
+   },
+   {
+    "cost_per_day": 20554.02857142857,
+    "late_pct": 5.559294332138273,
+    "dropped_pct": 0.7594525737700883
+   },
+   {
+    "cost_per_day": 18099.8,
+    "late_pct": 8.286774173794917,
+    "dropped_pct": 0.966859142861311
+   },
+   {
+    "cost_per_day": 16195.2,
+    "late_pct": 14.210804764330799,
+    "dropped_pct": 1.208693289701189
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 17657.657142857144,
+    "late_pct": 10.947686450843928,
+    "dropped_pct": 0.7734071704801995
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 17624.14285714286,
+    "late_pct": 10.619012529745069,
+    "dropped_pct": 0.9101467414162695
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 17942.14285714286,
+    "late_pct": 9.585531143254224,
+    "dropped_pct": 0.7683069883407814
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 18848.82857142857,
+    "late_pct": 6.591088234424841,
+    "dropped_pct": 0.36154735683528527
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 18090.4,
+    "late_pct": 7.641676348926292,
+    "dropped_pct": 0.4049545340016681
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 19066.0,
+    "late_pct": 9.075656496743129,
+    "dropped_pct": 0.7353722639374966
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 19126.22857142857,
+    "late_pct": 8.728702434793403,
+    "dropped_pct": 0.5163880119124826
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 19596.97142857143,
+    "late_pct": 8.818988103949328,
+    "dropped_pct": 0.5733951414079111
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 20687.114285714284,
+    "late_pct": 5.4621142443565,
+    "dropped_pct": 0.5685314240480417
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 20043.77142857143,
+    "late_pct": 5.857082637007178,
+    "dropped_pct": 0.5678097916182643
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 22367.6,
+    "late_pct": 5.718328464444036,
+    "dropped_pct": 0.4200502667917343
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 22021.485714285714,
+    "late_pct": 4.166316250972934,
+    "dropped_pct": 0.48258921216256395
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 21874.82857142857,
+    "late_pct": 3.5406052839249162,
+    "dropped_pct": 0.25346286197069995
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 21760.6,
+    "late_pct": 3.8974921181964532,
+    "dropped_pct": 0.32957653584189617
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 22417.285714285714,
+    "late_pct": 3.5329440660217792,
+    "dropped_pct": 0.302866677442931
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 17706.17142857143,
+    "late_pct": 10.586242557182967,
+    "dropped_pct": 0.8728651941276819
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 17577.2,
+    "late_pct": 11.570756197209978,
+    "dropped_pct": 1.0239790069372674
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 18900.885714285716,
+    "late_pct": 10.74564598260901,
+    "dropped_pct": 0.8288975969096268
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 18316.314285714285,
+    "late_pct": 6.959148539579157,
+    "dropped_pct": 0.37286370798643914
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 17975.457142857143,
+    "late_pct": 8.560296671408743,
+    "dropped_pct": 0.6468848067475436
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 17980.2,
+    "late_pct": 8.489974242149879,
+    "dropped_pct": 0.7846564454058044
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 19286.257142857143,
+    "late_pct": 5.399535921627272,
+    "dropped_pct": 0.46841424969759904
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 19100.371428571427,
+    "late_pct": 7.031666053069933,
+    "dropped_pct": 0.4208383027263011
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 19150.342857142856,
+    "late_pct": 8.200808274194374,
+    "dropped_pct": 0.6165370543647813
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 20841.628571428573,
+    "late_pct": 4.5521591398088885,
+    "dropped_pct": 0.35248905325016355
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 20824.8,
+    "late_pct": 5.442415076327421,
+    "dropped_pct": 0.5486642492267744
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 20544.742857142857,
+    "late_pct": 4.98464972060819,
+    "dropped_pct": 0.32397245122554474
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 23126.685714285715,
+    "late_pct": 3.2204103105929276,
+    "dropped_pct": 0.2827276897876916
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 21911.914285714287,
+    "late_pct": 3.370522601237524,
+    "dropped_pct": 0.24235793501178102
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 23212.742857142857,
+    "late_pct": 3.697399474172766,
+    "dropped_pct": 0.39873176094200474
+   }
+  }
+ },
+ {
+  "scenario": "normal",
+  "panel": "huawei/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 43852.32142857143,
+    "late_pct": 0.6462100011887286,
+    "dropped_pct": 0.20518210492529745
+   },
+   {
+    "cost_per_day": 37162.916666666664,
+    "late_pct": 0.7771322664522886,
+    "dropped_pct": 0.24780443488420184
+   },
+   {
+    "cost_per_day": 31249.02380952381,
+    "late_pct": 0.9271445057511268,
+    "dropped_pct": 0.2910760574579371
+   },
+   {
+    "cost_per_day": 26916.690476190477,
+    "late_pct": 1.136451827738722,
+    "dropped_pct": 0.3273730962260558
+   },
+   {
+    "cost_per_day": 23657.315476190477,
+    "late_pct": 1.4694043150338334,
+    "dropped_pct": 0.36584202672711313
+   },
+   {
+    "cost_per_day": 21049.130952380954,
+    "late_pct": 2.2068528094280224,
+    "dropped_pct": 0.4052396878306053
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21764.761904761905,
+    "late_pct": 1.6499020927524917,
+    "dropped_pct": 0.3382023021192232
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21679.916666666668,
+    "late_pct": 1.7309358193606785,
+    "dropped_pct": 0.31591237308124953
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21898.380952380954,
+    "late_pct": 1.6073100247982313,
+    "dropped_pct": 0.33285317090280925
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22143.136904761905,
+    "late_pct": 1.2425484937430817,
+    "dropped_pct": 0.24799354035451407
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 22316.07738095238,
+    "late_pct": 1.1892435020324792,
+    "dropped_pct": 0.2568407512068952
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 22151.196428571428,
+    "late_pct": 1.264756067900371,
+    "dropped_pct": 0.26951168658343466
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22170.92261904762,
+    "late_pct": 1.19994518817424,
+    "dropped_pct": 0.2606889773047758
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22097.72619047619,
+    "late_pct": 1.3557817689974598,
+    "dropped_pct": 0.32055762182763553
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 24604.571428571428,
+    "late_pct": 0.8893850803129794,
+    "dropped_pct": 0.24169706703831492
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 23613.863095238095,
+    "late_pct": 1.0495387917378136,
+    "dropped_pct": 0.2680355355760244
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24527.70238095238,
+    "late_pct": 0.9500810585563424,
+    "dropped_pct": 0.24929750416501079
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 25599.416666666668,
+    "late_pct": 0.8889058005416725,
+    "dropped_pct": 0.27020630962764264
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 27662.125,
+    "late_pct": 0.8397734320599107,
+    "dropped_pct": 0.24323093436351476
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 27357.041666666668,
+    "late_pct": 0.8326399350495648,
+    "dropped_pct": 0.25649804296065787
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 26350.190476190477,
+    "late_pct": 0.9210285721052984,
+    "dropped_pct": 0.27078943869237354
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21786.541666666668,
+    "late_pct": 1.5694652049523021,
+    "dropped_pct": 0.30477172553759224
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21564.833333333332,
+    "late_pct": 1.8569121019007058,
+    "dropped_pct": 0.3731160643616866
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21695.321428571428,
+    "late_pct": 1.8528600357501814,
+    "dropped_pct": 0.3552667784618782
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22143.42261904762,
+    "late_pct": 1.222264511455567,
+    "dropped_pct": 0.26164253642391566
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21773.333333333332,
+    "late_pct": 1.4499614676107055,
+    "dropped_pct": 0.27898247510669033
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 21985.54761904762,
+    "late_pct": 1.4461478299543589,
+    "dropped_pct": 0.3282006446802679
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22495.696428571428,
+    "late_pct": 1.0866321424795464,
+    "dropped_pct": 0.2714314338382502
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22337.815476190477,
+    "late_pct": 1.17637174694165,
+    "dropped_pct": 0.2528788594717466
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22213.458333333332,
+    "late_pct": 1.2996495067905145,
+    "dropped_pct": 0.2977630821747511
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 24669.79761904762,
+    "late_pct": 0.9397892776376929,
+    "dropped_pct": 0.2550367700442043
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24370.60119047619,
+    "late_pct": 1.0469774209170815,
+    "dropped_pct": 0.24848600190007358
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 24445.01785714286,
+    "late_pct": 1.0593764886995964,
+    "dropped_pct": 0.3000477058007075
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28655.833333333332,
+    "late_pct": 0.7928598295913751,
+    "dropped_pct": 0.25853782364460487
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 27295.22619047619,
+    "late_pct": 0.8081623998683876,
+    "dropped_pct": 0.23822645248394297
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 29191.440476190477,
+    "late_pct": 0.8633055840175211,
+    "dropped_pct": 0.2655836587237184
+   }
+  }
+ },
+ {
+  "scenario": "normal",
+  "panel": "huawei/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 44379.117886178865,
+    "late_pct": 0.28737001820583064,
+    "dropped_pct": 0.08037417561131802
+   },
+   {
+    "cost_per_day": 36680.80894308943,
+    "late_pct": 0.396526040371452,
+    "dropped_pct": 0.08959346364692172
+   },
+   {
+    "cost_per_day": 30760.780487804877,
+    "late_pct": 0.5888633041229575,
+    "dropped_pct": 0.09869699679602041
+   },
+   {
+    "cost_per_day": 26495.463414634145,
+    "late_pct": 0.8905453065056103,
+    "dropped_pct": 0.11102732502111176
+   },
+   {
+    "cost_per_day": 23295.02032520325,
+    "late_pct": 1.3969377806363756,
+    "dropped_pct": 0.13061213799483598
+   },
+   {
+    "cost_per_day": 20762.32113821138,
+    "late_pct": 2.449684917528949,
+    "dropped_pct": 0.16384919301418036
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21516.666666666668,
+    "late_pct": 1.7575790995023124,
+    "dropped_pct": 0.11153457090390839
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21368.439024390245,
+    "late_pct": 1.8081739827611134,
+    "dropped_pct": 0.11660317660947067
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21828.231707317074,
+    "late_pct": 1.7003977036897553,
+    "dropped_pct": 0.11480026655386222
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 21999.52032520325,
+    "late_pct": 0.8298300040226652,
+    "dropped_pct": 0.09460250579550977
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 22458.780487804877,
+    "late_pct": 0.9772670749814735,
+    "dropped_pct": 0.09783811040419918
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 22195.077235772358,
+    "late_pct": 0.9137353687910564,
+    "dropped_pct": 0.10086408947399353
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22696.711382113823,
+    "late_pct": 0.7458283303111596,
+    "dropped_pct": 0.09710203943085409
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22218.967479674797,
+    "late_pct": 0.9981183506643437,
+    "dropped_pct": 0.11324657139355805
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 24489.544715447155,
+    "late_pct": 0.5753242510580234,
+    "dropped_pct": 0.0917529042413896
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 23577.735772357722,
+    "late_pct": 0.7184460782771945,
+    "dropped_pct": 0.10346731921882799
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 25133.060975609755,
+    "late_pct": 0.5462958409386983,
+    "dropped_pct": 0.10015329965292279
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 25646.658536585364,
+    "late_pct": 0.5030138101502823,
+    "dropped_pct": 0.10176025639006324
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 27040.967479674797,
+    "late_pct": 0.48297988845799783,
+    "dropped_pct": 0.08957749862799247
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 26906.79674796748,
+    "late_pct": 0.41076728973290383,
+    "dropped_pct": 0.09806565682752891
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 25832.077235772358,
+    "late_pct": 0.4735040520155456,
+    "dropped_pct": 0.09679514027606821
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21453.459349593497,
+    "late_pct": 1.611176855170014,
+    "dropped_pct": 0.11567697194548707
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21412.634146341465,
+    "late_pct": 2.0137454295923574,
+    "dropped_pct": 0.12627532510997042
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21447.02032520325,
+    "late_pct": 2.057859774196621,
+    "dropped_pct": 0.12178382077177233
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22096.67886178862,
+    "late_pct": 0.8749788246971799,
+    "dropped_pct": 0.09983883694324573
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21619.90243902439,
+    "late_pct": 1.1746620223145803,
+    "dropped_pct": 0.10472407552045945
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 21676.727642276423,
+    "late_pct": 1.4241802119624942,
+    "dropped_pct": 0.11308782589131501
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22563.939024390245,
+    "late_pct": 0.6828974877418019,
+    "dropped_pct": 0.10025151071116051
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22209.37398373984,
+    "late_pct": 0.9229319750300596,
+    "dropped_pct": 0.09603404444040696
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 21770.447154471545,
+    "late_pct": 1.211333982563642,
+    "dropped_pct": 0.10605546812392933
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 24695.943089430893,
+    "late_pct": 0.5634101755545781,
+    "dropped_pct": 0.09302739722943687
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24553.98780487805,
+    "late_pct": 0.7526755320566838,
+    "dropped_pct": 0.08967049260570961
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 24665.756097560974,
+    "late_pct": 0.6977106268293446,
+    "dropped_pct": 0.10097048248961785
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28305.577235772358,
+    "late_pct": 0.41907162195522063,
+    "dropped_pct": 0.09237648369664937
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 26990.975609756097,
+    "late_pct": 0.3983495988693901,
+    "dropped_pct": 0.09295797950167291
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 29683.841463414636,
+    "late_pct": 0.4882209752500959,
+    "dropped_pct": 0.09490843513970043
+   }
+  }
+ },
+ {
+  "scenario": "yesterday quiet",
+  "panel": "azure/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 41149.80357142857,
+    "late_pct": 0.7783808761832335,
+    "dropped_pct": 0.16176327067198953
+   },
+   {
+    "cost_per_day": 34162.82142857143,
+    "late_pct": 1.0251215816548638,
+    "dropped_pct": 0.19563243038590689
+   },
+   {
+    "cost_per_day": 28899.660714285714,
+    "late_pct": 1.2108426007482047,
+    "dropped_pct": 0.24625934760764526
+   },
+   {
+    "cost_per_day": 24941.785714285714,
+    "late_pct": 1.449679207856064,
+    "dropped_pct": 0.3001219315367439
+   },
+   {
+    "cost_per_day": 22009.553571428572,
+    "late_pct": 1.9053057296485518,
+    "dropped_pct": 0.3598755330860446
+   },
+   {
+    "cost_per_day": 19623.678571428572,
+    "late_pct": 2.8734361715369876,
+    "dropped_pct": 0.4144998029340814
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21320.75,
+    "late_pct": 1.8166417541257807,
+    "dropped_pct": 0.3104075930733631
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21200.535714285714,
+    "late_pct": 2.112933097869075,
+    "dropped_pct": 0.317756525835646
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21314.696428571428,
+    "late_pct": 1.7637654632192463,
+    "dropped_pct": 0.2935891127493272
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24305.14285714286,
+    "late_pct": 1.4088937254405414,
+    "dropped_pct": 0.2899958707773854
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 22145.910714285714,
+    "late_pct": 1.72534461973146,
+    "dropped_pct": 0.3145943853383002
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 24546.178571428572,
+    "late_pct": 1.6248203588571553,
+    "dropped_pct": 0.2840501108949679
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 21653.446428571428,
+    "late_pct": 1.9487752582112048,
+    "dropped_pct": 0.29050418850994514
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 28757.39285714286,
+    "late_pct": 1.6353276777177639,
+    "dropped_pct": 0.3188703096796
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 24396.464285714286,
+    "late_pct": 1.385880831192444,
+    "dropped_pct": 0.2628939363105895
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 25578.446428571428,
+    "late_pct": 1.3722786643341782,
+    "dropped_pct": 0.27314786610131564
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 35010.892857142855,
+    "late_pct": 1.1848958519341464,
+    "dropped_pct": 0.2263167881034575
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 31145.98214285714,
+    "late_pct": 1.1706345408085272,
+    "dropped_pct": 0.24096227561245503
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 25919.10714285714,
+    "late_pct": 1.2739456377799516,
+    "dropped_pct": 0.24599101747423965
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24813.178571428572,
+    "late_pct": 1.2455351882408807,
+    "dropped_pct": 0.22656431142295647
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 24698.339285714286,
+    "late_pct": 1.2363299972231512,
+    "dropped_pct": 0.2174058645786824
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21432.410714285714,
+    "late_pct": 1.9270858899057461,
+    "dropped_pct": 0.31565543188690015
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 20976.89285714286,
+    "late_pct": 2.0945166854382977,
+    "dropped_pct": 0.3315301142423896
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22366.410714285714,
+    "late_pct": 1.910109188185748,
+    "dropped_pct": 0.32659214551868393
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 21444.214285714286,
+    "late_pct": 1.8363390796593584,
+    "dropped_pct": 0.30240725612545966
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 20775.803571428572,
+    "late_pct": 1.9509889905196935,
+    "dropped_pct": 0.32258019390780074
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 22312.196428571428,
+    "late_pct": 1.6442786639414018,
+    "dropped_pct": 0.3018546381316023
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 23273.464285714286,
+    "late_pct": 1.4482065276780336,
+    "dropped_pct": 0.2723538996981718
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21379.125,
+    "late_pct": 1.945299008266911,
+    "dropped_pct": 0.3052318878839468
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 21982.375,
+    "late_pct": 1.7287669013683797,
+    "dropped_pct": 0.29307236248696594
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 24117.73214285714,
+    "late_pct": 1.5312483085162405,
+    "dropped_pct": 0.276726420761956
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 26486.964285714286,
+    "late_pct": 1.2544071668188455,
+    "dropped_pct": 0.23389633063644502
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 23976.928571428572,
+    "late_pct": 1.383270927849834,
+    "dropped_pct": 0.24707043674969895
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 27462.0,
+    "late_pct": 1.0713160090100997,
+    "dropped_pct": 0.19901536265683872
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 23938.285714285714,
+    "late_pct": 1.2595432686614116,
+    "dropped_pct": 0.23296423727099766
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 29322.160714285714,
+    "late_pct": 1.252789369922199,
+    "dropped_pct": 0.24070433265140645
+   }
+  }
+ },
+ {
+  "scenario": "yesterday quiet",
+  "panel": "azure/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 33819.485714285714,
+    "late_pct": 2.371147977989578,
+    "dropped_pct": 0.3186369420964253
+   },
+   {
+    "cost_per_day": 28125.314285714285,
+    "late_pct": 3.379026774840134,
+    "dropped_pct": 0.47942929924901595
+   },
+   {
+    "cost_per_day": 23732.742857142857,
+    "late_pct": 4.381811648982449,
+    "dropped_pct": 0.6867571249189908
+   },
+   {
+    "cost_per_day": 20523.571428571428,
+    "late_pct": 5.851251784529449,
+    "dropped_pct": 0.9011308743466677
+   },
+   {
+    "cost_per_day": 18090.571428571428,
+    "late_pct": 8.590973515473435,
+    "dropped_pct": 1.1157429660126141
+   },
+   {
+    "cost_per_day": 16184.257142857143,
+    "late_pct": 14.737253971417195,
+    "dropped_pct": 1.3622778247682041
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 19064.457142857143,
+    "late_pct": 10.258188395060547,
+    "dropped_pct": 0.8948930765312055
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 18264.428571428572,
+    "late_pct": 10.818936901598148,
+    "dropped_pct": 1.0873838296790703
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 18494.657142857144,
+    "late_pct": 9.162135825623547,
+    "dropped_pct": 0.9080824152197061
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 20565.914285714287,
+    "late_pct": 5.230822167816607,
+    "dropped_pct": 0.5464079256658271
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 18376.885714285716,
+    "late_pct": 7.3821064089191575,
+    "dropped_pct": 0.5984668162302723
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 22966.77142857143,
+    "late_pct": 9.135520134601224,
+    "dropped_pct": 0.8472761053214555
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 18413.428571428572,
+    "late_pct": 9.609604244887956,
+    "dropped_pct": 0.667598090036261
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 25907.85714285714,
+    "late_pct": 5.532352177210224,
+    "dropped_pct": 0.7003530925102286
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 21431.4,
+    "late_pct": 6.359461502846555,
+    "dropped_pct": 0.7525294204712099
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 22175.82857142857,
+    "late_pct": 5.476186063080891,
+    "dropped_pct": 0.7167776450157028
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 29656.885714285716,
+    "late_pct": 4.586858566965121,
+    "dropped_pct": 0.5751191907011526
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 27230.6,
+    "late_pct": 4.07468940251654,
+    "dropped_pct": 0.5051310125974332
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 21427.571428571428,
+    "late_pct": 4.944387849139098,
+    "dropped_pct": 0.4739591602407435
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 20106.6,
+    "late_pct": 5.226750557172553,
+    "dropped_pct": 0.49182357197819565
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 21095.685714285715,
+    "late_pct": 5.417442827810869,
+    "dropped_pct": 0.4662578160289534
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 17971.0,
+    "late_pct": 9.372494498157186,
+    "dropped_pct": 0.9980733843932639
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 17558.342857142856,
+    "late_pct": 11.722488407412134,
+    "dropped_pct": 1.1240955685643124
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 19947.97142857143,
+    "late_pct": 10.16670540440736,
+    "dropped_pct": 0.9560048266055303
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 18698.371428571427,
+    "late_pct": 7.528695255955427,
+    "dropped_pct": 0.6157435943655861
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 17952.628571428573,
+    "late_pct": 9.333511621458191,
+    "dropped_pct": 0.8188370013494406
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 18884.914285714287,
+    "late_pct": 6.748394047849736,
+    "dropped_pct": 0.9067294985577008
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 20197.542857142857,
+    "late_pct": 5.67999592616662,
+    "dropped_pct": 0.5792306194668416
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 18917.85714285714,
+    "late_pct": 9.350660819180897,
+    "dropped_pct": 0.8237708693039706
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 19246.714285714286,
+    "late_pct": 7.782994336392967,
+    "dropped_pct": 0.8126430784026294
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 21806.085714285713,
+    "late_pct": 4.964468828766699,
+    "dropped_pct": 0.5115560656176059
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 22372.14285714286,
+    "late_pct": 5.140048360380101,
+    "dropped_pct": 0.6997822772780127
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 20417.314285714285,
+    "late_pct": 5.873571541178181,
+    "dropped_pct": 0.5949978614921236
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 22951.542857142857,
+    "late_pct": 3.7844812777458814,
+    "dropped_pct": 0.4216430007636426
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 19925.85714285714,
+    "late_pct": 4.88797613906999,
+    "dropped_pct": 0.4216733030548652
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 23810.685714285715,
+    "late_pct": 4.50391455208159,
+    "dropped_pct": 0.6174010944006414
+   }
+  }
+ },
+ {
+  "scenario": "yesterday quiet",
+  "panel": "huawei/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 43795.57142857143,
+    "late_pct": 0.9932893745180821,
+    "dropped_pct": 0.34831341764545837
+   },
+   {
+    "cost_per_day": 37103.26190476191,
+    "late_pct": 1.1376104244382952,
+    "dropped_pct": 0.3986790398033515
+   },
+   {
+    "cost_per_day": 31179.97619047619,
+    "late_pct": 1.2970990263444824,
+    "dropped_pct": 0.45371977591915297
+   },
+   {
+    "cost_per_day": 26849.833333333332,
+    "late_pct": 1.520683408607271,
+    "dropped_pct": 0.5002843542206266
+   },
+   {
+    "cost_per_day": 23592.29761904762,
+    "late_pct": 1.8823946105247826,
+    "dropped_pct": 0.5484938486571787
+   },
+   {
+    "cost_per_day": 21008.839285714286,
+    "late_pct": 2.802681485378051,
+    "dropped_pct": 0.5905259256994647
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22674.22619047619,
+    "late_pct": 1.8563748707353491,
+    "dropped_pct": 0.4712435138092096
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 22682.863095238095,
+    "late_pct": 2.1107458283793887,
+    "dropped_pct": 0.4965229991875096
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22290.666666666668,
+    "late_pct": 1.9908650272997899,
+    "dropped_pct": 0.5136430976649977
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 25399.255952380954,
+    "late_pct": 1.4967080051848927,
+    "dropped_pct": 0.42841975808189786
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23682.946428571428,
+    "late_pct": 1.7008785534176265,
+    "dropped_pct": 0.4394907903351305
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 25887.35119047619,
+    "late_pct": 1.6552333038900673,
+    "dropped_pct": 0.4373786657197347
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22035.904761904763,
+    "late_pct": 1.845846130565218,
+    "dropped_pct": 0.43421608993865174
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 32494.970238095237,
+    "late_pct": 1.3903433165153747,
+    "dropped_pct": 0.4673986474389466
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 24925.51785714286,
+    "late_pct": 1.4592976753210625,
+    "dropped_pct": 0.41374218069851865
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 25507.82738095238,
+    "late_pct": 1.3580777301440696,
+    "dropped_pct": 0.43132765136863244
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 38606.04761904762,
+    "late_pct": 1.208855826822304,
+    "dropped_pct": 0.41877750313760825
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 35284.42857142857,
+    "late_pct": 1.2461499333482169,
+    "dropped_pct": 0.4037240272063327
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28497.583333333332,
+    "late_pct": 1.3273574868682023,
+    "dropped_pct": 0.41051142920681905
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24317.869047619046,
+    "late_pct": 1.3583725200408165,
+    "dropped_pct": 0.4181065912323889
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 25366.303571428572,
+    "late_pct": 1.4513027075617206,
+    "dropped_pct": 0.4120982631813098
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21917.464285714286,
+    "late_pct": 2.000999589501791,
+    "dropped_pct": 0.4904110052211866
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21622.083333333332,
+    "late_pct": 2.239356753313506,
+    "dropped_pct": 0.5442006700906247
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22634.446428571428,
+    "late_pct": 2.0946309845545206,
+    "dropped_pct": 0.5319917125727746
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22373.803571428572,
+    "late_pct": 1.6903262570078843,
+    "dropped_pct": 0.45550634238656273
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21676.375,
+    "late_pct": 2.0602765166963812,
+    "dropped_pct": 0.4746265131571053
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 23148.14880952381,
+    "late_pct": 1.6873572288032934,
+    "dropped_pct": 0.5053465022386623
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 24154.815476190477,
+    "late_pct": 1.4871538102335422,
+    "dropped_pct": 0.42457951094965424
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21978.660714285714,
+    "late_pct": 1.8907159492014896,
+    "dropped_pct": 0.4339787473571041
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22414.345238095237,
+    "late_pct": 1.7230718759626305,
+    "dropped_pct": 0.47457739277470773
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 25304.571428571428,
+    "late_pct": 1.5304680410103815,
+    "dropped_pct": 0.4599501588465741
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 27244.464285714286,
+    "late_pct": 1.3108719246781575,
+    "dropped_pct": 0.4051652275387757
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 24913.45238095238,
+    "late_pct": 1.5217275891934736,
+    "dropped_pct": 0.4538507848656081
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28431.446428571428,
+    "late_pct": 1.2027836250731379,
+    "dropped_pct": 0.3850923168917232
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24963.095238095237,
+    "late_pct": 1.4200097053189558,
+    "dropped_pct": 0.4157353329063626
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 31701.029761904763,
+    "late_pct": 1.2840436352547095,
+    "dropped_pct": 0.4189993451242596
+   }
+  }
+ },
+ {
+  "scenario": "yesterday quiet",
+  "panel": "huawei/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 44301.41056910569,
+    "late_pct": 0.6021513136863644,
+    "dropped_pct": 0.22455166878830157
+   },
+   {
+    "cost_per_day": 36601.19918699187,
+    "late_pct": 0.7324688702468397,
+    "dropped_pct": 0.24383426821795212
+   },
+   {
+    "cost_per_day": 30681.29674796748,
+    "late_pct": 0.9313276122067845,
+    "dropped_pct": 0.2641519811170204
+   },
+   {
+    "cost_per_day": 26419.406504065042,
+    "late_pct": 1.239238839579104,
+    "dropped_pct": 0.2865332802385387
+   },
+   {
+    "cost_per_day": 23218.967479674797,
+    "late_pct": 1.759005886952453,
+    "dropped_pct": 0.3172958727291237
+   },
+   {
+    "cost_per_day": 20697.052845528455,
+    "late_pct": 2.8280057202792896,
+    "dropped_pct": 0.354591378446423
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22444.674796747968,
+    "late_pct": 1.9480347984687034,
+    "dropped_pct": 0.2858052535094307
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 22298.556910569107,
+    "late_pct": 2.2214762221314386,
+    "dropped_pct": 0.29637992262241947
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22305.369918699187,
+    "late_pct": 1.9638152513232645,
+    "dropped_pct": 0.2919901403757134
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 25154.10975609756,
+    "late_pct": 1.1888062906038839,
+    "dropped_pct": 0.2698355163191514
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23426.719512195123,
+    "late_pct": 1.3731533490289385,
+    "dropped_pct": 0.27437113480875147
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 27597.841463414636,
+    "late_pct": 1.3923966126342822,
+    "dropped_pct": 0.2737507436519224
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22095.182926829268,
+    "late_pct": 1.7027909638823728,
+    "dropped_pct": 0.2707657785797947
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 31648.10569105691,
+    "late_pct": 1.1200355441433025,
+    "dropped_pct": 0.2834574355463247
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 25279.56910569106,
+    "late_pct": 1.195397881024535,
+    "dropped_pct": 0.26039784483178446
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 25831.922764227642,
+    "late_pct": 1.0718859224140462,
+    "dropped_pct": 0.274887349625282
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 41119.46341463415,
+    "late_pct": 0.8650293504553532,
+    "dropped_pct": 0.26368884204815
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 36559.95121951219,
+    "late_pct": 0.9632621577209685,
+    "dropped_pct": 0.2695115384820563
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 27109.39430894309,
+    "late_pct": 1.0491021958721827,
+    "dropped_pct": 0.2488035588768158
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24058.365853658535,
+    "late_pct": 0.9554022201610692,
+    "dropped_pct": 0.26473567644704843
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 25244.30081300813,
+    "late_pct": 1.0491185809451098,
+    "dropped_pct": 0.2630694915285325
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21749.93089430894,
+    "late_pct": 1.8771833091557193,
+    "dropped_pct": 0.28812396270683577
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21610.560975609755,
+    "late_pct": 2.3234007925245197,
+    "dropped_pct": 0.2962295893661318
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22637.211382113823,
+    "late_pct": 2.2181225756906677,
+    "dropped_pct": 0.29398232344760633
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22317.11788617886,
+    "late_pct": 1.506574360484599,
+    "dropped_pct": 0.27998708670509
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21542.788617886177,
+    "late_pct": 2.0222238027734645,
+    "dropped_pct": 0.2956290844277092
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 23211.79268292683,
+    "late_pct": 1.424656773170219,
+    "dropped_pct": 0.28865698597307377
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 23828.065040650406,
+    "late_pct": 1.1504537224288474,
+    "dropped_pct": 0.269960065313344
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21881.60569105691,
+    "late_pct": 1.8149273435801716,
+    "dropped_pct": 0.2782114035457739
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22278.272357723577,
+    "late_pct": 1.6346673579639739,
+    "dropped_pct": 0.28220334265242375
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 26013.31300813008,
+    "late_pct": 1.1939925562622131,
+    "dropped_pct": 0.2736291624778326
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 26631.552845528455,
+    "late_pct": 1.0177134769979987,
+    "dropped_pct": 0.2410828171143514
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 24504.666666666668,
+    "late_pct": 1.208787570912503,
+    "dropped_pct": 0.266370368013978
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28341.939024390245,
+    "late_pct": 0.7952465004604268,
+    "dropped_pct": 0.23756437017140083
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24854.353658536584,
+    "late_pct": 1.0044003449651033,
+    "dropped_pct": 0.27262005508685183
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 31289.170731707316,
+    "late_pct": 0.8929424787624115,
+    "dropped_pct": 0.2508880994153225
+   }
+  }
+ },
+ {
+  "scenario": "yesterday spike",
+  "panel": "azure/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 41306.267857142855,
+    "late_pct": 0.4290407766699215,
+    "dropped_pct": 0.04409923684262032
+   },
+   {
+    "cost_per_day": 34364.16071428572,
+    "late_pct": 0.6576154094237565,
+    "dropped_pct": 0.069160817504092
+   },
+   {
+    "cost_per_day": 29054.946428571428,
+    "late_pct": 0.8371264758990796,
+    "dropped_pct": 0.10850609561219395
+   },
+   {
+    "cost_per_day": 25116.73214285714,
+    "late_pct": 1.063112582118682,
+    "dropped_pct": 0.1512046826252198
+   },
+   {
+    "cost_per_day": 22172.75,
+    "late_pct": 1.4837452867033052,
+    "dropped_pct": 0.20253905155114918
+   },
+   {
+    "cost_per_day": 19792.803571428572,
+    "late_pct": 2.379952240939383,
+    "dropped_pct": 0.25189946962211685
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 24336.98214285714,
+    "late_pct": 1.174685211675959,
+    "dropped_pct": 0.1450954037950438
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 23903.321428571428,
+    "late_pct": 1.3202978822968474,
+    "dropped_pct": 0.15027789804505642
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22191.5,
+    "late_pct": 1.2475939018255766,
+    "dropped_pct": 0.1443023214690501
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 23365.51785714286,
+    "late_pct": 1.0593225490267593,
+    "dropped_pct": 0.13516093982791444
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23438.73214285714,
+    "late_pct": 1.2007391439558253,
+    "dropped_pct": 0.13913478207188912
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 24386.23214285714,
+    "late_pct": 1.090706896803291,
+    "dropped_pct": 0.1395605450855381
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 33091.16071428572,
+    "late_pct": 0.6924607411184396,
+    "dropped_pct": 0.08088411204473854
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21322.10714285714,
+    "late_pct": 1.548154522657325,
+    "dropped_pct": 0.15511742044567473
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 27972.964285714286,
+    "late_pct": 0.8451993663254593,
+    "dropped_pct": 0.12370042137194129
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 30097.875,
+    "late_pct": 0.8518056517863789,
+    "dropped_pct": 0.10071391748809479
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 30224.053571428572,
+    "late_pct": 0.8538968166732936,
+    "dropped_pct": 0.12892254508992082
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 30067.464285714286,
+    "late_pct": 0.8656124540511858,
+    "dropped_pct": 0.1195918776899376
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 40311.21428571428,
+    "late_pct": 0.47733567651313946,
+    "dropped_pct": 0.05697414536584493
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 28469.25,
+    "late_pct": 0.6741794111913432,
+    "dropped_pct": 0.07457346084358323
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 39104.625,
+    "late_pct": 0.5712877911444674,
+    "dropped_pct": 0.07578893540830225
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21307.5,
+    "late_pct": 1.698527192469456,
+    "dropped_pct": 0.18840383367833655
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 20819.678571428572,
+    "late_pct": 1.926187995184813,
+    "dropped_pct": 0.21397510181645468
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 20365.321428571428,
+    "late_pct": 1.8126904687948768,
+    "dropped_pct": 0.19130806907350859
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 23651.964285714286,
+    "late_pct": 1.020786456390943,
+    "dropped_pct": 0.13748151455419297
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21596.214285714286,
+    "late_pct": 1.4293993159302398,
+    "dropped_pct": 0.15442879250289615
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 20304.303571428572,
+    "late_pct": 1.8214874817004985,
+    "dropped_pct": 0.18302349229903855
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22762.375,
+    "late_pct": 1.2072810342232483,
+    "dropped_pct": 0.1562938466889565
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 23174.26785714286,
+    "late_pct": 1.0530466931663707,
+    "dropped_pct": 0.1295791493745516
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 21596.375,
+    "late_pct": 1.465571712885125,
+    "dropped_pct": 0.12965698204927167
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 24285.60714285714,
+    "late_pct": 0.8558333303777546,
+    "dropped_pct": 0.11386452332673301
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 29201.0,
+    "late_pct": 0.7646587602091014,
+    "dropped_pct": 0.07535459074874308
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 29182.14285714286,
+    "late_pct": 0.7647845855025842,
+    "dropped_pct": 0.10648598341884088
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 26591.48214285714,
+    "late_pct": 0.6633901220426833,
+    "dropped_pct": 0.07869309696480882
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 31063.821428571428,
+    "late_pct": 0.6458484980265166,
+    "dropped_pct": 0.08104216823913402
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 28799.125,
+    "late_pct": 0.7827997799658202,
+    "dropped_pct": 0.112453028901965
+   }
+  }
+ },
+ {
+  "scenario": "yesterday spike",
+  "panel": "azure/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 33892.0,
+    "late_pct": 2.030341378046976,
+    "dropped_pct": 0.18467884712730712
+   },
+   {
+    "cost_per_day": 28228.057142857142,
+    "late_pct": 3.025074787969412,
+    "dropped_pct": 0.33726971443965303
+   },
+   {
+    "cost_per_day": 23842.2,
+    "late_pct": 4.016914452537955,
+    "dropped_pct": 0.5363304098248333
+   },
+   {
+    "cost_per_day": 20610.77142857143,
+    "late_pct": 5.478027153039873,
+    "dropped_pct": 0.7430539789889684
+   },
+   {
+    "cost_per_day": 18168.371428571427,
+    "late_pct": 8.195598356723902,
+    "dropped_pct": 0.948733088020682
+   },
+   {
+    "cost_per_day": 16289.371428571429,
+    "late_pct": 14.103047120304806,
+    "dropped_pct": 1.1887143850918969
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 19774.85714285714,
+    "late_pct": 5.842967721489277,
+    "dropped_pct": 0.7350617166519693
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 19305.285714285714,
+    "late_pct": 6.281599670262973,
+    "dropped_pct": 0.7802297404822068
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 18662.4,
+    "late_pct": 6.971372584343027,
+    "dropped_pct": 0.7342664776140342
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 20320.114285714284,
+    "late_pct": 4.485241934551478,
+    "dropped_pct": 0.32270220268543715
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 19882.285714285714,
+    "late_pct": 5.026632213923157,
+    "dropped_pct": 0.3220034471524378
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 20501.628571428573,
+    "late_pct": 5.624837736049498,
+    "dropped_pct": 0.7403551685346884
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 26992.628571428573,
+    "late_pct": 2.9251727498760003,
+    "dropped_pct": 0.2745169316939107
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 19522.542857142857,
+    "late_pct": 8.789491530475079,
+    "dropped_pct": 0.5500300309061295
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 24907.82857142857,
+    "late_pct": 4.354638590125261,
+    "dropped_pct": 0.5046169501144536
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 24942.6,
+    "late_pct": 3.9537441408227343,
+    "dropped_pct": 0.4037976095854113
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24454.342857142856,
+    "late_pct": 4.28141329506528,
+    "dropped_pct": 0.5535998249819846
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 24386.571428571428,
+    "late_pct": 4.317572953589309,
+    "dropped_pct": 0.5558260581525128
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 31234.514285714286,
+    "late_pct": 2.269590160246426,
+    "dropped_pct": 0.19943276481204075
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 23831.714285714286,
+    "late_pct": 3.2274141523617574,
+    "dropped_pct": 0.31863786628367674
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 29684.342857142856,
+    "late_pct": 3.373304601558871,
+    "dropped_pct": 0.5325455988734866
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 17930.371428571427,
+    "late_pct": 11.547455198951706,
+    "dropped_pct": 0.9529918919383663
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 17761.8,
+    "late_pct": 11.265921654911565,
+    "dropped_pct": 1.0847087393173163
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 17888.428571428572,
+    "late_pct": 12.375791219734415,
+    "dropped_pct": 0.930963465446969
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 19856.371428571427,
+    "late_pct": 4.706682645123418,
+    "dropped_pct": 0.3288563539792363
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 18589.514285714286,
+    "late_pct": 8.243894938734368,
+    "dropped_pct": 0.7295486070115158
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 17718.82857142857,
+    "late_pct": 11.617005544385805,
+    "dropped_pct": 0.9475147933169793
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 20032.77142857143,
+    "late_pct": 6.321893537075615,
+    "dropped_pct": 0.6231728998177974
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 20273.657142857144,
+    "late_pct": 4.993166345537672,
+    "dropped_pct": 0.3440540925730952
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 18631.457142857143,
+    "late_pct": 8.945594175142665,
+    "dropped_pct": 0.5334748747299788
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 21405.885714285716,
+    "late_pct": 4.083396714828508,
+    "dropped_pct": 0.31875840923010473
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 25537.628571428573,
+    "late_pct": 3.9017198501601786,
+    "dropped_pct": 0.3338827552184266
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 23532.942857142858,
+    "late_pct": 3.385545871369337,
+    "dropped_pct": 0.2996257276036752
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 23092.97142857143,
+    "late_pct": 3.286780181290699,
+    "dropped_pct": 0.22497615978764798
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 25394.97142857143,
+    "late_pct": 3.1375610223700146,
+    "dropped_pct": 0.2926202456532318
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 24805.97142857143,
+    "late_pct": 3.155156777599079,
+    "dropped_pct": 0.3862792488252592
+   }
+  }
+ },
+ {
+  "scenario": "yesterday spike",
+  "panel": "huawei/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 43947.35119047619,
+    "late_pct": 0.5819827816922968,
+    "dropped_pct": 0.1902986743148501
+   },
+   {
+    "cost_per_day": 37288.92857142857,
+    "late_pct": 0.7125667345968845,
+    "dropped_pct": 0.23292100427375453
+   },
+   {
+    "cost_per_day": 31352.315476190477,
+    "late_pct": 0.8621903899283603,
+    "dropped_pct": 0.2761926268474895
+   },
+   {
+    "cost_per_day": 27037.154761904763,
+    "late_pct": 1.06959967241983,
+    "dropped_pct": 0.31248966561560837
+   },
+   {
+    "cost_per_day": 23767.119047619046,
+    "late_pct": 1.397354263220025,
+    "dropped_pct": 0.35086342514080876
+   },
+   {
+    "cost_per_day": 21205.571428571428,
+    "late_pct": 2.1250111030784504,
+    "dropped_pct": 0.3882195754657119
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 26755.85119047619,
+    "late_pct": 1.0373774344324342,
+    "dropped_pct": 0.2982405451957988
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 26229.196428571428,
+    "late_pct": 1.1614456116207312,
+    "dropped_pct": 0.30184124986058475
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22865.07738095238,
+    "late_pct": 1.2087662640102455,
+    "dropped_pct": 0.31710613918762043
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24816.083333333332,
+    "late_pct": 0.8820307699452602,
+    "dropped_pct": 0.2222421239064067
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 24603.464285714286,
+    "late_pct": 0.8520616882330534,
+    "dropped_pct": 0.2257793811734242
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 26765.04761904762,
+    "late_pct": 0.9287974240512342,
+    "dropped_pct": 0.2548227322897558
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 37589.25,
+    "late_pct": 0.6584730201451333,
+    "dropped_pct": 0.21695320747681776
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22330.559523809523,
+    "late_pct": 1.2841628685685924,
+    "dropped_pct": 0.28353723841791795
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 31357.065476190477,
+    "late_pct": 0.6987765032110461,
+    "dropped_pct": 0.2188082577411315
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 35178.625,
+    "late_pct": 0.7681900524286522,
+    "dropped_pct": 0.24734115023608774
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 33795.79761904762,
+    "late_pct": 0.7860362330786903,
+    "dropped_pct": 0.25322775522057134
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 33083.78571428572,
+    "late_pct": 0.8158775612771595,
+    "dropped_pct": 0.2542891593713737
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 43222.125,
+    "late_pct": 0.6198987374146486,
+    "dropped_pct": 0.2049689051083657
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 29538.64285714286,
+    "late_pct": 0.7259744693310067,
+    "dropped_pct": 0.23528393616953874
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 42147.166666666664,
+    "late_pct": 0.6918150531067936,
+    "dropped_pct": 0.25325242077634447
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22183.684523809523,
+    "late_pct": 1.513896785271891,
+    "dropped_pct": 0.2854274375033966
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 22220.23214285714,
+    "late_pct": 1.75345093150385,
+    "dropped_pct": 0.35811319973364864
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21633.940476190477,
+    "late_pct": 1.8991119169351793,
+    "dropped_pct": 0.32974854459877306
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24912.02380952381,
+    "late_pct": 0.8385762130581118,
+    "dropped_pct": 0.24707844554563413
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 22524.684523809523,
+    "late_pct": 1.2487574624768085,
+    "dropped_pct": 0.27751874100389173
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 21713.42261904762,
+    "late_pct": 1.4658689342928422,
+    "dropped_pct": 0.2881363446345807
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 23834.48214285714,
+    "late_pct": 1.0003210249588088,
+    "dropped_pct": 0.2616247362772766
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 24336.589285714286,
+    "late_pct": 0.8397525228462036,
+    "dropped_pct": 0.22796766191132808
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22163.910714285714,
+    "late_pct": 1.375717529006498,
+    "dropped_pct": 0.2746178822051012
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 25664.071428571428,
+    "late_pct": 0.7770709687381692,
+    "dropped_pct": 0.22939260375901374
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 31167.76785714286,
+    "late_pct": 0.7177128770244272,
+    "dropped_pct": 0.21305189558922355
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 31352.779761904763,
+    "late_pct": 0.7607066783668218,
+    "dropped_pct": 0.2694693956536107
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28539.005952380954,
+    "late_pct": 0.7184159927876059,
+    "dropped_pct": 0.23041230174060545
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 31114.04761904762,
+    "late_pct": 0.6744912955985661,
+    "dropped_pct": 0.2209449163055366
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 30939.029761904763,
+    "late_pct": 0.7619292492935488,
+    "dropped_pct": 0.26008197513072634
+   }
+  }
+ },
+ {
+  "scenario": "yesterday spike",
+  "panel": "huawei/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 44472.21951219512,
+    "late_pct": 0.21139780928558402,
+    "dropped_pct": 0.07852644725364356
+   },
+   {
+    "cost_per_day": 36784.75203252032,
+    "late_pct": 0.3205538314512053,
+    "dropped_pct": 0.08774573528924728
+   },
+   {
+    "cost_per_day": 30876.845528455284,
+    "late_pct": 0.5126519166371525,
+    "dropped_pct": 0.09684926843834596
+   },
+   {
+    "cost_per_day": 26624.38211382114,
+    "late_pct": 0.8123190071540313,
+    "dropped_pct": 0.10917959666343728
+   },
+   {
+    "cost_per_day": 23437.747967479674,
+    "late_pct": 1.3115656348874476,
+    "dropped_pct": 0.12875546673815735
+   },
+   {
+    "cost_per_day": 20906.82113821138,
+    "late_pct": 2.346039591771467,
+    "dropped_pct": 0.16068812115944484
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 26290.093495934958,
+    "late_pct": 0.8149393930738715,
+    "dropped_pct": 0.10424348110399662
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 25528.30487804878,
+    "late_pct": 0.9238196893680518,
+    "dropped_pct": 0.10856003900044879
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22744.70325203252,
+    "late_pct": 1.0633393231138735,
+    "dropped_pct": 0.10927881719101347
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24788.060975609755,
+    "late_pct": 0.5207162952740765,
+    "dropped_pct": 0.09181732051219757
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 24859.89430894309,
+    "late_pct": 0.44308377280770206,
+    "dropped_pct": 0.09268543628513465
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 26338.39024390244,
+    "late_pct": 0.6620105473686262,
+    "dropped_pct": 0.10013451770055605
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 37848.43495934959,
+    "late_pct": 0.26757553192873673,
+    "dropped_pct": 0.08587372722140617
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22489.308943089432,
+    "late_pct": 1.135403002370567,
+    "dropped_pct": 0.1032183705878009
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 32267.62601626016,
+    "late_pct": 0.35689720134889197,
+    "dropped_pct": 0.09079025617123027
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 36058.9918699187,
+    "late_pct": 0.39387694706151305,
+    "dropped_pct": 0.10067656857848443
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 33421.654471544716,
+    "late_pct": 0.4583853996437464,
+    "dropped_pct": 0.09714298348205905
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 32929.150406504064,
+    "late_pct": 0.4967042842537618,
+    "dropped_pct": 0.09645768620306625
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 43652.92682926829,
+    "late_pct": 0.23344022082693064,
+    "dropped_pct": 0.0820703808745903
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 29708.166666666668,
+    "late_pct": 0.31468464803156476,
+    "dropped_pct": 0.09306874313520644
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 42293.36178861788,
+    "late_pct": 0.36543678770009025,
+    "dropped_pct": 0.09102558941858227
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22225.12601626016,
+    "late_pct": 1.619892256000574,
+    "dropped_pct": 0.11811906611647864
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21785.817073170732,
+    "late_pct": 2.031404745130561,
+    "dropped_pct": 0.13796400182972418
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21331.577235772358,
+    "late_pct": 2.065415388979906,
+    "dropped_pct": 0.13350586718038104
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24743.943089430893,
+    "late_pct": 0.4918818954135629,
+    "dropped_pct": 0.09463502190259201
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 22810.386178861787,
+    "late_pct": 0.898896430594685,
+    "dropped_pct": 0.104708434730418
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 21472.829268292684,
+    "late_pct": 1.4792960367982277,
+    "dropped_pct": 0.10966298064928799
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 23958.70731707317,
+    "late_pct": 0.6890560445430909,
+    "dropped_pct": 0.10062866278321292
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 24355.31300813008,
+    "late_pct": 0.4846334791708639,
+    "dropped_pct": 0.09129422246965876
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 21694.70325203252,
+    "late_pct": 1.1492594556092837,
+    "dropped_pct": 0.10129996044724623
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 25432.264227642278,
+    "late_pct": 0.3383015792635942,
+    "dropped_pct": 0.08926919004551966
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 33175.36991869919,
+    "late_pct": 0.345330290004455,
+    "dropped_pct": 0.08086146772204679
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 30839.658536585364,
+    "late_pct": 0.4103012127667947,
+    "dropped_pct": 0.09703367956504413
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28110.752032520326,
+    "late_pct": 0.318168702494581,
+    "dropped_pct": 0.09047320949394294
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 32201.556910569107,
+    "late_pct": 0.25991952490845777,
+    "dropped_pct": 0.09181446540923724
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 31758.853658536584,
+    "late_pct": 0.3555519650951176,
+    "dropped_pct": 0.09321292231832697
+   }
+  }
+ },
+ {
+  "scenario": "yesterday missing",
+  "panel": "azure/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 41150.78571428572,
+    "late_pct": 0.8325159189464826,
+    "dropped_pct": 0.2628278291224483
+   },
+   {
+    "cost_per_day": 34184.392857142855,
+    "late_pct": 1.0610905517003175,
+    "dropped_pct": 0.2878894097839199
+   },
+   {
+    "cost_per_day": 28891.821428571428,
+    "late_pct": 1.2407136150219624,
+    "dropped_pct": 0.32723468789202187
+   },
+   {
+    "cost_per_day": 24954.803571428572,
+    "late_pct": 1.4728056404865657,
+    "dropped_pct": 0.36993327490504774
+   },
+   {
+    "cost_per_day": 21993.23214285714,
+    "late_pct": 1.9198566941110655,
+    "dropped_pct": 0.4212676438309768
+   },
+   {
+    "cost_per_day": 19624.553571428572,
+    "late_pct": 2.915472646733903,
+    "dropped_pct": 0.47062806190194406
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22088.26785714286,
+    "late_pct": 1.7046072295699244,
+    "dropped_pct": 0.3675817365319674
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21559.053571428572,
+    "late_pct": 2.0971878485142366,
+    "dropped_pct": 0.3914540594222443
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21476.928571428572,
+    "late_pct": 1.8026485144544662,
+    "dropped_pct": 0.3656351701946561
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24754.785714285714,
+    "late_pct": 1.4039863754451125,
+    "dropped_pct": 0.35467223780126894
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 22129.285714285714,
+    "late_pct": 1.7665261928928695,
+    "dropped_pct": 0.38490147164158667
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 28305.464285714286,
+    "late_pct": 1.5475073998332045,
+    "dropped_pct": 0.349715054448761
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22111.303571428572,
+    "late_pct": 1.8748053929866177,
+    "dropped_pct": 0.3662792289488946
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 32437.446428571428,
+    "late_pct": 1.4868212993323844,
+    "dropped_pct": 0.3760782209314501
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 24799.51785714286,
+    "late_pct": 1.410496998437402,
+    "dropped_pct": 0.3320732948622182
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 26975.035714285714,
+    "late_pct": 1.3607025227492813,
+    "dropped_pct": 0.34383692898408014
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 38351.25,
+    "late_pct": 1.0712726430055486,
+    "dropped_pct": 0.3005436418361418
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 32800.05357142857,
+    "late_pct": 1.1739408692481603,
+    "dropped_pct": 0.31160310976359484
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 26298.446428571428,
+    "late_pct": 1.3639040183899553,
+    "dropped_pct": 0.33753665906306984
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24124.98214285714,
+    "late_pct": 1.3986162307114491,
+    "dropped_pct": 0.32576605281403137
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 24700.303571428572,
+    "late_pct": 1.3747435458634167,
+    "dropped_pct": 0.3110525590186906
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21850.39285714286,
+    "late_pct": 1.8980726293599746,
+    "dropped_pct": 0.383891823999448
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 20949.071428571428,
+    "late_pct": 2.08445168456917,
+    "dropped_pct": 0.40317741648698385
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22724.589285714286,
+    "late_pct": 1.8980172402906892,
+    "dropped_pct": 0.3922661240134859
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 21720.535714285714,
+    "late_pct": 1.8231238824880835,
+    "dropped_pct": 0.3783103117760322
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 20893.178571428572,
+    "late_pct": 1.9956771332703127,
+    "dropped_pct": 0.4062021123472486
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 22837.071428571428,
+    "late_pct": 1.5861535988615865,
+    "dropped_pct": 0.3709083453286284
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 23983.589285714286,
+    "late_pct": 1.4413651595443,
+    "dropped_pct": 0.34053723264213537
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21437.75,
+    "late_pct": 2.003664440292011,
+    "dropped_pct": 0.3779300522961579
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22658.85714285714,
+    "late_pct": 1.735340649563033,
+    "dropped_pct": 0.3654276114187744
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 25677.714285714286,
+    "late_pct": 1.5710663920945018,
+    "dropped_pct": 0.3437688684834947
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 27632.285714285714,
+    "late_pct": 1.2638736443241725,
+    "dropped_pct": 0.32291495335834286
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 24118.339285714286,
+    "late_pct": 1.496045824242916,
+    "dropped_pct": 0.3465402249275829
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 27119.39285714286,
+    "late_pct": 1.150162937108266,
+    "dropped_pct": 0.3013061103521825
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 23533.26785714286,
+    "late_pct": 1.3971618194612097,
+    "dropped_pct": 0.32229097277200874
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 29608.89285714286,
+    "late_pct": 1.2867109143278062,
+    "dropped_pct": 0.3375223056494056
+   }
+  }
+ },
+ {
+  "scenario": "yesterday missing",
+  "panel": "azure/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 33803.4,
+    "late_pct": 2.40500718115261,
+    "dropped_pct": 0.40182014214872497
+   },
+   {
+    "cost_per_day": 28119.485714285714,
+    "late_pct": 3.4057552327333904,
+    "dropped_pct": 0.5544110094610709
+   },
+   {
+    "cost_per_day": 23733.257142857143,
+    "late_pct": 4.399283971866764,
+    "dropped_pct": 0.753471704846251
+   },
+   {
+    "cost_per_day": 20530.685714285715,
+    "late_pct": 5.860797387705585,
+    "dropped_pct": 0.9601952740103872
+   },
+   {
+    "cost_per_day": 18085.657142857144,
+    "late_pct": 8.601773914997496,
+    "dropped_pct": 1.166048269890702
+   },
+   {
+    "cost_per_day": 16188.257142857143,
+    "late_pct": 14.566335111220756,
+    "dropped_pct": 1.4070821967325924
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 20282.457142857143,
+    "late_pct": 9.001943645830334,
+    "dropped_pct": 0.9014000483343422
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 18436.85714285714,
+    "late_pct": 10.490479332875923,
+    "dropped_pct": 1.1600262550510465
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 18597.314285714285,
+    "late_pct": 9.306916319084259,
+    "dropped_pct": 0.9608323601353017
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 20823.628571428573,
+    "late_pct": 5.5587265337533065,
+    "dropped_pct": 0.7139426531927531
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 18350.02857142857,
+    "late_pct": 7.626284573935513,
+    "dropped_pct": 0.6841466424395054
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 24927.4,
+    "late_pct": 7.682878953383089,
+    "dropped_pct": 0.9126163016722953
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 18806.428571428572,
+    "late_pct": 8.642096734291627,
+    "dropped_pct": 0.7502260236369578
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 27472.514285714286,
+    "late_pct": 4.46298008950054,
+    "dropped_pct": 0.763284514316637
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22154.685714285715,
+    "late_pct": 6.106216239271168,
+    "dropped_pct": 0.8170209965378197
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 24270.14285714286,
+    "late_pct": 4.402349685223932,
+    "dropped_pct": 0.7501505397616904
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 31586.257142857143,
+    "late_pct": 3.5835873733266244,
+    "dropped_pct": 0.6388903634459834
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 27966.428571428572,
+    "late_pct": 3.9817121662643618,
+    "dropped_pct": 0.5670064127434461
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 21559.2,
+    "late_pct": 5.043895388667393,
+    "dropped_pct": 0.6343816601228398
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 19739.82857142857,
+    "late_pct": 5.68283764215706,
+    "dropped_pct": 0.6132270595934456
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 21315.02857142857,
+    "late_pct": 5.455470303758365,
+    "dropped_pct": 0.5660881175913525
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 18498.0,
+    "late_pct": 9.132389854761936,
+    "dropped_pct": 1.0731929823637902
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 17620.428571428572,
+    "late_pct": 11.647993632279487,
+    "dropped_pct": 1.1694038550142027
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 20622.514285714286,
+    "late_pct": 9.544682970014717,
+    "dropped_pct": 1.0023801875810212
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 18801.257142857143,
+    "late_pct": 7.4082055655034456,
+    "dropped_pct": 0.6875667165316287
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 18087.714285714286,
+    "late_pct": 8.929953119346283,
+    "dropped_pct": 0.9055812277130284
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 19260.371428571427,
+    "late_pct": 6.414628471101079,
+    "dropped_pct": 0.9657938982214201
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 20916.571428571428,
+    "late_pct": 5.748594114971914,
+    "dropped_pct": 0.6793860460567012
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 19005.742857142857,
+    "late_pct": 9.620633797513019,
+    "dropped_pct": 0.9465162314708904
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 19534.742857142857,
+    "late_pct": 7.6143380679975765,
+    "dropped_pct": 0.874467718073153
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 23026.114285714284,
+    "late_pct": 4.8655236887476185,
+    "dropped_pct": 0.5927920913360403
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 23192.0,
+    "late_pct": 4.607668927865703,
+    "dropped_pct": 0.7480973716674022
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 20457.457142857143,
+    "late_pct": 6.134218709450048,
+    "dropped_pct": 0.7083841818370847
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 22767.8,
+    "late_pct": 3.9545897419170934,
+    "dropped_pct": 0.5096120254621644
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 19565.714285714286,
+    "late_pct": 5.531624155104024,
+    "dropped_pct": 0.5272527061545411
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 23960.057142857142,
+    "late_pct": 4.368307502897694,
+    "dropped_pct": 0.7092766672927512
+   }
+  }
+ },
+ {
+  "scenario": "yesterday missing",
+  "panel": "huawei/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 43745.16071428572,
+    "late_pct": 1.0580324569706065,
+    "dropped_pct": 0.4632823412139034
+   },
+   {
+    "cost_per_day": 37088.380952380954,
+    "late_pct": 1.1886292507532474,
+    "dropped_pct": 0.505904671172808
+   },
+   {
+    "cost_per_day": 31158.255952380954,
+    "late_pct": 1.3389747296995798,
+    "dropped_pct": 0.5491762937465443
+   },
+   {
+    "cost_per_day": 26835.678571428572,
+    "late_pct": 1.5533924990864465,
+    "dropped_pct": 0.585473332514663
+   },
+   {
+    "cost_per_day": 23578.785714285714,
+    "late_pct": 1.905861918158386,
+    "dropped_pct": 0.6238470920398638
+   },
+   {
+    "cost_per_day": 21005.47619047619,
+    "late_pct": 2.7928219015483324,
+    "dropped_pct": 0.6612032423647668
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 24778.904761904763,
+    "late_pct": 1.731646136972046,
+    "dropped_pct": 0.5468771221826798
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 23354.065476190477,
+    "late_pct": 2.1045518030709935,
+    "dropped_pct": 0.5767648527288124
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22367.32738095238,
+    "late_pct": 2.07901380571809,
+    "dropped_pct": 0.6003964823587211
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 25841.42261904762,
+    "late_pct": 1.5035006715513317,
+    "dropped_pct": 0.5158079603948482
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23747.446428571428,
+    "late_pct": 1.7553404228936604,
+    "dropped_pct": 0.5325205532018716
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 31079.369047619046,
+    "late_pct": 1.4519600006830773,
+    "dropped_pct": 0.5061394578141539
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22354.238095238095,
+    "late_pct": 1.8290644719586324,
+    "dropped_pct": 0.5272523191455297
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 36254.666666666664,
+    "late_pct": 1.2943210418640971,
+    "dropped_pct": 0.5298373721424778
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 26009.958333333332,
+    "late_pct": 1.520187056315797,
+    "dropped_pct": 0.5172876432408119
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 28498.97619047619,
+    "late_pct": 1.332071545892423,
+    "dropped_pct": 0.5086077324809201
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 42238.60119047619,
+    "late_pct": 1.1872607700405895,
+    "dropped_pct": 0.520248724220228
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 37969.71428571428,
+    "late_pct": 1.282973607821276,
+    "dropped_pct": 0.49376462168644664
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 29004.994047619046,
+    "late_pct": 1.4316230291533403,
+    "dropped_pct": 0.5292857740301586
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24244.940476190477,
+    "late_pct": 1.504506871938627,
+    "dropped_pct": 0.5278056260677848
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 25033.113095238095,
+    "late_pct": 1.5703525177971325,
+    "dropped_pct": 0.5199673174200015
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 23285.940476190477,
+    "late_pct": 2.0104512113227813,
+    "dropped_pct": 0.5881622127072942
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21604.54761904762,
+    "late_pct": 2.2904747441592237,
+    "dropped_pct": 0.6341819882748472
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22963.76785714286,
+    "late_pct": 2.06177136769162,
+    "dropped_pct": 0.6160898350817872
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22556.125,
+    "late_pct": 1.7513975791390397,
+    "dropped_pct": 0.5463052933855183
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21780.42261904762,
+    "late_pct": 2.0947035934176355,
+    "dropped_pct": 0.5728702781313824
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 23993.083333333332,
+    "late_pct": 1.6423384593709058,
+    "dropped_pct": 0.5890313289076309
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 24342.654761904763,
+    "late_pct": 1.567232421359334,
+    "dropped_pct": 0.5159165423686443
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22050.214285714286,
+    "late_pct": 1.9870380886677625,
+    "dropped_pct": 0.5311562304770676
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 23197.565476190477,
+    "late_pct": 1.7642017336001825,
+    "dropped_pct": 0.5725811405747798
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 26694.738095238095,
+    "late_pct": 1.5395653775516904,
+    "dropped_pct": 0.5433821363210394
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 29280.5,
+    "late_pct": 1.3553786911009176,
+    "dropped_pct": 0.5106722284257859
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 25157.791666666668,
+    "late_pct": 1.6203393315304053,
+    "dropped_pct": 0.5399327866982787
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28191.29761904762,
+    "late_pct": 1.2955533895374212,
+    "dropped_pct": 0.5006888888557799
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24474.613095238095,
+    "late_pct": 1.5443260019549057,
+    "dropped_pct": 0.5183044486396461
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 31990.571428571428,
+    "late_pct": 1.3472212245946973,
+    "dropped_pct": 0.5328630393099496
+   }
+  }
+ },
+ {
+  "scenario": "yesterday missing",
+  "panel": "huawei/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 44257.28861788618,
+    "late_pct": 0.6668825358306256,
+    "dropped_pct": 0.356492400497834
+   },
+   {
+    "cost_per_day": 36569.17479674797,
+    "late_pct": 0.7763128764948463,
+    "dropped_pct": 0.3662160226487315
+   },
+   {
+    "cost_per_day": 30656.79268292683,
+    "late_pct": 0.969149996737187,
+    "dropped_pct": 0.3756557785413593
+   },
+   {
+    "cost_per_day": 26398.613821138213,
+    "late_pct": 1.2733050139771127,
+    "dropped_pct": 0.38820960640105956
+   },
+   {
+    "cost_per_day": 23204.30487804878,
+    "late_pct": 1.7850060731561606,
+    "dropped_pct": 0.40809768330905716
+   },
+   {
+    "cost_per_day": 20683.536585365855,
+    "late_pct": 2.8621664389801444,
+    "dropped_pct": 0.44020575241190424
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 23959.79674796748,
+    "late_pct": 1.734745799266325,
+    "dropped_pct": 0.3851949004984243
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 22968.58943089431,
+    "late_pct": 2.175862224201734,
+    "dropped_pct": 0.39916579793479107
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22489.264227642278,
+    "late_pct": 1.9631503962459895,
+    "dropped_pct": 0.393348021280321
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 25830.48780487805,
+    "late_pct": 1.2372443657190517,
+    "dropped_pct": 0.3719747515058534
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23430.82113821138,
+    "late_pct": 1.5328068095082725,
+    "dropped_pct": 0.37635124391736513
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 33424.87804878049,
+    "late_pct": 1.16438769416114,
+    "dropped_pct": 0.37531955220839053
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22336.365853658535,
+    "late_pct": 1.7693216378163144,
+    "dropped_pct": 0.3751322492050656
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 35666.922764227646,
+    "late_pct": 0.9226354856052221,
+    "dropped_pct": 0.37945278160449086
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 26657.158536585364,
+    "late_pct": 1.2747323380241644,
+    "dropped_pct": 0.37242221234678796
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 29670.841463414636,
+    "late_pct": 1.0579398614635116,
+    "dropped_pct": 0.38186454572698064
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 42464.077235772354,
+    "late_pct": 0.8487940700702792,
+    "dropped_pct": 0.37466581407279986
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 38751.60162601626,
+    "late_pct": 0.9859262731829618,
+    "dropped_pct": 0.3702873857136036
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 27603.040650406503,
+    "late_pct": 1.1656705020292168,
+    "dropped_pct": 0.37473425335783545
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 23874.121951219513,
+    "late_pct": 1.1766370993230464,
+    "dropped_pct": 0.3795978194440043
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 24995.386178861787,
+    "late_pct": 1.2435882432006615,
+    "dropped_pct": 0.3750309934520802
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22242.154471544716,
+    "late_pct": 1.9403921634800616,
+    "dropped_pct": 0.39073385325786836
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 21648.70325203252,
+    "late_pct": 2.3753728315952456,
+    "dropped_pct": 0.3991565162924376
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22988.60569105691,
+    "late_pct": 2.1766220520593964,
+    "dropped_pct": 0.39369319459650964
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22416.247967479674,
+    "late_pct": 1.5229409452517397,
+    "dropped_pct": 0.3838000655216521
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21696.67886178862,
+    "late_pct": 2.172105868830137,
+    "dropped_pct": 0.40731914443296113
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 23967.967479674797,
+    "late_pct": 1.3761407378938313,
+    "dropped_pct": 0.39024331212089114
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 24183.154471544716,
+    "late_pct": 1.4325708337988,
+    "dropped_pct": 0.372662952744291
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21938.654471544716,
+    "late_pct": 2.058825954681786,
+    "dropped_pct": 0.3829278993829615
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 23354.62601626016,
+    "late_pct": 1.7259857733706154,
+    "dropped_pct": 0.38347367133643356
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 27845.182926829268,
+    "late_pct": 1.2658674678643087,
+    "dropped_pct": 0.37387743425208153
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 28877.983739837397,
+    "late_pct": 1.0376674482929087,
+    "dropped_pct": 0.36652593532514516
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 24910.138211382113,
+    "late_pct": 1.357671491261779,
+    "dropped_pct": 0.3743904718152592
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28126.552845528455,
+    "late_pct": 0.9320574934895623,
+    "dropped_pct": 0.3654422051068621
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24325.317073170732,
+    "late_pct": 1.2125196549186834,
+    "dropped_pct": 0.37481251022335266
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 31471.4918699187,
+    "late_pct": 0.9450901463706395,
+    "dropped_pct": 0.37302045461115835
+   }
+  }
+ },
+ {
+  "scenario": "last week quiet",
+  "panel": "azure/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 41200.07142857143,
+    "late_pct": 0.4481546534342804,
+    "dropped_pct": 0.048572507586319764
+   },
+   {
+    "cost_per_day": 34220.19642857143,
+    "late_pct": 0.6785233221641734,
+    "dropped_pct": 0.07363408824779147
+   },
+   {
+    "cost_per_day": 28915.14285714286,
+    "late_pct": 0.8600476516045057,
+    "dropped_pct": 0.11299490395122097
+   },
+   {
+    "cost_per_day": 24987.178571428572,
+    "late_pct": 1.088808931985194,
+    "dropped_pct": 0.15641794425750236
+   },
+   {
+    "cost_per_day": 22023.75,
+    "late_pct": 1.5073894826770198,
+    "dropped_pct": 0.20909627533927921
+   },
+   {
+    "cost_per_day": 19650.23214285714,
+    "late_pct": 2.401711039250807,
+    "dropped_pct": 0.2584566934102469
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 20852.60714285714,
+    "late_pct": 1.4842377489181395,
+    "dropped_pct": 0.15830936176431384
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 22466.60714285714,
+    "late_pct": 1.6749079598700412,
+    "dropped_pct": 0.197691330474269
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22407.48214285714,
+    "late_pct": 1.445139867069386,
+    "dropped_pct": 0.16216292388193074
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 21744.125,
+    "late_pct": 1.285867986082583,
+    "dropped_pct": 0.16573824133728726
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 22803.053571428572,
+    "late_pct": 1.3391380805577833,
+    "dropped_pct": 0.15636580778439718
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 22147.821428571428,
+    "late_pct": 1.2905821277192853,
+    "dropped_pct": 0.1562410971275389
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 26320.10714285714,
+    "late_pct": 1.0618406617378453,
+    "dropped_pct": 0.09150246517023136
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21290.053571428572,
+    "late_pct": 1.3830985445531698,
+    "dropped_pct": 0.16697562840069238
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 25404.73214285714,
+    "late_pct": 1.024774348351902,
+    "dropped_pct": 0.122305497323736
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 22451.0,
+    "late_pct": 1.5273703242236178,
+    "dropped_pct": 0.1507257398620067
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 26067.214285714286,
+    "late_pct": 1.0042281787624268,
+    "dropped_pct": 0.12117674620656141
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 28754.39285714286,
+    "late_pct": 0.8718766470252782,
+    "dropped_pct": 0.11429977912143766
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 25483.821428571428,
+    "late_pct": 1.0888848101746393,
+    "dropped_pct": 0.08996557432395218
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24607.428571428572,
+    "late_pct": 1.1570156296584486,
+    "dropped_pct": 0.1350805893905479
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 26368.89285714286,
+    "late_pct": 0.9154789635277926,
+    "dropped_pct": 0.09940216634054175
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 20877.85714285714,
+    "late_pct": 1.541357719188337,
+    "dropped_pct": 0.1629661555040392
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 22385.196428571428,
+    "late_pct": 1.6991597881290532,
+    "dropped_pct": 0.19643409488548094
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22365.48214285714,
+    "late_pct": 1.6078466398007447,
+    "dropped_pct": 0.19063544532492147
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22124.25,
+    "late_pct": 1.2055268347287091,
+    "dropped_pct": 0.14856129571728055
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21359.125,
+    "late_pct": 1.4466058765764465,
+    "dropped_pct": 0.1631766445035564
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 20797.803571428572,
+    "late_pct": 1.7428296354996777,
+    "dropped_pct": 0.19360367410798476
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 21120.75,
+    "late_pct": 1.4248678890309128,
+    "dropped_pct": 0.15442161341833047
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22926.875,
+    "late_pct": 1.1675974440746697,
+    "dropped_pct": 0.15343133359261726
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22108.785714285714,
+    "late_pct": 1.4227531092203805,
+    "dropped_pct": 0.1619809855520938
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 27488.75,
+    "late_pct": 0.8847865849810524,
+    "dropped_pct": 0.09531621513401509
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 23538.910714285714,
+    "late_pct": 1.2895772923358801,
+    "dropped_pct": 0.12211983491830905
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 26703.75,
+    "late_pct": 0.8427100484097967,
+    "dropped_pct": 0.10268889491468024
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 27506.01785714286,
+    "late_pct": 0.6843621388387129,
+    "dropped_pct": 0.07166287644400868
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24513.64285714286,
+    "late_pct": 1.044194119961688,
+    "dropped_pct": 0.11639272489685602
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 25336.23214285714,
+    "late_pct": 0.9604189420779068,
+    "dropped_pct": 0.11791392932031586
+   }
+  }
+ },
+ {
+  "scenario": "last week quiet",
+  "panel": "azure/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 33851.94285714286,
+    "late_pct": 2.0952181384382307,
+    "dropped_pct": 0.19462989757921148
+   },
+   {
+    "cost_per_day": 28152.542857142857,
+    "late_pct": 3.1002106677846664,
+    "dropped_pct": 0.34900222347988874
+   },
+   {
+    "cost_per_day": 23759.342857142856,
+    "late_pct": 4.09677668128979,
+    "dropped_pct": 0.5502021838225877
+   },
+   {
+    "cost_per_day": 20554.02857142857,
+    "late_pct": 5.559294332138273,
+    "dropped_pct": 0.7594525737700883
+   },
+   {
+    "cost_per_day": 18099.8,
+    "late_pct": 8.286774173794917,
+    "dropped_pct": 0.966859142861311
+   },
+   {
+    "cost_per_day": 16195.2,
+    "late_pct": 14.210804764330799,
+    "dropped_pct": 1.208693289701189
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 18246.628571428573,
+    "late_pct": 10.033872855844793,
+    "dropped_pct": 0.7593326926093498
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 18822.628571428573,
+    "late_pct": 9.126705511568446,
+    "dropped_pct": 0.8707327310465316
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 20235.2,
+    "late_pct": 8.395011378111654,
+    "dropped_pct": 0.7732766050570843
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 20612.371428571427,
+    "late_pct": 8.437257644913153,
+    "dropped_pct": 0.4105237079655798
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 18875.057142857142,
+    "late_pct": 7.568491317884665,
+    "dropped_pct": 0.4102916790210057
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 19389.2,
+    "late_pct": 7.630347789230909,
+    "dropped_pct": 0.7497720200745139
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22825.8,
+    "late_pct": 5.2465669231376815,
+    "dropped_pct": 0.36123259610344005
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 20184.97142857143,
+    "late_pct": 8.161116273047416,
+    "dropped_pct": 0.578431401606034
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 24309.457142857143,
+    "late_pct": 4.525638697562002,
+    "dropped_pct": 0.4064336757914881
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 20718.114285714284,
+    "late_pct": 8.1502026738703,
+    "dropped_pct": 0.6539291444956021
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24191.2,
+    "late_pct": 5.385139987398908,
+    "dropped_pct": 0.5094474813991223
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 25413.714285714286,
+    "late_pct": 4.041576064401858,
+    "dropped_pct": 0.5096694123983324
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 21029.542857142857,
+    "late_pct": 6.458748601733384,
+    "dropped_pct": 0.28070552277697547
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 20055.057142857142,
+    "late_pct": 5.720280083284651,
+    "dropped_pct": 0.5032501189711421
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 22221.085714285713,
+    "late_pct": 4.748651663427003,
+    "dropped_pct": 0.4287513534998025
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 18523.885714285716,
+    "late_pct": 10.224279098979146,
+    "dropped_pct": 0.7867489844513453
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 18989.17142857143,
+    "late_pct": 9.359617197130335,
+    "dropped_pct": 1.0428625820970072
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21495.14285714286,
+    "late_pct": 7.6150596508439765,
+    "dropped_pct": 0.9563385790432477
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 19617.371428571427,
+    "late_pct": 6.016122616190243,
+    "dropped_pct": 0.3559033733394779
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 18632.542857142857,
+    "late_pct": 7.6348497203001875,
+    "dropped_pct": 0.7438293192144376
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 17392.685714285715,
+    "late_pct": 11.033704097421404,
+    "dropped_pct": 0.9386217390480965
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 18686.885714285716,
+    "late_pct": 8.257327918846679,
+    "dropped_pct": 0.49050524522511074
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 20944.371428571427,
+    "late_pct": 5.547140654869718,
+    "dropped_pct": 0.4356689010336431
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 19792.257142857143,
+    "late_pct": 8.757986397514406,
+    "dropped_pct": 0.7637777368326446
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 23751.22857142857,
+    "late_pct": 4.716385857347802,
+    "dropped_pct": 0.35184334012960883
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 20800.02857142857,
+    "late_pct": 6.721297852246777,
+    "dropped_pct": 0.41874335321552786
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 21791.514285714286,
+    "late_pct": 4.024043134043209,
+    "dropped_pct": 0.36227357630065166
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 23449.371428571427,
+    "late_pct": 3.1520102190643513,
+    "dropped_pct": 0.302990467685219
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 21407.742857142857,
+    "late_pct": 5.5848341134099275,
+    "dropped_pct": 0.44568273692088584
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 21248.542857142857,
+    "late_pct": 4.938296442997193,
+    "dropped_pct": 0.46815395204679877
+   }
+  }
+ },
+ {
+  "scenario": "last week quiet",
+  "panel": "huawei/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 43852.32142857143,
+    "late_pct": 0.6462100011887286,
+    "dropped_pct": 0.20518210492529745
+   },
+   {
+    "cost_per_day": 37162.916666666664,
+    "late_pct": 0.7771322664522886,
+    "dropped_pct": 0.24780443488420184
+   },
+   {
+    "cost_per_day": 31249.02380952381,
+    "late_pct": 0.9271445057511268,
+    "dropped_pct": 0.2910760574579371
+   },
+   {
+    "cost_per_day": 26916.690476190477,
+    "late_pct": 1.136451827738722,
+    "dropped_pct": 0.3273730962260558
+   },
+   {
+    "cost_per_day": 23657.315476190477,
+    "late_pct": 1.4694043150338334,
+    "dropped_pct": 0.36584202672711313
+   },
+   {
+    "cost_per_day": 21049.130952380954,
+    "late_pct": 2.2068528094280224,
+    "dropped_pct": 0.4052396878306053
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22078.309523809523,
+    "late_pct": 1.6798326099473238,
+    "dropped_pct": 0.3309169754078944
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 24328.82738095238,
+    "late_pct": 1.5762481804139,
+    "dropped_pct": 0.33630063815664807
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 24044.863095238095,
+    "late_pct": 1.3957205198461615,
+    "dropped_pct": 0.32490332944402867
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 23412.255952380954,
+    "late_pct": 1.4249267431293955,
+    "dropped_pct": 0.26400168014493053
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 25010.39285714286,
+    "late_pct": 1.264699371498644,
+    "dropped_pct": 0.2724926468942283
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 23378.696428571428,
+    "late_pct": 1.3296171463513244,
+    "dropped_pct": 0.2888559178269433
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 28079.904761904763,
+    "late_pct": 1.1180822989986374,
+    "dropped_pct": 0.23796452443863736
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22354.303571428572,
+    "late_pct": 1.428628778770581,
+    "dropped_pct": 0.3126901686127438
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 26446.20238095238,
+    "late_pct": 0.9452301976425831,
+    "dropped_pct": 0.24541744409279803
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 23019.654761904763,
+    "late_pct": 1.2993455188436256,
+    "dropped_pct": 0.27791801575627695
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 29405.428571428572,
+    "late_pct": 1.0160004873073463,
+    "dropped_pct": 0.2506532887214442
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 29550.595238095237,
+    "late_pct": 0.9307895760583047,
+    "dropped_pct": 0.27233261971760353
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 26477.785714285714,
+    "late_pct": 1.2981165174991307,
+    "dropped_pct": 0.23682605469700868
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 26681.321428571428,
+    "late_pct": 1.0853765019094734,
+    "dropped_pct": 0.2719271149535483
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 26572.559523809523,
+    "late_pct": 1.104468656013505,
+    "dropped_pct": 0.26101220969489203
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22194.95238095238,
+    "late_pct": 1.60966877960144,
+    "dropped_pct": 0.31492504828798573
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 23886.47619047619,
+    "late_pct": 1.6239940711207164,
+    "dropped_pct": 0.36093868226381026
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 23051.666666666668,
+    "late_pct": 1.528787635133703,
+    "dropped_pct": 0.34610648058280397
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 23337.0,
+    "late_pct": 1.0936973794211338,
+    "dropped_pct": 0.2567503436864595
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 22258.279761904763,
+    "late_pct": 1.574103436198642,
+    "dropped_pct": 0.32346327173407374
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 22278.64285714286,
+    "late_pct": 1.6971075313440895,
+    "dropped_pct": 0.321272891840362
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22259.755952380954,
+    "late_pct": 1.4194543122516883,
+    "dropped_pct": 0.2818401785140747
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 24339.089285714286,
+    "late_pct": 1.035644408512429,
+    "dropped_pct": 0.24916104751992366
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 23083.238095238095,
+    "late_pct": 1.2907109093088063,
+    "dropped_pct": 0.277868670546554
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 28661.190476190477,
+    "late_pct": 1.0299598258674978,
+    "dropped_pct": 0.24234652487621489
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24330.26785714286,
+    "late_pct": 1.2993994882178015,
+    "dropped_pct": 0.26107110825568747
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 29290.339285714286,
+    "late_pct": 1.0004569438220596,
+    "dropped_pct": 0.288713805235808
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28760.363095238095,
+    "late_pct": 0.8686606531866571,
+    "dropped_pct": 0.24610433043896915
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 25935.57738095238,
+    "late_pct": 1.0286212552989826,
+    "dropped_pct": 0.2547030736875835
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 27134.404761904763,
+    "late_pct": 1.0683154343578884,
+    "dropped_pct": 0.263029621177249
+   }
+  }
+ },
+ {
+  "scenario": "last week quiet",
+  "panel": "huawei/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 44379.117886178865,
+    "late_pct": 0.28737001820583064,
+    "dropped_pct": 0.08037417561131802
+   },
+   {
+    "cost_per_day": 36680.80894308943,
+    "late_pct": 0.396526040371452,
+    "dropped_pct": 0.08959346364692172
+   },
+   {
+    "cost_per_day": 30760.780487804877,
+    "late_pct": 0.5888633041229575,
+    "dropped_pct": 0.09869699679602041
+   },
+   {
+    "cost_per_day": 26495.463414634145,
+    "late_pct": 0.8905453065056103,
+    "dropped_pct": 0.11102732502111176
+   },
+   {
+    "cost_per_day": 23295.02032520325,
+    "late_pct": 1.3969377806363756,
+    "dropped_pct": 0.13061213799483598
+   },
+   {
+    "cost_per_day": 20762.32113821138,
+    "late_pct": 2.449684917528949,
+    "dropped_pct": 0.16384919301418036
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21833.040650406503,
+    "late_pct": 1.893829299609378,
+    "dropped_pct": 0.11528209270910456
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 23424.052845528455,
+    "late_pct": 1.675536109691491,
+    "dropped_pct": 0.12265953513804334
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 24757.833333333332,
+    "late_pct": 1.4784024587446234,
+    "dropped_pct": 0.11635498589916268
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 23092.89837398374,
+    "late_pct": 1.4718590658898847,
+    "dropped_pct": 0.09532225353466349
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23991.142276422765,
+    "late_pct": 1.0580897543666274,
+    "dropped_pct": 0.09834374363135431
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 23011.585365853658,
+    "late_pct": 1.3025061947942067,
+    "dropped_pct": 0.107160872912974
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 29847.121951219513,
+    "late_pct": 0.765144763286168,
+    "dropped_pct": 0.09718291485351845
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22194.577235772358,
+    "late_pct": 1.3358506422571077,
+    "dropped_pct": 0.11205586306864515
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 27334.646341463416,
+    "late_pct": 0.6609189907658874,
+    "dropped_pct": 0.0920513644277635
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 22500.174796747968,
+    "late_pct": 1.2624801664354586,
+    "dropped_pct": 0.11151673663170591
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 29323.085365853658,
+    "late_pct": 0.6979510425032238,
+    "dropped_pct": 0.09860522238172133
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 31359.5,
+    "late_pct": 0.6623815707914055,
+    "dropped_pct": 0.10437936163044079
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28168.50406504065,
+    "late_pct": 0.9371920182484665,
+    "dropped_pct": 0.0936000608804791
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 26075.044715447155,
+    "late_pct": 0.871256399549751,
+    "dropped_pct": 0.10558483087546346
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 27770.20325203252,
+    "late_pct": 0.7670595040170419,
+    "dropped_pct": 0.10598208780076074
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21896.077235772358,
+    "late_pct": 1.6177291427399565,
+    "dropped_pct": 0.11384001355803418
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 23472.87398373984,
+    "late_pct": 1.6936818649394547,
+    "dropped_pct": 0.12779119561793192
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 23035.357723577235,
+    "late_pct": 1.5936402643423175,
+    "dropped_pct": 0.12387199141624096
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 23377.138211382113,
+    "late_pct": 0.7173365983412071,
+    "dropped_pct": 0.0971043914733412
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 22432.369918699187,
+    "late_pct": 1.42387158271697,
+    "dropped_pct": 0.10587002175920784
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 21942.227642276423,
+    "late_pct": 1.7766478963994976,
+    "dropped_pct": 0.12435506698557523
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 21940.922764227642,
+    "late_pct": 1.315792502772593,
+    "dropped_pct": 0.10926286744264462
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 23952.630081300813,
+    "late_pct": 0.8300175550275122,
+    "dropped_pct": 0.09914297013818181
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22378.19918699187,
+    "late_pct": 1.3297994524465409,
+    "dropped_pct": 0.11626486463887106
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 30182.49593495935,
+    "late_pct": 0.8137530454723378,
+    "dropped_pct": 0.0922031778204392
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24401.98780487805,
+    "late_pct": 1.2360146947419168,
+    "dropped_pct": 0.09584490495860262
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 28366.337398373984,
+    "late_pct": 0.7230669422341758,
+    "dropped_pct": 0.10021148063462608
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28392.264227642278,
+    "late_pct": 0.551257944917725,
+    "dropped_pct": 0.09458719003829359
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 25840.573170731706,
+    "late_pct": 0.7544248291199521,
+    "dropped_pct": 0.09640472971529135
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 26876.59756097561,
+    "late_pct": 0.6790438115283202,
+    "dropped_pct": 0.09833404857171217
+   }
+  }
+ },
+ {
+  "scenario": "last week spike",
+  "panel": "azure/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 41200.07142857143,
+    "late_pct": 0.4481546534342804,
+    "dropped_pct": 0.048572507586319764
+   },
+   {
+    "cost_per_day": 34220.19642857143,
+    "late_pct": 0.6785233221641734,
+    "dropped_pct": 0.07363408824779147
+   },
+   {
+    "cost_per_day": 28915.14285714286,
+    "late_pct": 0.8600476516045057,
+    "dropped_pct": 0.11299490395122097
+   },
+   {
+    "cost_per_day": 24987.178571428572,
+    "late_pct": 1.088808931985194,
+    "dropped_pct": 0.15641794425750236
+   },
+   {
+    "cost_per_day": 22023.75,
+    "late_pct": 1.5073894826770198,
+    "dropped_pct": 0.20909627533927921
+   },
+   {
+    "cost_per_day": 19650.23214285714,
+    "late_pct": 2.401711039250807,
+    "dropped_pct": 0.2584566934102469
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21672.75,
+    "late_pct": 1.366780232997951,
+    "dropped_pct": 0.15314687580055322
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 24306.285714285714,
+    "late_pct": 1.2711723837623434,
+    "dropped_pct": 0.1584311062726944
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 24206.410714285714,
+    "late_pct": 1.1252603594684814,
+    "dropped_pct": 0.15257090930942432
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24534.64285714286,
+    "late_pct": 0.9783933852501421,
+    "dropped_pct": 0.14017357880963027
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23237.464285714286,
+    "late_pct": 1.2021060010140843,
+    "dropped_pct": 0.15128641053764452
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 23708.946428571428,
+    "late_pct": 1.3155559758665842,
+    "dropped_pct": 0.13915054342608124
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22558.303571428572,
+    "late_pct": 1.3514874233551308,
+    "dropped_pct": 0.14746189573973362
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21086.464285714286,
+    "late_pct": 1.3906913637195883,
+    "dropped_pct": 0.16471159713051722
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 28087.053571428572,
+    "late_pct": 0.8484374398777031,
+    "dropped_pct": 0.11214572042819988
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 34279.482142857145,
+    "late_pct": 0.6970801324902833,
+    "dropped_pct": 0.08704326752793119
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 28096.10714285714,
+    "late_pct": 0.8622730657908858,
+    "dropped_pct": 0.11165238102427899
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 28557.910714285714,
+    "late_pct": 0.8309133550503998,
+    "dropped_pct": 0.09993613032587058
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 30624.964285714286,
+    "late_pct": 0.7012493971880395,
+    "dropped_pct": 0.09421091028258863
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 39506.517857142855,
+    "late_pct": 0.5455761141373096,
+    "dropped_pct": 0.07754565454918147
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 33282.125,
+    "late_pct": 0.6994697577007919,
+    "dropped_pct": 0.07816932105380686
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22127.375,
+    "late_pct": 1.2874079408551773,
+    "dropped_pct": 0.16516579952196628
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 24098.089285714286,
+    "late_pct": 1.2366215990499763,
+    "dropped_pct": 0.17000238121131603
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22519.428571428572,
+    "late_pct": 1.2906786275180675,
+    "dropped_pct": 0.15976285886374278
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24339.964285714286,
+    "late_pct": 1.0603993652539754,
+    "dropped_pct": 0.14294447479232184
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 21971.625,
+    "late_pct": 1.3282894344470062,
+    "dropped_pct": 0.17564442870093377
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 24489.303571428572,
+    "late_pct": 1.0956933640305981,
+    "dropped_pct": 0.14995992646620604
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 24675.85714285714,
+    "late_pct": 0.9840972199894297,
+    "dropped_pct": 0.13583190299963735
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 23170.589285714286,
+    "late_pct": 1.2134416055389996,
+    "dropped_pct": 0.14167214675396994
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 24036.928571428572,
+    "late_pct": 1.1093931597011566,
+    "dropped_pct": 0.14167604184343682
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 24945.071428571428,
+    "late_pct": 0.9858135799489417,
+    "dropped_pct": 0.1281558090448198
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 25614.39285714286,
+    "late_pct": 0.9507675609416696,
+    "dropped_pct": 0.12493755551895103
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 28379.01785714286,
+    "late_pct": 0.7707800671337821,
+    "dropped_pct": 0.09766407377686598
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 30909.928571428572,
+    "late_pct": 0.624791323347145,
+    "dropped_pct": 0.06939965432748747
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 35764.267857142855,
+    "late_pct": 0.7422421744293707,
+    "dropped_pct": 0.10895361899805112
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 33099.80357142857,
+    "late_pct": 0.7180583226571616,
+    "dropped_pct": 0.08572756945682365
+   }
+  }
+ },
+ {
+  "scenario": "last week spike",
+  "panel": "azure/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 33851.94285714286,
+    "late_pct": 2.0952181384382307,
+    "dropped_pct": 0.19462989757921148
+   },
+   {
+    "cost_per_day": 28152.542857142857,
+    "late_pct": 3.1002106677846664,
+    "dropped_pct": 0.34900222347988874
+   },
+   {
+    "cost_per_day": 23759.342857142856,
+    "late_pct": 4.09677668128979,
+    "dropped_pct": 0.5502021838225877
+   },
+   {
+    "cost_per_day": 20554.02857142857,
+    "late_pct": 5.559294332138273,
+    "dropped_pct": 0.7594525737700883
+   },
+   {
+    "cost_per_day": 18099.8,
+    "late_pct": 8.286774173794917,
+    "dropped_pct": 0.966859142861311
+   },
+   {
+    "cost_per_day": 16195.2,
+    "late_pct": 14.210804764330799,
+    "dropped_pct": 1.208693289701189
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 18545.571428571428,
+    "late_pct": 7.616816293926561,
+    "dropped_pct": 0.7598555258365174
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 19796.485714285714,
+    "late_pct": 6.125196224437838,
+    "dropped_pct": 0.8247928094836974
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 19881.77142857143,
+    "late_pct": 5.709344479863473,
+    "dropped_pct": 0.7646382567832983
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 20706.17142857143,
+    "late_pct": 4.470367835048057,
+    "dropped_pct": 0.3866682413217841
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 19257.942857142858,
+    "late_pct": 5.423030746806493,
+    "dropped_pct": 0.42569791693520076
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 20664.114285714284,
+    "late_pct": 5.66784966530457,
+    "dropped_pct": 0.7001903006627513
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 19557.6,
+    "late_pct": 6.415422398344954,
+    "dropped_pct": 0.49047039372076995
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 19994.914285714287,
+    "late_pct": 6.90815165855676,
+    "dropped_pct": 0.49563365161878636
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 23196.6,
+    "late_pct": 4.170525184871785,
+    "dropped_pct": 0.54471709815677
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 27754.4,
+    "late_pct": 3.920560353865334,
+    "dropped_pct": 0.5814175034213697
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24356.114285714284,
+    "late_pct": 3.8819807093905827,
+    "dropped_pct": 0.5123302880811437
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 23837.685714285715,
+    "late_pct": 3.849937792313052,
+    "dropped_pct": 0.4682361687042701
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 25557.685714285715,
+    "late_pct": 3.019117509694696,
+    "dropped_pct": 0.28943968557829747
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 31527.77142857143,
+    "late_pct": 2.682100247636793,
+    "dropped_pct": 0.29876826829333747
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 27049.22857142857,
+    "late_pct": 3.107325676602837,
+    "dropped_pct": 0.3484716233402597
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 18517.342857142856,
+    "late_pct": 7.7219799636188515,
+    "dropped_pct": 0.8203661861392761
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 19699.057142857142,
+    "late_pct": 6.681102328545756,
+    "dropped_pct": 0.8543133366315592
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 19095.371428571427,
+    "late_pct": 7.116005387067903,
+    "dropped_pct": 0.7673782165471152
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 20034.285714285714,
+    "late_pct": 4.7687856883929785,
+    "dropped_pct": 0.44699839189482954
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 18576.85714285714,
+    "late_pct": 7.3231016472739965,
+    "dropped_pct": 0.6582987141200756
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 20206.371428571427,
+    "late_pct": 5.648827895249172,
+    "dropped_pct": 0.7624069580299959
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 20973.714285714286,
+    "late_pct": 4.2632273346356495,
+    "dropped_pct": 0.41765391976419486
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 19459.714285714286,
+    "late_pct": 6.822595950243398,
+    "dropped_pct": 0.48876481115672366
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 20432.428571428572,
+    "late_pct": 5.818393291182821,
+    "dropped_pct": 0.7369754459054499
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 20776.742857142857,
+    "late_pct": 5.042271933021217,
+    "dropped_pct": 0.45693071625815107
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 22219.657142857144,
+    "late_pct": 4.815207948298973,
+    "dropped_pct": 0.6207933239004783
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 23673.14285714286,
+    "late_pct": 3.4268753202897773,
+    "dropped_pct": 0.3949760434763782
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 25972.485714285714,
+    "late_pct": 2.507188361919295,
+    "dropped_pct": 0.20770919171769867
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 29185.457142857143,
+    "late_pct": 2.943491766500438,
+    "dropped_pct": 0.3288763884608085
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 26953.514285714286,
+    "late_pct": 3.286845743041851,
+    "dropped_pct": 0.36305084846848906
+   }
+  }
+ },
+ {
+  "scenario": "last week spike",
+  "panel": "huawei/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 43852.32142857143,
+    "late_pct": 0.6462100011887286,
+    "dropped_pct": 0.20518210492529745
+   },
+   {
+    "cost_per_day": 37162.916666666664,
+    "late_pct": 0.7771322664522886,
+    "dropped_pct": 0.24780443488420184
+   },
+   {
+    "cost_per_day": 31249.02380952381,
+    "late_pct": 0.9271445057511268,
+    "dropped_pct": 0.2910760574579371
+   },
+   {
+    "cost_per_day": 26916.690476190477,
+    "late_pct": 1.136451827738722,
+    "dropped_pct": 0.3273730962260558
+   },
+   {
+    "cost_per_day": 23657.315476190477,
+    "late_pct": 1.4694043150338334,
+    "dropped_pct": 0.36584202672711313
+   },
+   {
+    "cost_per_day": 21049.130952380954,
+    "late_pct": 2.2068528094280224,
+    "dropped_pct": 0.4052396878306053
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22373.363095238095,
+    "late_pct": 1.382272801015918,
+    "dropped_pct": 0.34321988736231174
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 26561.690476190477,
+    "late_pct": 1.2013827606702654,
+    "dropped_pct": 0.31312589864321244
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 26364.345238095237,
+    "late_pct": 1.146758717598878,
+    "dropped_pct": 0.3204579557028127
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 26965.535714285714,
+    "late_pct": 1.0009878357844606,
+    "dropped_pct": 0.24273263398149453
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 24979.184523809523,
+    "late_pct": 1.0010595693894475,
+    "dropped_pct": 0.24688586070839016
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 25393.595238095237,
+    "late_pct": 0.9751343920413706,
+    "dropped_pct": 0.2485999451330542
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 24212.660714285714,
+    "late_pct": 1.147618861507142,
+    "dropped_pct": 0.251394119200779
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22231.291666666668,
+    "late_pct": 1.2341443627395876,
+    "dropped_pct": 0.31770294411150163
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 31007.52380952381,
+    "late_pct": 0.8578773242197664,
+    "dropped_pct": 0.2318594745456183
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 35603.505952380954,
+    "late_pct": 0.767805265448383,
+    "dropped_pct": 0.23658089698638307
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 31193.470238095237,
+    "late_pct": 0.8496622355498593,
+    "dropped_pct": 0.2710057514814326
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 31334.821428571428,
+    "late_pct": 0.8480945020181353,
+    "dropped_pct": 0.2770185245676924
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 32692.863095238095,
+    "late_pct": 0.74119256048412,
+    "dropped_pct": 0.2543744969756819
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 43174.482142857145,
+    "late_pct": 0.7034379222062979,
+    "dropped_pct": 0.23835914997885668
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 37198.46428571428,
+    "late_pct": 0.760844148770604,
+    "dropped_pct": 0.25986750107937784
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 23948.190476190477,
+    "late_pct": 1.2017066712512425,
+    "dropped_pct": 0.29816428680280893
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 25920.803571428572,
+    "late_pct": 1.279327597205381,
+    "dropped_pct": 0.3588817803278668
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 23725.95238095238,
+    "late_pct": 1.358875674660202,
+    "dropped_pct": 0.33147989390649085
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 26701.97619047619,
+    "late_pct": 0.9420286453180842,
+    "dropped_pct": 0.2653573706648397
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23868.178571428572,
+    "late_pct": 1.2420140328360185,
+    "dropped_pct": 0.30247257386133636
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 26869.970238095237,
+    "late_pct": 1.1251721759211482,
+    "dropped_pct": 0.312319826966426
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 27089.64285714286,
+    "late_pct": 0.9014717232642121,
+    "dropped_pct": 0.2621594029984174
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 24282.184523809523,
+    "late_pct": 1.0377014868684984,
+    "dropped_pct": 0.25147784794028627
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 25804.214285714286,
+    "late_pct": 1.0814290749406748,
+    "dropped_pct": 0.2802689184154439
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 27022.285714285714,
+    "late_pct": 1.0187861590392528,
+    "dropped_pct": 0.24940291613835588
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 28176.470238095237,
+    "late_pct": 0.917885597653182,
+    "dropped_pct": 0.2546319477626392
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 31252.595238095237,
+    "late_pct": 0.8029975554767539,
+    "dropped_pct": 0.2661453329574162
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 31126.565476190477,
+    "late_pct": 0.7367809948076061,
+    "dropped_pct": 0.26130395665416034
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 40523.68452380953,
+    "late_pct": 0.7085735061796171,
+    "dropped_pct": 0.24422291484635458
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 36475.51190476191,
+    "late_pct": 0.8074349433186616,
+    "dropped_pct": 0.25739489405854593
+   }
+  }
+ },
+ {
+  "scenario": "last week spike",
+  "panel": "huawei/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 44379.117886178865,
+    "late_pct": 0.28737001820583064,
+    "dropped_pct": 0.08037417561131802
+   },
+   {
+    "cost_per_day": 36680.80894308943,
+    "late_pct": 0.396526040371452,
+    "dropped_pct": 0.08959346364692172
+   },
+   {
+    "cost_per_day": 30760.780487804877,
+    "late_pct": 0.5888633041229575,
+    "dropped_pct": 0.09869699679602041
+   },
+   {
+    "cost_per_day": 26495.463414634145,
+    "late_pct": 0.8905453065056103,
+    "dropped_pct": 0.11102732502111176
+   },
+   {
+    "cost_per_day": 23295.02032520325,
+    "late_pct": 1.3969377806363756,
+    "dropped_pct": 0.13061213799483598
+   },
+   {
+    "cost_per_day": 20762.32113821138,
+    "late_pct": 2.449684917528949,
+    "dropped_pct": 0.16384919301418036
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22163.19512195122,
+    "late_pct": 1.3012152497026375,
+    "dropped_pct": 0.11458860704573176
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 25963.47154471545,
+    "late_pct": 0.9493886529941935,
+    "dropped_pct": 0.10543536088587337
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 26030.756097560974,
+    "late_pct": 0.8955007327847748,
+    "dropped_pct": 0.11110369200457426
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 26319.731707317074,
+    "late_pct": 0.7773344476018483,
+    "dropped_pct": 0.09628210905805955
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 24648.93089430894,
+    "late_pct": 0.7812118513038246,
+    "dropped_pct": 0.09623595632991941
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 25304.963414634145,
+    "late_pct": 0.7280536947921059,
+    "dropped_pct": 0.09560951675661966
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 24511.772357723577,
+    "late_pct": 0.9204186589770529,
+    "dropped_pct": 0.09586182558333621
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22520.654471544716,
+    "late_pct": 0.7849192325255282,
+    "dropped_pct": 0.10669529439243898
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 30220.30487804878,
+    "late_pct": 0.5721065314492674,
+    "dropped_pct": 0.09273693956191065
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 35611.0243902439,
+    "late_pct": 0.40143918493195085,
+    "dropped_pct": 0.09404088384271074
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 30646.308943089432,
+    "late_pct": 0.5999150594257001,
+    "dropped_pct": 0.09593484913079457
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 30613.308943089432,
+    "late_pct": 0.4922113779102647,
+    "dropped_pct": 0.09603240974380288
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 32292.711382113823,
+    "late_pct": 0.3786381083173226,
+    "dropped_pct": 0.09106222129770351
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 42954.186991869916,
+    "late_pct": 0.34419343286998033,
+    "dropped_pct": 0.09038439255766963
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 36287.313008130084,
+    "late_pct": 0.38080643701479727,
+    "dropped_pct": 0.09170401746935108
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 23599.825203252032,
+    "late_pct": 1.086670657936616,
+    "dropped_pct": 0.1077384932297638
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 25427.30487804878,
+    "late_pct": 1.029827061127277,
+    "dropped_pct": 0.11379240609671276
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 23698.235772357722,
+    "late_pct": 1.1443563344988152,
+    "dropped_pct": 0.1086037759456941
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 26264.02845528455,
+    "late_pct": 0.5851056538159749,
+    "dropped_pct": 0.09900724505930682
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23453.552845528455,
+    "late_pct": 1.0694818999377058,
+    "dropped_pct": 0.10676319105841016
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 26260.585365853658,
+    "late_pct": 0.8989627652998429,
+    "dropped_pct": 0.10859945329024735
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 26450.341463414636,
+    "late_pct": 0.6036763267267463,
+    "dropped_pct": 0.09978094916261268
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 23662.869918699187,
+    "late_pct": 0.8515387104659864,
+    "dropped_pct": 0.09786639045057499
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 25195.18699186992,
+    "late_pct": 0.8918034598580095,
+    "dropped_pct": 0.10187449286705524
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 26493.516260162603,
+    "late_pct": 0.754057203156504,
+    "dropped_pct": 0.0939838096256732
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 27714.67886178862,
+    "late_pct": 0.638387820347338,
+    "dropped_pct": 0.08938410820351356
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 30607.406504065042,
+    "late_pct": 0.4623484382598455,
+    "dropped_pct": 0.09784321307914423
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 31953.630081300813,
+    "late_pct": 0.34118919594435054,
+    "dropped_pct": 0.09169686655035274
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 40532.13821138212,
+    "late_pct": 0.3620883358718374,
+    "dropped_pct": 0.09440880201567169
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 35611.97967479675,
+    "late_pct": 0.4368860797910215,
+    "dropped_pct": 0.09141031122971033
+   }
+  }
+ },
+ {
+  "scenario": "last week missing",
+  "panel": "azure/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 41200.07142857143,
+    "late_pct": 0.4481546534342804,
+    "dropped_pct": 0.048572507586319764
+   },
+   {
+    "cost_per_day": 34220.19642857143,
+    "late_pct": 0.6785233221641734,
+    "dropped_pct": 0.07363408824779147
+   },
+   {
+    "cost_per_day": 28915.14285714286,
+    "late_pct": 0.8600476516045057,
+    "dropped_pct": 0.11299490395122097
+   },
+   {
+    "cost_per_day": 24987.178571428572,
+    "late_pct": 1.088808931985194,
+    "dropped_pct": 0.15641794425750236
+   },
+   {
+    "cost_per_day": 22023.75,
+    "late_pct": 1.5073894826770198,
+    "dropped_pct": 0.20909627533927921
+   },
+   {
+    "cost_per_day": 19650.23214285714,
+    "late_pct": 2.401711039250807,
+    "dropped_pct": 0.2584566934102469
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22016.214285714286,
+    "late_pct": 1.3768402411472818,
+    "dropped_pct": 0.16174207350092318
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 22168.964285714286,
+    "late_pct": 1.6569848363353321,
+    "dropped_pct": 0.19747350434487015
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 26764.785714285714,
+    "late_pct": 1.2274202329354076,
+    "dropped_pct": 0.16561439266253192
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24551.660714285714,
+    "late_pct": 1.179972232353782,
+    "dropped_pct": 0.16859241825662
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23027.60714285714,
+    "late_pct": 1.3498342761095987,
+    "dropped_pct": 0.1595617613833801
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 22261.053571428572,
+    "late_pct": 1.3296126287981682,
+    "dropped_pct": 0.16533409292061677
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 29264.160714285714,
+    "late_pct": 0.8879636539786715,
+    "dropped_pct": 0.08912775088933458
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21500.178571428572,
+    "late_pct": 1.3862750760529,
+    "dropped_pct": 0.1573806601452754
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 28963.625,
+    "late_pct": 0.8995244460052229,
+    "dropped_pct": 0.12125661908122484
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 22381.785714285714,
+    "late_pct": 1.6468888327511144,
+    "dropped_pct": 0.17314529162354628
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 27453.035714285714,
+    "late_pct": 0.9339555185246617,
+    "dropped_pct": 0.11769316554386484
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 32397.946428571428,
+    "late_pct": 0.8421575241101951,
+    "dropped_pct": 0.11854738729258056
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 24258.23214285714,
+    "late_pct": 1.2480592778861372,
+    "dropped_pct": 0.0996752382334676
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24308.464285714286,
+    "late_pct": 1.2744081899790922,
+    "dropped_pct": 0.15372913963483842
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 27408.0,
+    "late_pct": 0.8879926133299303,
+    "dropped_pct": 0.10250605364627426
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 20723.339285714286,
+    "late_pct": 1.5292328676246507,
+    "dropped_pct": 0.16403744191514816
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 22905.410714285714,
+    "late_pct": 1.5394258403589016,
+    "dropped_pct": 0.19098845640571743
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22905.64285714286,
+    "late_pct": 1.417281941561246,
+    "dropped_pct": 0.18060530058983354
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22802.375,
+    "late_pct": 1.1402995499227964,
+    "dropped_pct": 0.14891173915449707
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 23187.964285714286,
+    "late_pct": 1.2149913578464957,
+    "dropped_pct": 0.1605653858353109
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 20657.839285714286,
+    "late_pct": 1.8376315723024617,
+    "dropped_pct": 0.19641208168234417
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 21528.446428571428,
+    "late_pct": 1.411511505903971,
+    "dropped_pct": 0.15166120818251502
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 23570.5,
+    "late_pct": 1.0100308514210252,
+    "dropped_pct": 0.14966690771248958
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22419.464285714286,
+    "late_pct": 1.3156485526568733,
+    "dropped_pct": 0.15436079994118818
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 29167.5,
+    "late_pct": 0.7986795671399872,
+    "dropped_pct": 0.09384334151012101
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24131.821428571428,
+    "late_pct": 1.2267684765936573,
+    "dropped_pct": 0.12362575024011692
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 26716.85714285714,
+    "late_pct": 0.8886448989790838,
+    "dropped_pct": 0.10452991929017688
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 27723.321428571428,
+    "late_pct": 0.6785155833515449,
+    "dropped_pct": 0.07593119491565638
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 24798.589285714286,
+    "late_pct": 1.039405154346501,
+    "dropped_pct": 0.11892900970951635
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 25011.25,
+    "late_pct": 1.0193862860358895,
+    "dropped_pct": 0.12662841574817177
+   }
+  }
+ },
+ {
+  "scenario": "last week missing",
+  "panel": "azure/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 33851.94285714286,
+    "late_pct": 2.0952181384382307,
+    "dropped_pct": 0.19462989757921148
+   },
+   {
+    "cost_per_day": 28152.542857142857,
+    "late_pct": 3.1002106677846664,
+    "dropped_pct": 0.34900222347988874
+   },
+   {
+    "cost_per_day": 23759.342857142856,
+    "late_pct": 4.09677668128979,
+    "dropped_pct": 0.5502021838225877
+   },
+   {
+    "cost_per_day": 20554.02857142857,
+    "late_pct": 5.559294332138273,
+    "dropped_pct": 0.7594525737700883
+   },
+   {
+    "cost_per_day": 18099.8,
+    "late_pct": 8.286774173794917,
+    "dropped_pct": 0.966859142861311
+   },
+   {
+    "cost_per_day": 16195.2,
+    "late_pct": 14.210804764330799,
+    "dropped_pct": 1.208693289701189
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 18852.77142857143,
+    "late_pct": 8.316252906356677,
+    "dropped_pct": 0.7641096018492197
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 18994.514285714286,
+    "late_pct": 9.060039461302932,
+    "dropped_pct": 0.8693552141919576
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 22651.82857142857,
+    "late_pct": 7.031951299179807,
+    "dropped_pct": 0.7566420213243958
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 22556.17142857143,
+    "late_pct": 7.469114871607672,
+    "dropped_pct": 0.4711060314691739
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 19035.285714285714,
+    "late_pct": 7.272992245094604,
+    "dropped_pct": 0.4473708597481348
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 19309.057142857142,
+    "late_pct": 7.802814448887013,
+    "dropped_pct": 0.818425323500377
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 24259.657142857144,
+    "late_pct": 4.151295556995113,
+    "dropped_pct": 0.3502088864512859
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 20465.314285714285,
+    "late_pct": 7.644482399277026,
+    "dropped_pct": 0.5731944331812908
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 25910.85714285714,
+    "late_pct": 3.92894966626769,
+    "dropped_pct": 0.43889967444743044
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 20878.542857142857,
+    "late_pct": 8.89531847281432,
+    "dropped_pct": 0.7910054263452656
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 24890.057142857142,
+    "late_pct": 4.976295111003468,
+    "dropped_pct": 0.5281757411007223
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 26404.8,
+    "late_pct": 3.862215956468829,
+    "dropped_pct": 0.5059954136971112
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 20182.742857142857,
+    "late_pct": 7.227882927025602,
+    "dropped_pct": 0.3324197723520794
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 19908.685714285715,
+    "late_pct": 6.493397398378362,
+    "dropped_pct": 0.565061476123475
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 22646.114285714284,
+    "late_pct": 4.552766097677121,
+    "dropped_pct": 0.4581992965731943
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 18616.14285714286,
+    "late_pct": 10.167315000207445,
+    "dropped_pct": 0.7884629536166943
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 19302.514285714286,
+    "late_pct": 8.595402399869336,
+    "dropped_pct": 1.031555698957194
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 21753.285714285714,
+    "late_pct": 7.219267034615687,
+    "dropped_pct": 0.9649062613168324
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 20103.97142857143,
+    "late_pct": 5.349402167495592,
+    "dropped_pct": 0.34213912287960757
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 19794.97142857143,
+    "late_pct": 6.265440621683733,
+    "dropped_pct": 0.736491610201278
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 17180.6,
+    "late_pct": 11.63388631085561,
+    "dropped_pct": 0.9840324849253663
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 19471.914285714287,
+    "late_pct": 7.946992829062026,
+    "dropped_pct": 0.5275882495914195
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 21649.914285714287,
+    "late_pct": 5.03819772327796,
+    "dropped_pct": 0.4098591148162095
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 20617.342857142856,
+    "late_pct": 8.332449831770337,
+    "dropped_pct": 0.7432947895992529
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 24965.8,
+    "late_pct": 3.9356949472998863,
+    "dropped_pct": 0.3509132376356014
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 21141.514285714286,
+    "late_pct": 6.3412076166780205,
+    "dropped_pct": 0.46747108582701846
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 21676.22857142857,
+    "late_pct": 4.126964581355678,
+    "dropped_pct": 0.39914779199801204
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 23522.2,
+    "late_pct": 3.160055873377665,
+    "dropped_pct": 0.3183300491095135
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 21631.714285714286,
+    "late_pct": 5.660986665635643,
+    "dropped_pct": 0.5178317192938574
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 21025.314285714285,
+    "late_pct": 5.1013310909585305,
+    "dropped_pct": 0.4889006071587848
+   }
+  }
+ },
+ {
+  "scenario": "last week missing",
+  "panel": "huawei/test_days",
+  "hpa": [
+   {
+    "cost_per_day": 43852.32142857143,
+    "late_pct": 0.6462100011887286,
+    "dropped_pct": 0.20518210492529745
+   },
+   {
+    "cost_per_day": 37162.916666666664,
+    "late_pct": 0.7771322664522886,
+    "dropped_pct": 0.24780443488420184
+   },
+   {
+    "cost_per_day": 31249.02380952381,
+    "late_pct": 0.9271445057511268,
+    "dropped_pct": 0.2910760574579371
+   },
+   {
+    "cost_per_day": 26916.690476190477,
+    "late_pct": 1.136451827738722,
+    "dropped_pct": 0.3273730962260558
+   },
+   {
+    "cost_per_day": 23657.315476190477,
+    "late_pct": 1.4694043150338334,
+    "dropped_pct": 0.36584202672711313
+   },
+   {
+    "cost_per_day": 21049.130952380954,
+    "late_pct": 2.2068528094280224,
+    "dropped_pct": 0.4052396878306053
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22490.988095238095,
+    "late_pct": 1.569687998304702,
+    "dropped_pct": 0.33061915209392445
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 23629.95238095238,
+    "late_pct": 1.605686723791688,
+    "dropped_pct": 0.34027455840900817
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 28355.75,
+    "late_pct": 1.2282685557933841,
+    "dropped_pct": 0.30308814758643066
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24900.434523809523,
+    "late_pct": 1.248360366216409,
+    "dropped_pct": 0.2685628472173938
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 25271.595238095237,
+    "late_pct": 1.2241392808023943,
+    "dropped_pct": 0.28231215414795885
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 23876.20238095238,
+    "late_pct": 1.3400245745505004,
+    "dropped_pct": 0.2954267061389223
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 32519.946428571428,
+    "late_pct": 0.9733159651823865,
+    "dropped_pct": 0.23686184974812372
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22487.339285714286,
+    "late_pct": 1.4182898977657001,
+    "dropped_pct": 0.3103275993086272
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 29157.916666666668,
+    "late_pct": 0.8846262110925954,
+    "dropped_pct": 0.2366106032645896
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 22957.553571428572,
+    "late_pct": 1.4422546714145137,
+    "dropped_pct": 0.285946717854065
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 31767.404761904763,
+    "late_pct": 0.9963948178973274,
+    "dropped_pct": 0.24847492631137041
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 35056.84523809524,
+    "late_pct": 0.9088276427587045,
+    "dropped_pct": 0.27890352999427026
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 24777.869047619046,
+    "late_pct": 1.483379508260381,
+    "dropped_pct": 0.2555898149670865
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 26509.696428571428,
+    "late_pct": 1.149550359103171,
+    "dropped_pct": 0.27881239741708225
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 27791.410714285714,
+    "late_pct": 1.1014775969470696,
+    "dropped_pct": 0.26162953624352653
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21994.446428571428,
+    "late_pct": 1.633434826616657,
+    "dropped_pct": 0.31470693381480525
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 24401.190476190477,
+    "late_pct": 1.505632435465099,
+    "dropped_pct": 0.3606678053453914
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 23483.45238095238,
+    "late_pct": 1.3824561010256826,
+    "dropped_pct": 0.33882581073041923
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24202.07738095238,
+    "late_pct": 1.0350294144725969,
+    "dropped_pct": 0.2572312606466121
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 24250.70238095238,
+    "late_pct": 1.2959347196511846,
+    "dropped_pct": 0.314302687293464
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 22025.315476190477,
+    "late_pct": 1.803559727882658,
+    "dropped_pct": 0.3104851470816462
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22455.904761904763,
+    "late_pct": 1.365329558151101,
+    "dropped_pct": 0.2851624600082535
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 24703.625,
+    "late_pct": 0.9713098138753045,
+    "dropped_pct": 0.24994024329948236
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 23364.136904761905,
+    "late_pct": 1.2956718888678374,
+    "dropped_pct": 0.2740975330673152
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 30284.190476190477,
+    "late_pct": 1.0305363416041964,
+    "dropped_pct": 0.24713322101048096
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 25472.48214285714,
+    "late_pct": 1.2325818901164023,
+    "dropped_pct": 0.2660572838074031
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 29167.89285714286,
+    "late_pct": 1.0568842622242216,
+    "dropped_pct": 0.29752653859615164
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 29023.85714285714,
+    "late_pct": 0.8783766005760572,
+    "dropped_pct": 0.2511349082809588
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 25825.32738095238,
+    "late_pct": 1.0828226935052163,
+    "dropped_pct": 0.263392092569779
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 26916.511904761905,
+    "late_pct": 1.0687321516264496,
+    "dropped_pct": 0.26007976672021216
+   }
+  }
+ },
+ {
+  "scenario": "last week missing",
+  "panel": "huawei/test_apps",
+  "hpa": [
+   {
+    "cost_per_day": 44379.117886178865,
+    "late_pct": 0.28737001820583064,
+    "dropped_pct": 0.08037417561131802
+   },
+   {
+    "cost_per_day": 36680.80894308943,
+    "late_pct": 0.396526040371452,
+    "dropped_pct": 0.08959346364692172
+   },
+   {
+    "cost_per_day": 30760.780487804877,
+    "late_pct": 0.5888633041229575,
+    "dropped_pct": 0.09869699679602041
+   },
+   {
+    "cost_per_day": 26495.463414634145,
+    "late_pct": 0.8905453065056103,
+    "dropped_pct": 0.11102732502111176
+   },
+   {
+    "cost_per_day": 23295.02032520325,
+    "late_pct": 1.3969377806363756,
+    "dropped_pct": 0.13061213799483598
+   },
+   {
+    "cost_per_day": 20762.32113821138,
+    "late_pct": 2.449684917528949,
+    "dropped_pct": 0.16384919301418036
+   }
+  ],
+  "ppo": {
+   "hpa-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 22315.41869918699,
+    "late_pct": 1.72175041527282,
+    "dropped_pct": 0.11880340774682815
+   },
+   "hpa-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 23034.369918699187,
+    "late_pct": 1.7386800435225733,
+    "dropped_pct": 0.12811450735173105
+   },
+   "hpa-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 29412.43089430894,
+    "late_pct": 1.22207316830353,
+    "dropped_pct": 0.12513128573126303
+   },
+   "hpa-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 24198.475609756097,
+    "late_pct": 1.4215542257248464,
+    "dropped_pct": 0.10174126699084829
+   },
+   "hpa-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 24315.642276422765,
+    "late_pct": 1.0798691563227045,
+    "dropped_pct": 0.09926335130335384
+   },
+   "hpa-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 23454.52845528455,
+    "late_pct": 1.3137544026568024,
+    "dropped_pct": 0.10696353546476119
+   },
+   "hpa-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 33150.11382113821,
+    "late_pct": 0.510444672341987,
+    "dropped_pct": 0.09047447794231171
+   },
+   "hpa-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 22282.455284552845,
+    "late_pct": 1.35161532669514,
+    "dropped_pct": 0.11203996236743595
+   },
+   "hpa-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 30135.27642276423,
+    "late_pct": 0.6461126288589066,
+    "dropped_pct": 0.09409260354632439
+   },
+   "hpa-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 22466.443089430893,
+    "late_pct": 1.5004257967711503,
+    "dropped_pct": 0.11442703089256011
+   },
+   "hpa-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 31150.62601626016,
+    "late_pct": 0.6694218189400967,
+    "dropped_pct": 0.09741457530001545
+   },
+   "hpa-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 35065.96747967479,
+    "late_pct": 0.6606424946887088,
+    "dropped_pct": 0.10478962594924092
+   },
+   "hpa-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 26099.58130081301,
+    "late_pct": 1.2102359790243866,
+    "dropped_pct": 0.09613174211425618
+   },
+   "hpa-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 25739.345528455284,
+    "late_pct": 0.9900532756776005,
+    "dropped_pct": 0.10749232869842847
+   },
+   "hpa-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 29467.93089430894,
+    "late_pct": 0.7452385062359338,
+    "dropped_pct": 0.10714688775697286
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-0": {
+    "cost_per_day": 21647.357723577235,
+    "late_pct": 1.6613781799571954,
+    "dropped_pct": 0.11583161949500534
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-1": {
+    "cost_per_day": 23895.211382113823,
+    "late_pct": 1.5130101961997031,
+    "dropped_pct": 0.123118364700799
+   },
+   "hpa-baddays-3M_penalty-0.01_seed-2": {
+    "cost_per_day": 23466.166666666668,
+    "late_pct": 1.3060350108339367,
+    "dropped_pct": 0.11526981357804435
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-0": {
+    "cost_per_day": 23970.434959349594,
+    "late_pct": 0.6665165475964808,
+    "dropped_pct": 0.09568846638767305
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-1": {
+    "cost_per_day": 24542.38211382114,
+    "late_pct": 1.1152709852883549,
+    "dropped_pct": 0.10504782115020593
+   },
+   "hpa-baddays-3M_penalty-0.03_seed-2": {
+    "cost_per_day": 21740.459349593497,
+    "late_pct": 1.970983127677251,
+    "dropped_pct": 0.12682936893999033
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-0": {
+    "cost_per_day": 22094.56910569106,
+    "late_pct": 1.3116726034457973,
+    "dropped_pct": 0.11001704542268212
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-1": {
+    "cost_per_day": 24286.772357723577,
+    "late_pct": 0.7727716475101614,
+    "dropped_pct": 0.09831840039181658
+   },
+   "hpa-baddays-3M_penalty-0.1_seed-2": {
+    "cost_per_day": 22728.459349593497,
+    "late_pct": 1.3151382612066902,
+    "dropped_pct": 0.11954598850635605
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-0": {
+    "cost_per_day": 31761.08130081301,
+    "late_pct": 0.864800140247306,
+    "dropped_pct": 0.09444232871919692
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-1": {
+    "cost_per_day": 25300.560975609755,
+    "late_pct": 1.0826077951223518,
+    "dropped_pct": 0.09697889568894329
+   },
+   "hpa-baddays-3M_penalty-0.3_seed-2": {
+    "cost_per_day": 28731.422764227642,
+    "late_pct": 0.7780013869804238,
+    "dropped_pct": 0.1011122226042094
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-0": {
+    "cost_per_day": 28621.048780487807,
+    "late_pct": 0.5323144264068432,
+    "dropped_pct": 0.09353952453573379
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-1": {
+    "cost_per_day": 25847.756097560974,
+    "late_pct": 0.7970710837725936,
+    "dropped_pct": 0.0961292296816979
+   },
+   "hpa-baddays-3M_penalty-1.0_seed-2": {
+    "cost_per_day": 26578.150406504064,
+    "late_pct": 0.6564680396457576,
+    "dropped_pct": 0.09743811673610417
+   }
+  }
+ }
+]

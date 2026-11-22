@@ -121,3 +121,9 @@ def test_real_data_split_keeps_test_apps_and_days_apart():
     train = {name.split()[0] for name, _ in episodes("train")}
     assert train == set(meta["train_apps"])
     assert all(len(trace) == 2880 for _, trace in episodes("test_apps"))
+
+
+def test_last_week_needs_seven_history_days():
+    with pytest.raises(ValueError):
+        AutoscaleEnv(np.full(8 * 1440, 3000.0), ClusterConfig(lastweek_window=10, history_days=1))
+

@@ -1,0 +1,29 @@
+{
+  "kind": "hpa",
+  "weekly": true,
+  "bad_days": 0.0,
+  "penalty": 0.3,
+  "seed": 1,
+  "steps": 3000000,
+  "train_minutes": 15.0,
+  "azure/test_days": {
+    "cost_per_day": 23439.48214285714,
+    "late_pct": 1.0692316497639833,
+    "dropped_pct": 0.11326466678111245
+  },
+  "azure/test_apps": {
+    "cost_per_day": 22367.6,
+    "late_pct": 5.718328464444036,
+    "dropped_pct": 0.4200502667917343
+  },
+  "huawei/test_days": {
+    "cost_per_day": 24527.70238095238,
+    "late_pct": 0.9500810585563424,
+    "dropped_pct": 0.24929750416501079
+  },
+  "huawei/test_apps": {
+    "cost_per_day": 25133.060975609755,
+    "late_pct": 0.5462958409386983,
+    "dropped_pct": 0.10015329965292279
+  }
+}
