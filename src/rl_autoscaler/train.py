@@ -1,34 +1,18 @@
-"""Train a PPO autoscaler (Stable-Baselines3) and run it like any other policy."""
+"""Train a PPO agent (Stable-Baselines3) that sets the Kubernetes autoscaler's target, and run it like any other policy."""
 
 from dataclasses import replace
 
 import gymnasium as gym
 import numpy as np
 
-from rl_autoscaler.data import HUAWEI, episodes, train_series
+from rl_autoscaler.data import HUAWEI, episodes
 from rl_autoscaler.env import AutoscaleEnv, ClusterConfig
-from rl_autoscaler.policies import SeasonalPolicy, ThresholdPolicy
-from rl_autoscaler.traffic import FittedTraffic
+from rl_autoscaler.policies import ThresholdPolicy, rollout
 
 # The agent sees yesterday and last week: 7 history days, last week's next 10 minutes in the observation.
 WEEKLY = replace(ClusterConfig(), history_days=7, lastweek_window=10)
 ALL_DATA = ("azure",) + HUAWEI
 HEADROOM_TARGETS = (0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
-
-
-def mixed_traffic():
-    """Each episode is a real training day or a fitted synthetic day, 50/50.
-
-    Real days keep the agent close to real traffic; synthetic days stop it memorizing
-    the 126 real training episodes. Unseen days and held-out apps are never used here.
-    """
-    real = [trace for _, trace in episodes("train")]
-    fitted = FittedTraffic(train_series())
-
-    def draw(rng):
-        return real[rng.integers(len(real))] if rng.random() < 0.5 else fitted(rng)
-
-    return draw
 
 
 def real_traffic(datasets, history_days, bad_days=0.0):
@@ -51,50 +35,6 @@ def real_traffic(datasets, history_days, bad_days=0.0):
         return trace
 
     return draw
-
-
-class Residual:
-    """The "same time yesterday" rule at a 70% target, plus the agent's adjustment of -5..+5 servers to its action.
-
-    Residual policy learning (Silver et al. 2018, Johannink et al. 2019): the agent starts from a
-    good rule and learns only the correction, instead of learning to scale from nothing.
-    """
-
-    def __init__(self):
-        self.rule = SeasonalPolicy(target=0.7)
-
-    def reset(self):
-        self.rule.reset()
-
-    def observe(self, env, obs):
-        """Ask the rule for its action and add it to the observation, scaled to -1..1."""
-        m = env.config.max_step
-        self.base = self.rule.act(env)
-        return np.append(obs, (self.base - m) / m).astype(np.float32)
-
-    def action(self, env, adjustment):
-        m = env.config.max_step
-        return int(np.clip(self.base + int(adjustment) - m, 0, 2 * m))
-
-
-class ResidualEnv(gym.Wrapper):
-    """AutoscaleEnv where the agent's action adjusts the rule's action (see Residual)."""
-
-    def __init__(self, env):
-        super().__init__(env)
-        self.residual = Residual()
-        space = env.observation_space
-        self.observation_space = gym.spaces.Box(np.append(space.low, -1).astype(np.float32), np.append(space.high, 1).astype(np.float32))
-
-    def reset(self, **kwargs):
-        obs, info = self.env.reset(**kwargs)
-        self.residual.reset()
-        return self.residual.observe(self.env.unwrapped, obs), info
-
-    def step(self, action):
-        env = self.env.unwrapped
-        obs, reward, terminated, truncated, info = self.env.step(self.residual.action(env, action))
-        return self.residual.observe(env, obs), reward, terminated, truncated, info
 
 
 class Headroom:
@@ -130,33 +70,23 @@ class HeadroomEnv(gym.Wrapper):
         return self.env.step(self.headroom.action(self.env.unwrapped, action))
 
 
-WRAPPERS = {"plain": None, "residual": ResidualEnv, "hpa": HeadroomEnv}
-
-
-def train(late_penalty, seed, steps, n_envs=8, kind="plain", weekly=False, bad_days=0.0):
-    """Train one PPO agent. late_penalty sets the cost against late-requests trade-off.
-    kind: "plain" learns from scratch, "residual" corrects the "same time yesterday" rule by -5..+5 servers,
-    "hpa" picks the Kubernetes rule's (HPA) target utilization each minute.
-    weekly=True trains on real days of every dataset with yesterday and last week in the observation (WEEKLY),
-    with bad_days of them changed (see real_traffic); otherwise Azure plus fitted synthetic days."""
+def train(late_penalty, seed, steps, n_envs=8, bad_days=0.0):
+    """Train one agent on real training days of every dataset (WEEKLY observation). late_penalty sets the
+    cost against late-requests trade-off; bad_days is the share of episodes with misleading history."""
     import torch
     from stable_baselines3 import PPO
     from stable_baselines3.common.env_util import make_vec_env
     from stable_baselines3.common.vec_env import VecNormalize
 
     torch.set_num_threads(1)  # the network is small; more threads only add overhead
-    config = replace(WEEKLY if weekly else ClusterConfig(), late_penalty=late_penalty)
-    traffic = real_traffic(ALL_DATA, config.history_days, bad_days) if weekly else mixed_traffic()
-    wrap = WRAPPERS[kind]
-    make = (lambda: wrap(AutoscaleEnv(traffic, config))) if wrap else (lambda: AutoscaleEnv(traffic, config))
-    venv = make_vec_env(make, n_envs=n_envs, seed=seed)
+    config = replace(WEEKLY, late_penalty=late_penalty)
+    traffic = real_traffic(ALL_DATA, config.history_days, bad_days)
+    venv = make_vec_env(lambda: HeadroomEnv(AutoscaleEnv(traffic, config)), n_envs=n_envs, seed=seed)
     # Observations are already scaled by cluster capacity; only the reward needs scaling for PPO.
     venv = VecNormalize(venv, norm_obs=False, norm_reward=True, gamma=0.99)
     model = PPO("MlpPolicy", venv, gamma=0.99, seed=seed, verbose=0, device="cpu")
-    # start close to the rule: "no adjustment" (residual) or the 70% target (hpa) half the time
-    start = {"residual": config.max_step, "hpa": HEADROOM_TARGETS.index(0.7)}.get(kind)
-    if start is not None:
-        model.policy.action_net.bias.data[start] = np.log(venv.action_space.n - 1)
+    # start close to HPA: the 70% target half the time
+    model.policy.action_net.bias.data[HEADROOM_TARGETS.index(0.7)] = np.log(venv.action_space.n - 1)
     model.learn(total_timesteps=steps)
     return model
 
@@ -164,8 +94,6 @@ def train(late_penalty, seed, steps, n_envs=8, kind="plain", weekly=False, bad_d
 def score(make_policy, split, dataset="azure", config=None, change=None):
     """Run a policy on every episode of a test split. Returns server-minutes per day and late/dropped %.
     change: optional function applied to each trace before the run (scripts/stress.py)."""
-    from rl_autoscaler.policies import rollout
-
     config = config or ClusterConfig()
     traces = episodes(split, dataset, config.history_days)
     if change:
@@ -178,22 +106,15 @@ def score(make_policy, split, dataset="azure", config=None, change=None):
 
 
 class PPOPolicy:
-    """A trained PPO model with the same reset/act interface as the baselines in policies.py.
-    kind must match the kind the model was trained with."""
+    """A trained agent with the same reset/act interface as ThresholdPolicy."""
 
-    def __init__(self, model, kind="plain"):
+    def __init__(self, model):
         self.model = model
-        self.helper = {"plain": None, "residual": Residual, "hpa": Headroom}[kind]
-        self.helper = self.helper() if self.helper else None
+        self.headroom = Headroom()
 
     def reset(self):
-        if self.helper:
-            self.helper.reset()
+        self.headroom.reset()
 
     def act(self, env):
-        obs = env._obs()
-        if isinstance(self.helper, Residual):
-            obs = self.helper.observe(env, obs)
-        choice = int(self.model.predict(obs, deterministic=True)[0])
-        return self.helper.action(env, choice) if self.helper else choice
-
+        choice = int(self.model.predict(env._obs(), deterministic=True)[0])
+        return self.headroom.action(env, choice)

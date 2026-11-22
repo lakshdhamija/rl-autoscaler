@@ -18,7 +18,7 @@ from collections import defaultdict
 from multiprocessing import Pool
 from pathlib import Path
 
-from frontier import WEEKLY_PANELS, rule_late_at
+from frontier import PANELS, TARGETS, rule_late_at
 from rl_autoscaler.data import HUAWEI
 from rl_autoscaler.policies import ThresholdPolicy
 from rl_autoscaler.train import WEEKLY, PPOPolicy, score
@@ -26,7 +26,6 @@ from rl_autoscaler.train import WEEKLY, PPOPolicy, score
 DAY = 1440
 SCENARIOS = {"normal": None, "yesterday quiet": (6, 0.2), "yesterday spike": (6, 3.0), "yesterday missing": (6, 0.0),
              "last week quiet": (0, 0.2), "last week spike": (0, 3.0), "last week missing": (0, 0.0)}
-TARGETS = (0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 
 
 class Change:
@@ -50,8 +49,7 @@ def run(job):
 
         torch.set_num_threads(1)
         model = PPO.load(arg, device="cpu")
-        kind = json.loads(Path(arg).with_suffix(".json").read_text())["kind"]
-        make = lambda: PPOPolicy(model, kind)
+        make = lambda: PPOPolicy(model)
     else:
         make = lambda: ThresholdPolicy(target=arg)
     change = Change(scenario) if SCENARIOS[scenario] else None
@@ -65,27 +63,27 @@ def main():
     parser.add_argument("--out", default="results/stress-hpa.json")
     args = parser.parse_args()
     models = [p for p in sorted(Path(args.folder).glob("*.zip")) if int(p.stem.rsplit("seed-", 1)[1]) in args.seeds]
-    groups = defaultdict(list)  # "hpa" or "hpa, trained with misleading history" -> model paths
+    groups = defaultdict(list)  # "PPO" or "PPO, trained with misleading history" -> model paths
     for m in models:
         r = json.loads(m.with_suffix(".json").read_text())
-        groups[r["kind"] + (", trained with misleading history" if r.get("bad_days") else "")].append(str(m))
-    jobs = [(s, p, "hpa", t) for s in SCENARIOS for p in WEEKLY_PANELS for t in TARGETS]
-    jobs += [(s, p, "ppo", str(m)) for s in SCENARIOS for p in WEEKLY_PANELS for m in models]
+        groups["PPO" + (", trained with misleading history" if r.get("bad_days") else "")].append(str(m))
+    jobs = [(s, p, "hpa", t) for s in SCENARIOS for p in PANELS for t in TARGETS]
+    jobs += [(s, p, "ppo", str(m)) for s in SCENARIOS for p in PANELS for m in models]
     with Pool() as pool:
         done = dict(pool.imap_unordered(run, sorted(jobs, key=lambda j: j[2] != "ppo"), chunksize=1))
 
     out = []
     for s in SCENARIOS:
         print(f"\n{s}")
-        for p, title in WEEKLY_PANELS.items():
+        for p, title in PANELS.items():
             hpa = [done[(s, p, "hpa", t)] for t in TARGETS]
             line = [f"  {title:28}"]
             for name, paths in groups.items():
                 vs = [(done[(s, p, "ppo", m)]["late_pct"], rule_late_at(done[(s, p, "ppo", m)]["cost_per_day"], [hpa]))
                       for m in paths]
                 vs = [100 * (late / ref - 1) for late, ref in vs if ref]
-                line.append(f"PPO {name} vs HPA: {sum(v < 0 for v in vs)}/{len(vs)} better (of {len(paths)} runs), {min(vs):+.0f}% to {max(vs):+.0f}%"
-                            if vs else f"PPO {name}: outside HPA's cost range")
+                line.append(f"{name} vs HPA: {sum(v < 0 for v in vs)}/{len(vs)} better (of {len(paths)} runs), {min(vs):+.0f}% to {max(vs):+.0f}%"
+                            if vs else f"{name}: outside HPA's cost range")
             print(" | ".join(line))
             out.append({"scenario": s, "panel": p, "hpa": hpa,
                         "ppo": {Path(m).stem: done[(s, p, "ppo", str(m))] for m in models}})

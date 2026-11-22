@@ -51,8 +51,3 @@ def episodes(split, dataset="azure", history_days=1):
     return [(f"{name} day {d}", scale(apps[name], t1)[(d - 1 - history_days) * 1440:d * 1440])
             for name in names for d in days]
 
-
-def train_series(dataset="azure"):
-    """Unscaled training days of every training app, for fitting the synthetic generator."""
-    apps, meta = load(dataset)
-    return [apps[name][:meta["train_days"][1] * 1440] for name in meta["train_apps"]]
