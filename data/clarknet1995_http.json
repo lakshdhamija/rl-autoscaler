@@ -1,0 +1,18 @@
+{
+  "source": "Internet Traffic Archive, https://ita.ee.lbl.gov/html/traces.html (freely redistributable)",
+  "license": "freely redistributable (ITA archive)",
+  "content": "HTTP requests per minute, ClarkNet WWW server (Baltimore), 28 Aug - 10 Sep 1995, local time (-0400); 14 days, mean 165.1 requests per minute",
+  "selection": "test only (never trained on); kept because the mean is at least 16 requests per minute",
+  "train_apps": [],
+  "test_apps": [
+    "clarknet1995_http"
+  ],
+  "train_days": [
+    1,
+    7
+  ],
+  "test_days": [
+    8,
+    14
+  ]
+}

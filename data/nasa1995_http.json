@@ -1,0 +1,27 @@
+{
+  "source": "Internet Traffic Archive, https://ita.ee.lbl.gov/html/traces.html (freely redistributable)",
+  "license": "freely redistributable (ITA archive)",
+  "content": "HTTP requests per minute, NASA Kennedy Space Center WWW server, 1 Jul - 31 Aug 1995, local time (-0400); no requests logged from 28 Jul 13:33 to 31 Jul 23:59, nor from 1 Aug 14:52 to 3 Aug 04:36 (server shut down for a hurricane); 62 days, mean 38.8 requests per minute",
+  "gap_days": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "selection": "test only (never trained on); kept because the mean is at least 16 requests per minute",
+  "train_apps": [],
+  "test_apps": [
+    "nasa1995_http"
+  ],
+  "train_days": [
+    1,
+    7
+  ],
+  "test_days": [
+    8,
+    62
+  ]
+}

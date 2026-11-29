@@ -14,6 +14,8 @@ Multi-week traffic comes from the [Huawei Cloud traces 2023](https://github.com/
 
 Measured on the Azure training days: per-minute noise around 15%, about 24 bursts per app per day, and 72% of bursts peak in their first minute.
 
+Test-only traffic from outside serverless, never trained on: two web-server logs from the [Internet Traffic Archive](https://ita.ee.lbl.gov/html/traces.html), freely redistributable. [prepare_new_domains.py](scripts/prepare_new_domains.py) counts their requests per minute: NASA Kennedy Space Center (62 days, July-August 1995, 38.8 requests per minute; no requests logged on 28-31 July, nor on 1-3 August, when the server was shut down for a hurricane) and ClarkNet (14 days, August-September 1995, 165 per minute). A trace must average at least 16 requests per minute, or counting noise alone passes 25% once it is scaled to the cluster; this drops the Saskatchewan log (7.8 per minute). BurstGPT's LLM requests are not used yet: an almost empty first week, 3 weeks with no requests and days 500 times apart need their own handling.
+
 ## Approach
 
 - `AutoscaleEnv` ([env.py](src/rl_autoscaler/env.py)) is a Gymnasium environment. One step is one minute. The agent adds or removes up to 5 servers (600 requests per minute each); new servers serve after a 3-minute boot delay but are billed at once. Requests not served in the minute they arrive are late; past 2 minutes of queue they are dropped. Each episode is 8 days: 7 days of history, then the day the agent acts on.
@@ -52,6 +54,20 @@ Limits:
 - The Huawei steadiness check looked at every day, including the unseen days, and dropped one function only for a spike on those days. It is fixed in the next data rebuild.
 - Every server serves 600 requests per minute, every request costs the same and every boot takes 3 minutes. HPA in production usually scales on CPU, checked every 15 seconds.
 
+### Traffic it never saw (week of 23 Nov)
+
+The same 30 agents, with no retraining, on the web-server logs; days 1-7 are history, and NASA days 28-34, whose own traffic is missing, are skipped. Each run against HPA at the same cost (`python scripts/new_domains.py`):
+
+| Test set (days) | Trained on normal history | Trained with misleading history |
+|---|---|---|
+| NASA (48) | 2 of 15 runs better | 1 of 15 |
+| NASA, the week after the log gaps (7) | 0 of 15 | 1 of 15 |
+| ClarkNet (7) | 4 of 15 | 4 of 15 |
+
+![Cost against late requests on the web-server logs](results/new-domains.png)
+
+Trained only on serverless traffic, the agent does not carry over to web traffic: it mostly loses to HPA, which needs no training. The web logs are 3 to 6 times burstier than the training traffic (mean minute-to-minute change over mean load: NASA 0.311, ClarkNet 0.221; training apps, median 0.048 on Huawei and 0.065 on Azure), partly from counting noise, since their request rates are low and scaled up. The same pattern as the bursty Azure held-out apps: the agent needs varied training traffic.
+
 ## Run
 
 ```bash
@@ -60,16 +76,18 @@ pip install -e '.[dev,train]'
 pytest
 python scripts/frontier.py
 python scripts/stress.py
+python scripts/new_domains.py
 ```
 
 To train the PPO agents again: `modal setup`, then `modal run --detach scripts/modal_train.py`, then `modal volume get rl-autoscaler-results ppo-hpa results/ --force`. The result files are in `results/`; the trained models stay on the Modal volume (`stress.py` needs them in `results/ppo-hpa/`).
 
-The processed data is in `data/`. To rebuild it, download the traces into `data/raw/azure2019` and `data/raw/huawei2023` (links in the two scripts), `pip install -e '.[data]'`, and run `python scripts/prepare_azure.py` and `python scripts/prepare_huawei.py`.
+The processed data is in `data/`. To rebuild it, download the traces into `data/raw/azure2019` and `data/raw/huawei2023` (links in the two scripts), `pip install -e '.[data]'`, and run `python scripts/prepare_azure.py` and `python scripts/prepare_huawei.py`; for the web-server logs, download them into `data/raw` and run `python scripts/prepare_new_domains.py`.
 
 ## Plan
 
 - Week of 2 Nov: environment, baselines, real traffic, fitted synthetic traffic, tests (done; code at 35e922d).
 - Week of 9 Nov: plain and residual PPO with Stable-Baselines3 on Modal (done; code at 35e922d).
 - Week of 16 Nov: Huawei multi-week traces; HPA as the only baseline; PPO that sets HPA's target; training and testing with misleading history (done, results above).
-- Week of 23 Nov: more varied traffic beyond serverless (web server logs, LLM serving requests) and more apps; training balanced across datasets; a validation group for choosing the late penalty; a bigger held-out set and one whole dataset left out of training. Servers with different capacities and boot delays, and server capacity and request cost from measured data (Huawei's per-minute instance and CPU metrics), so HPA scales on CPU as in production. Which history inputs help: none, yesterday and last week, a longer window, or a model with memory.
+- Week of 23 Nov: web-server logs as test-only traffic; the agents tested on traffic they never saw (done, results above).
+- Week of 30 Nov: train on varied traffic, balanced across datasets, with bursty apps (more Azure apps, web logs) and a validation group for choosing the late penalty; fix the Huawei steadiness check, which looked at unseen days; keep one whole dataset out of training as the test. Servers with different capacities and boot delays, and capacity and request cost from measured data (Huawei's per-minute instance and CPU metrics), so HPA scales on CPU as in production. Which history inputs help: none, yesterday and last week, a longer window, or a model with memory.
 - Then: final tests, report, `SKILL.md`. If RL keeps beating HPA: the same method on KV-cache eviction or quantization choice in LLM serving.
