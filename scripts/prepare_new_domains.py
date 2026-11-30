@@ -11,7 +11,7 @@ into bursts no real service of that size has. This drops the Saskatchewan web se
 
 Not used yet: BurstGPT v2.0 (LLM requests to an Azure OpenAI service, Wang et al., KDD 2025, CC BY 4.0). Its busiest
 log, ChatGPT API requests (27.6 per minute), has an almost empty first week, so its history cannot size a cluster,
-3 weeks with no requests (days 93-113) and days 500 times apart; it needs its own handling.
+3 weeks with no requests (days 93-113) and days from 0 to over 100,000 requests; it needs its own handling.
 
 Download the logs from https://ita.ee.lbl.gov/html/traces.html into data/raw, then: python scripts/prepare_new_domains.py
 Writes data/<name>.csv.gz and data/<name>.json. Each trace is one test app: days 1-7 are history (and size the
