@@ -99,7 +99,7 @@ def test_threshold_scales_to_hpa_target_and_waits_five_minutes_to_scale_down():
 def test_real_data_split_keeps_test_apps_and_days_apart():
     apps, meta = load()
     assert not set(meta["train_apps"]) & set(meta["test_apps"])
-    assert set(apps) == set(meta["train_apps"]) | set(meta["test_apps"])
+    assert set(apps) == set(meta["train_apps"]) | set(meta["val_apps"]) | set(meta["test_apps"])
     assert all(len(x) == 14 * 1440 for x in apps.values())
     train = {name.split()[0] for name, _ in episodes("train")}
     assert train == set(meta["train_apps"])
@@ -110,3 +110,52 @@ def test_last_week_needs_seven_history_days():
     with pytest.raises(ValueError):
         AutoscaleEnv(np.full(8 * 1440, 3000.0), ClusterConfig(lastweek_window=10, history_days=1))
 
+
+
+def test_a_costlier_request_keeps_the_server_busy_longer():
+    # 100 requests at cost 2 are 200 work; one server serves 100 work a minute, so 50 requests are late
+    env = AutoscaleEnv((np.full(3, 100.0), np.array([1.0, 2.0, 1.0])),
+                       cfg(capacity_per_server=100, max_servers=1, timeout_minutes=100))
+    rows = rollout(env, FixedPolicy(1))
+    assert [r["load"] for r in rows] == [100, 100, 100]  # requests, not work
+    assert [r["late"] for r in rows] == [0, 50, 100]  # minute 2 first serves the 100 work left in the queue
+
+
+def test_hpa_scales_on_work_so_costlier_requests_get_more_servers():
+    n = totals(rollout(AutoscaleEnv((np.full(5, 2100.0), np.full(5, 2.0)), cfg()), ThresholdPolicy()))
+    assert n[0] == 10  # 2100 x 2 / (600 x 0.7)
+
+
+def test_boot_delay_is_drawn_each_episode_and_shown_to_the_agent():
+    env = AutoscaleEnv(np.full(5, 100.0), cfg(capacity_per_server=100, boot_delays=(0, 6)))
+    seen = set()
+    for seed in range(20):
+        obs, _ = env.reset(seed=seed)
+        assert obs[-1] == pytest.approx(env.boot_delay / 10) and obs.shape == env.observation_space.shape
+        seen.add(env.boot_delay)
+    assert seen == {0, 6}
+    env = AutoscaleEnv(np.full(5, 100.0), cfg(capacity_per_server=100, boot_delays=(0,)))
+    env.reset(seed=0)
+    assert env.step(HOLD + 1)[4]["running"] == 2  # a 0-minute boot serves in the minute it starts
+
+
+def test_request_cost_is_real_and_borrowed_costs_never_use_test_functions_in_training():
+    costs, meta = load("huawei-private-cost")
+    for _, (trace, cost) in episodes("train", "huawei-private", 7, cost=True)[:5]:
+        assert len(cost) == len(trace) and 0.2 <= cost.min() and cost.max() <= 5
+    pool = [costs[a][:1440 * meta["train_days"][1]] for a in meta["train_apps"]]
+    for _, (trace, cost) in episodes("train", "azure", 7, cost=True)[:10]:
+        assert len(cost) == len(trace)
+        assert any(cost.tobytes() in p.tobytes() for p in pool)  # a stretch of a training function's training days
+
+
+def test_feedback_shows_recent_late_share_and_spare_capacity():
+    """With feedback_window, the last two numbers are the late share (x10) and spare capacity of the recent minutes."""
+    config = ClusterConfig(min_servers=1, max_servers=1, boot_delay=0, window=2, yesterday_window=0, feedback_window=2)
+    env = AutoscaleEnv(np.array([300.0, 1200.0, 1200.0]), config)  # 600 per server
+    obs, _ = env.reset()
+    assert obs.shape == (2 + 5 + 2,) and list(obs[-2:]) == [0.0, 0.0]
+    obs, *_ = env.step(5)  # 300 served, 300 spare
+    assert obs[-2:] == pytest.approx([0.0, 0.5])
+    obs, *_ = env.step(5)  # 1200 arrive, 600 served, 600 late
+    assert obs[-2:] == pytest.approx([10 * 600 / 1500, 300 / 1200])

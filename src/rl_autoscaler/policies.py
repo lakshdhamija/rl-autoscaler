@@ -13,7 +13,8 @@ def _action(env, desired):
 
 
 class ThresholdPolicy:
-    """The Kubernetes Horizontal Pod Autoscaler rule: desired = ceil(load / (capacity * target)).
+    """The Kubernetes Horizontal Pod Autoscaler rule: desired = ceil(load / (capacity * target)), where load is
+    the env's work (requests x request cost), so with real request costs it scales on CPU as in production.
 
     Keeps the two HPA defaults that change behaviour here: a 10% tolerance band, and a
     5-minute scale-down stabilization window (scale down only to the highest count asked

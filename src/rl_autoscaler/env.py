@@ -12,8 +12,9 @@ import numpy as np
 class ClusterConfig:
     """Every number that defines the simulated cluster. Change these to run a different scenario."""
 
-    capacity_per_server: float = 600.0  # requests per minute one server can serve (no CPU or memory model)
+    capacity_per_server: float = 600.0  # typical requests per minute one server can serve (request cost 1)
     boot_delay: int = 3                 # minutes before a new server serves traffic
+    boot_delays: tuple = ()             # if set, each episode draws its boot delay from these, and the agent sees it
     min_servers: int = 1
     max_servers: int = 50
     max_step: int = 5                   # largest change in server count per minute
@@ -24,6 +25,8 @@ class ClusterConfig:
     yesterday_window: int = 10          # minutes of yesterday's load from this time on (0 = off); needs a 2-day trace
     lastweek_window: int = 0            # minutes of last week's load from this time on (0 = off); needs history_days = 7
     history_days: int = 1               # days at the start of the trace that are history only (1 or 7)
+    feedback_window: int = 0            # if set, the agent also sees its late share and spare capacity over the last
+                                        # this many minutes, as latency and CPU dashboards show them (0 = off)
 
 
 class AutoscaleEnv(gym.Env):
@@ -33,9 +36,13 @@ class AutoscaleEnv(gym.Env):
     Capacity serves the oldest queued requests first (FIFO); requests not served in the
     minute they arrive count as late and wait in the queue.
 
-    traffic: a 1-D array of requests per minute, or a function rng -> array that builds
-    a new trace on every reset. Minute 0 of a trace is taken as midnight. When the agent sees
-    yesterday or last week, the first history_days days are history only: the agent acts on the rest.
+    traffic: a 1-D array of requests per minute, or a pair (requests, request cost) of arrays, or a
+    function rng -> either that builds a new trace on every reset. Request cost is how long a request
+    keeps a server busy (1 = typical, 2 = twice as long; real per-minute costs come from
+    scripts/prepare_huawei_cost.py); without it every request costs 1. Servers serve work =
+    requests x cost, and the agent and the HPA rule see work, as CPU usage shows it in production.
+    Minute 0 of a trace is taken as midnight. When the agent sees yesterday or last week, the first
+    history_days days are history only: the agent acts on the rest.
     """
 
     metadata = {"render_modes": []}
@@ -50,7 +57,7 @@ class AutoscaleEnv(gym.Env):
         # What the agent sees: 25 numbers by default, built in _obs() below.
         if c.lastweek_window and c.history_days < 7:
             raise ValueError("lastweek_window > 0 needs history_days = 7")
-        size = c.window + c.yesterday_window + c.lastweek_window + 5
+        size = c.window + c.yesterday_window + c.lastweek_window + 5 + bool(c.boot_delays) + 2 * bool(c.feedback_window)
         self.observation_space = gym.spaces.Box(-1.0, np.inf, shape=(size,), dtype=np.float32)
 
     def reset(self, *, seed=None, options=None):
@@ -58,7 +65,11 @@ class AutoscaleEnv(gym.Env):
         super().reset(seed=seed)  # seeds self.np_random, so the same seed gives the same day
         c = self.config
         trace = self.traffic(self.np_random) if callable(self.traffic) else self.traffic
-        self.load = np.asarray(trace, dtype=np.float64)  # requests arriving in each minute
+        requests, cost = trace if isinstance(trace, tuple) else (trace, None)
+        self.requests = np.asarray(requests, dtype=np.float64)  # requests arriving in each minute
+        self.request_cost = np.ones_like(self.requests) if cost is None else np.asarray(cost, dtype=np.float64)
+        self.load = self.requests * self.request_cost  # work arriving in each minute (CPU load)
+        self.boot_delay = int(self.np_random.choice(c.boot_delays)) if c.boot_delays else c.boot_delay
         # current minute; the history days come first when the agent sees yesterday or last week
         self.t = 1440 * c.history_days if (c.yesterday_window or c.lastweek_window) else 0
         if len(self.load) <= self.t:
@@ -71,6 +82,7 @@ class AutoscaleEnv(gym.Env):
         # Load of the last `window` minutes. Without history, assume the first minute's level (warm start).
         past = self.load[max(self.t - c.window, 0):self.t]
         self.history = deque(past if len(past) == c.window else [self.load[0]] * c.window, maxlen=c.window)
+        self.recent = deque(maxlen=c.feedback_window or 1)  # (late, requests, spare work, capacity) per minute
         return self._obs(), self._info(0.0, 0.0, 0.0, 0.0, 0.0)
 
     def step(self, action):
@@ -82,7 +94,7 @@ class AutoscaleEnv(gym.Env):
         self.running += sum(1 for m in self.booting if m <= 0)
         self.booting = [m for m in self.booting if m > 0]
 
-        # 3. This minute's requests arrive. Serve the queue first, then the new requests.
+        # 3. This minute's requests arrive. Serve the queue first, then the new requests (all as work).
         arrivals = self.load[self.t]
         capacity = self.running * c.capacity_per_server
         served_old = min(self.backlog, capacity)
@@ -94,6 +106,10 @@ class AutoscaleEnv(gym.Env):
         dropped = max(0.0, self.backlog - capacity * c.timeout_minutes)
         self.backlog -= dropped
 
+        # Back from work to requests: this minute's requests and how many of them are late.
+        per_request = self.request_cost[self.t]
+        late, dropped = late / per_request, dropped / per_request
+
         # 6. Reward: minus the cost of every billed server, minus the penalty for late requests.
         cost = c.server_cost * (self.running + len(self.booting))
         reward = -(cost + c.late_penalty * late)
@@ -101,9 +117,10 @@ class AutoscaleEnv(gym.Env):
         # 7. Move the clock one minute.
         self.booting = [m - 1 for m in self.booting]
         self.history.append(arrivals)
+        self.recent.append((late, self.requests[self.t], capacity - served_old - served_new, capacity))
         self.t += 1
         truncated = self.t >= len(self.load)  # the trace has ended; the episode stops
-        info = self._info(arrivals, served_old + served_new, late, dropped, cost)
+        info = self._info(self.requests[self.t - 1], (served_old + served_new) / per_request, late, dropped, cost)
         return self._obs(), reward, False, truncated, info
 
     def _scale(self, delta):
@@ -111,7 +128,7 @@ class AutoscaleEnv(gym.Env):
         c = self.config
         total = self.running + len(self.booting)
         target = int(np.clip(total + delta, c.min_servers, c.max_servers))
-        self.booting += [c.boot_delay] * max(0, target - total)
+        self.booting += [self.boot_delay] * max(0, target - total)
         remove = max(0, total - target)
         while remove and self.booting:  # cancel booting servers first: they serve nothing yet
             self.booting.pop()
@@ -128,16 +145,25 @@ class AutoscaleEnv(gym.Env):
         w = self.t - 7 * 1440
         lastweek = self.load[w:w + c.lastweek_window] if c.lastweek_window else []
         return np.array(
-            [*(np.array(self.history) / full),     # 10 numbers: load in each of the last 10 minutes
+            [*(np.array(self.history) / full),     # 10 numbers: load (work) in each of the last 10 minutes
              *(np.asarray(yesterday) / full),      # 10 numbers: load yesterday from this time on (repeating bursts)
              *(np.asarray(lastweek) / full),       # lastweek_window numbers: load last week from this time on
              self.running / c.max_servers,         # servers serving now
              len(self.booting) / c.max_servers,    # servers still booting
              self.backlog / full,                  # requests waiting in the queue
              math.sin(angle),                      # time of day as a point on a circle,
-             math.cos(angle)],                     # so 23:59 and 00:00 are close together
+             math.cos(angle),                      # so 23:59 and 00:00 are close together
+             *([self.boot_delay / 10] if c.boot_delays else []),  # this episode's boot delay, when it varies
+             *(self._feedback() if c.feedback_window else [])],
             dtype=np.float32,
         )
+
+    def _feedback(self):
+        """Late share (x10, so 5% reads 0.5) and spare capacity share over the last feedback_window minutes."""
+        if not self.recent:
+            return [0.0, 0.0]
+        late, requests, spare, capacity = (sum(x) for x in zip(*self.recent))
+        return [10 * late / max(requests, 1.0), spare / max(capacity, 1.0)]
 
     def _info(self, load, served, late, dropped, cost):
         """Raw numbers for this minute, for plots and metrics. The agent does not see these."""

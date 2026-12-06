@@ -1,0 +1,148 @@
+{
+  "kind": "calibrated",
+  "bad_days": 0.3,
+  "penalty": 0.3,
+  "seed": 2,
+  "steps": 3000000,
+  "train_minutes": 23.3,
+  "azure/test_days/boot-0": {
+    "cost_per_day": 29299.928571428572,
+    "late_pct": 1.698591999926368,
+    "dropped_pct": 0.05093584492227221
+  },
+  "azure/test_apps/boot-0": {
+    "cost_per_day": 23466.257142857143,
+    "late_pct": 1.626466927670535,
+    "dropped_pct": 0.024891356212334098
+  },
+  "huawei/test_days/boot-0": {
+    "cost_per_day": 30236.190476190477,
+    "late_pct": 2.8651162059359874,
+    "dropped_pct": 0.2842649191229943
+  },
+  "huawei/test_apps/boot-0": {
+    "cost_per_day": 30722.121951219513,
+    "late_pct": 2.0343121602926577,
+    "dropped_pct": 0.23792981355961412
+  },
+  "azure/test_days/boot-1": {
+    "cost_per_day": 30365.053571428572,
+    "late_pct": 2.07445024041399,
+    "dropped_pct": 0.07911471274283845
+  },
+  "azure/test_apps/boot-1": {
+    "cost_per_day": 24193.057142857142,
+    "late_pct": 2.4449591656813467,
+    "dropped_pct": 0.06693946603036686
+  },
+  "huawei/test_days/boot-1": {
+    "cost_per_day": 31302.005952380954,
+    "late_pct": 3.0724857224580555,
+    "dropped_pct": 0.3486444145519742
+  },
+  "huawei/test_apps/boot-1": {
+    "cost_per_day": 31716.646341463416,
+    "late_pct": 2.280846644735809,
+    "dropped_pct": 0.2684442096540032
+  },
+  "azure/test_days/boot-2": {
+    "cost_per_day": 31346.625,
+    "late_pct": 2.2649666560192205,
+    "dropped_pct": 0.10236756329675908
+  },
+  "azure/test_apps/boot-2": {
+    "cost_per_day": 25029.657142857144,
+    "late_pct": 3.097016064377622,
+    "dropped_pct": 0.16621512306841416
+  },
+  "huawei/test_days/boot-2": {
+    "cost_per_day": 32275.45238095238,
+    "late_pct": 3.207297125614005,
+    "dropped_pct": 0.37774462911845846
+  },
+  "huawei/test_apps/boot-2": {
+    "cost_per_day": 32696.975609756097,
+    "late_pct": 2.4405412509088418,
+    "dropped_pct": 0.2820649344597638
+  },
+  "azure/test_days/boot-3": {
+    "cost_per_day": 32245.39285714286,
+    "late_pct": 2.4118408214565776,
+    "dropped_pct": 0.11969621912631251
+  },
+  "azure/test_apps/boot-3": {
+    "cost_per_day": 25784.057142857142,
+    "late_pct": 3.8076760834189085,
+    "dropped_pct": 0.28408168971371556
+  },
+  "huawei/test_days/boot-3": {
+    "cost_per_day": 33292.625,
+    "late_pct": 3.2748165154480624,
+    "dropped_pct": 0.38757194299207914
+  },
+  "huawei/test_apps/boot-3": {
+    "cost_per_day": 33745.329268292684,
+    "late_pct": 2.504289763162513,
+    "dropped_pct": 0.28809241646096306
+  },
+  "azure/test_days/boot-4": {
+    "cost_per_day": 33117.19642857143,
+    "late_pct": 2.511315978203608,
+    "dropped_pct": 0.13397191578901285
+  },
+  "azure/test_apps/boot-4": {
+    "cost_per_day": 26490.97142857143,
+    "late_pct": 4.444569911630999,
+    "dropped_pct": 0.4304865215299826
+  },
+  "huawei/test_days/boot-4": {
+    "cost_per_day": 34373.005952380954,
+    "late_pct": 3.316135889144785,
+    "dropped_pct": 0.39804051321912165
+  },
+  "huawei/test_apps/boot-4": {
+    "cost_per_day": 34804.29674796748,
+    "late_pct": 2.5101662077111113,
+    "dropped_pct": 0.29422305200479754
+  },
+  "azure/test_days/boot-5": {
+    "cost_per_day": 33893.732142857145,
+    "late_pct": 2.627373412892451,
+    "dropped_pct": 0.16411708821724558
+  },
+  "azure/test_apps/boot-5": {
+    "cost_per_day": 27085.77142857143,
+    "late_pct": 5.13900460376113,
+    "dropped_pct": 0.6165684055137749
+  },
+  "huawei/test_days/boot-5": {
+    "cost_per_day": 35366.05952380953,
+    "late_pct": 3.374350108920672,
+    "dropped_pct": 0.41343173901230507
+  },
+  "huawei/test_apps/boot-5": {
+    "cost_per_day": 35840.365853658535,
+    "late_pct": 2.5129404511914712,
+    "dropped_pct": 0.30972431496230474
+  },
+  "azure/test_days/boot-6": {
+    "cost_per_day": 34540.892857142855,
+    "late_pct": 2.76496963306306,
+    "dropped_pct": 0.19346485090597088
+  },
+  "azure/test_apps/boot-6": {
+    "cost_per_day": 27530.742857142857,
+    "late_pct": 5.748938952315926,
+    "dropped_pct": 0.8175504594822257
+  },
+  "huawei/test_days/boot-6": {
+    "cost_per_day": 36324.583333333336,
+    "late_pct": 3.374383695091755,
+    "dropped_pct": 0.41899950940778125
+  },
+  "huawei/test_apps/boot-6": {
+    "cost_per_day": 36682.333333333336,
+    "late_pct": 2.5451686945931646,
+    "dropped_pct": 0.31972215576023594
+  }
+}

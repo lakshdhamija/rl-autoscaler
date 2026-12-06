@@ -3,18 +3,25 @@
   "license": "CC BY 4.0",
   "citation": "Joosen et al., How Does It Function? Characterizing Long-term Trends in Production Serverless Workloads, ACM SoCC 2023",
   "content": "Requests per minute per function, 26 consecutive days (trace days 0-25), Huawei Public Cloud: one availability zone, minute 0 = day 1 00:00",
-  "selection": "traffic on all 26 days, mean >= 500 requests/minute, coefficient of variation >= 0.15, < 5% zero minutes, every day's 99th percentile within 0.05x-5x of the function's median day, near-duplicate functions (correlation > 0.95) removed",
+  "selection": "measured on the training days only: traffic on every one, mean >= 100 requests/minute, coefficient of variation >= 0.15, < 5% zero minutes, every day's 99th percentile within 0.05x-5x of the function's median day, near-duplicate functions (correlation > 0.95) removed",
   "train_apps": [
     "pub-10",
-    "pub-15",
-    "pub-3",
+    "pub-13",
+    "pub-24",
+    "pub-31",
+    "pub-32",
     "pub-4",
-    "pub-6",
-    "pub-9"
+    "pub-6"
+  ],
+  "val_apps": [
+    "pub-25",
+    "pub-3"
   ],
   "test_apps": [
-    "pub-13",
-    "pub-31"
+    "pub-15",
+    "pub-21",
+    "pub-22",
+    "pub-9"
   ],
   "train_days": [
     1,

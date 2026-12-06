@@ -24,7 +24,9 @@ SOURCES = {
     "private": ("private/requests_minute", "Huawei Private Cloud: all availability zones"),
 }
 TEST_SHARE = 0.3  # share of functions held out for testing
+VAL_SHARE = 0.25  # share of the remaining functions held out for validation: every design choice is made on it, never on the test sets
 TEST_DAYS = 7     # the last 7 days are the unseen days of the training functions
+FLOOR = 100       # requests per minute; below it, counting noise is much of the minute-to-minute change
 
 
 def longest_run(raw):
@@ -38,11 +40,13 @@ def longest_run(raw):
 
 
 def select(x):
-    """The Azure rule: busy functions with traffic every day that vary; near-duplicates removed."""
-    days = x.shape[1] // 1440
+    """The Azure rule: busy functions with traffic every day that vary; near-duplicates removed.
+    Every check reads the training days only, so the unseen days play no part in choosing the functions."""
+    days = x.shape[1] // 1440 - TEST_DAYS
+    x = x[:, :days * 1440]
     mean = x.mean(1)
     keep = ((x.reshape(len(x), days, 1440).sum(2) > 0).all(1)
-            & (mean >= 500)
+            & (mean >= FLOOR)
             & (x.std(1) / np.maximum(mean, 1e-9) >= 0.15)
             & ((x == 0).mean(1) < 0.05))
     # Steady enough to serve: no day far above or below the function's typical day. This drops load
@@ -69,6 +73,8 @@ def main():
         apps = pd.DataFrame(x[chosen], index=[f"{name[:3]}-{ids[i]}" for i in chosen])
         days = len(run)
         test = sorted(np.random.default_rng(0).choice(apps.index, round(TEST_SHARE * len(apps)), replace=False))
+        rest = sorted(set(apps.index) - set(test))
+        val = sorted(np.random.default_rng(1).choice(rest, round(VAL_SHARE * len(rest)), replace=False))
         out = Path(f"data/huawei2023_{name}")
         apps.T.rename_axis("minute").to_csv(out.with_suffix(".csv.gz"), float_format="%.0f")
         meta = {
@@ -78,16 +84,18 @@ def main():
                         "Serverless Workloads, ACM SoCC 2023",
             "content": f"Requests per minute per function, {days} consecutive days (trace days {min(run)}-{max(run)}), "
                        f"{where}, minute 0 = day 1 00:00",
-            "selection": f"traffic on all {days} days, mean >= 500 requests/minute, coefficient of variation >= 0.15, "
-                         "< 5% zero minutes, every day's 99th percentile within 0.05x-5x of the function's median day, "
+            "selection": f"measured on the training days only: traffic on every one, mean >= {FLOOR} requests/minute, "
+                         "coefficient of variation >= 0.15, < 5% zero minutes, every day's 99th percentile within "
+                         "0.05x-5x of the function's median day, "
                          "near-duplicate functions (correlation > 0.95) removed",
-            "train_apps": sorted(set(apps.index) - set(test)),
+            "train_apps": sorted(set(rest) - set(val)),
+            "val_apps": val,
             "test_apps": test,
             "train_days": [1, days - TEST_DAYS],
             "test_days": [days - TEST_DAYS + 1, days],
         }
         out.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
-        print(f"{name}: {len(apps)} functions ({len(meta['train_apps'])} train, {len(test)} test), {days} days -> {out}.csv.gz")
+        print(f"{name}: {len(apps)} functions ({len(meta['train_apps'])} train, {len(val)} validation, {len(test)} test), {days} days -> {out}.csv.gz")
 
 
 if __name__ == "__main__":

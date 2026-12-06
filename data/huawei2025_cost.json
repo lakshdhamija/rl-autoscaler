@@ -1,0 +1,62 @@
+{
+  "source": "Huawei Public time series 2025, https://github.com/sir-lab/data-release",
+  "license": "CC BY 4.0",
+  "citation": "Joosen et al., Serverless Cold Starts and Where to Find Them, ACM EuroSys 2025",
+  "content": "Request cost per minute per function (1 = the function's median run time on the training days), from totalCost_avg, the same days and functions as huawei2025",
+  "rule": "run time / median run time on training days, capped to 0.2-5; 2.25% of minutes capped; minutes with no run time recorded are 1",
+  "train_apps": [
+    "r1-1332-602-pool26-1000-1024",
+    "r1-1358-197-pool30-1800-2048",
+    "r1-1412-264-pool22-300-128",
+    "r1-1465-236-pool22-300-128",
+    "r1-2028-197-pool30-1800-2048",
+    "r1-203-197-pool30-1800-2048",
+    "r1-2119-197-pool28-1400-1536",
+    "r1-2278-329-pool22-300-128",
+    "r1-682-184-pool22-300-128",
+    "r2-1179-502-pool23-400-256",
+    "r2-1249-849-custom-300-128",
+    "r2-137-631-pool23-400-256",
+    "r2-1411-741-pool24-600-512",
+    "r2-1495-631-pool22-300-128",
+    "r2-2134-777-pool23-400-256",
+    "r2-426-631-pool22-300-128",
+    "r2-438-631-pool22-300-128",
+    "r2-612-63-pool22-300-128",
+    "r2-899-173-custom.image.gpu-25800-32768",
+    "r2-944-173-custom.image.gpu-25800-32768",
+    "r4-6361-701-pool22-300-128",
+    "r4-7504-1291-pool22-300-128"
+  ],
+  "val_apps": [
+    "r1-1206-24-pool26-1000-1024",
+    "r1-1437-602-pool26-1000-1024",
+    "r1-510-197-pool30-1800-2048",
+    "r2-1119-63-pool24-600-512",
+    "r2-1613-493-pool22-300-128",
+    "r2-687-502-pool22-300-128",
+    "r2-886-631-pool24-600-512"
+  ],
+  "test_apps": [
+    "r1-1197-197-pool30-1800-2048",
+    "r1-1797-197-pool34-3400-4096",
+    "r1-1835-296-pool30-1800-2048",
+    "r1-482-602-pool26-1000-1024",
+    "r1-49-236-pool22-300-128",
+    "r1-614-197-pool30-1800-2048",
+    "r1-790-210-pool24-600-512",
+    "r2-1529-631-pool23-400-256",
+    "r2-593-1120-custom-1000-1024",
+    "r2-925-502-pool22-300-128",
+    "r4-2704-795-pool22-300-128",
+    "r4-564-1570-pool23-400-256"
+  ],
+  "train_days": [
+    1,
+    24
+  ],
+  "test_days": [
+    25,
+    31
+  ]
+}

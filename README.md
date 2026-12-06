@@ -8,9 +8,15 @@ Threshold autoscalers, such as the Kubernetes Horizontal Pod Autoscaler (HPA), r
 
 ## Data
 
-Real traffic comes from the [Azure Functions Trace 2019](https://github.com/Azure/AzurePublicDataset) (Shahrad et al., USENIX ATC 2020), licensed [CC-BY 4.0](https://github.com/Azure/AzurePublicDataset/blob/master/LICENSE). [prepare_azure.py](scripts/prepare_azure.py) sums the HTTP-triggered functions of each app per minute and keeps 19 busy apps that vary (rule in [the metadata](data/azure2019_http_apps.json)); ids are shortened. 14 apps are for training (days 1-10); unseen days 11-14 and 5 held-out apps are for testing.
+Real traffic comes from the [Azure Functions Trace 2019](https://github.com/Azure/AzurePublicDataset) (Shahrad et al., USENIX ATC 2020), licensed [CC-BY 4.0](https://github.com/Azure/AzurePublicDataset/blob/master/LICENSE). [prepare_azure.py](scripts/prepare_azure.py) sums the HTTP-triggered functions of each app per minute and keeps 67 busy apps that vary, judged on the training days only (rule in [the metadata](data/azure2019_http_apps.json)); ids are shortened. 35 apps are for training (days 1-10) and 12 for validation; unseen days 11-14 and 20 held-out apps are for testing.
 
-Multi-week traffic comes from the [Huawei Cloud traces 2023](https://github.com/sir-lab/data-release) (Joosen et al., ACM SoCC 2023), licensed CC BY 4.0. [prepare_huawei.py](scripts/prepare_huawei.py) keeps 34 busy functions by the same rule, plus a check that drops functions with load-test or outage days: 8 from the public trace (26 days) and 26 from the private trace (its longest run of consecutive days, 33). 30% of the functions are held out, and the last 7 days are the unseen days.
+Multi-week traffic comes from the [Huawei Cloud traces 2023](https://github.com/sir-lab/data-release) (Joosen et al., ACM SoCC 2023), licensed CC BY 4.0. [prepare_huawei.py](scripts/prepare_huawei.py) keeps 49 busy functions by the same rule, plus a check that drops functions with load-test or outage days: 13 from the public trace (26 days) and 36 from the private trace (its longest run of consecutive days, 33). 30% of the functions are held out for testing and a quarter of the rest for validation, and the last 7 days are the unseen days.
+
+Newer traffic comes from the [Huawei Public time series 2025](https://github.com/sir-lab/data-release/blob/main/README_data_release_2025.md) (Joosen et al., EuroSys 2025), licensed CC BY 4.0. [prepare_huawei2025.py](scripts/prepare_huawei2025.py) keeps 41 busy functions from regions 1 to 5 over 31 days by the same rule (22 for training, 7 for validation, 12 held out), each with its own request cost.
+
+An app needs at least 100 requests per minute: below that, counting noise is much of its minute-to-minute change once it is scaled to the cluster. Results before the week of 30 Nov used an earlier selection (at least 500 per minute, judged on every day: 19 Azure apps and 34 Huawei functions; data at commit 67df2c1).
+
+Measured server behaviour, for the calibrated servers. Request cost: Huawei Private records each function's mean run time per minute (`function_delay_minute`, same release); [prepare_huawei_cost.py](scripts/prepare_huawei_cost.py) turns it into a cost per request, the run time in that minute over the function's median on the training days, capped at 0.2x to 5x (0.45% of minutes). Boot delay: in the [Huawei Public cold start traces 2025](https://github.com/sir-lab/data-release/blob/main/README_data_release_2025.md) (Joosen et al., Serverless Cold Starts and Where to Find Them, EuroSys 2025, CC BY 4.0), pods start in 0.8 s at the median and within 15 s for 99% of 2.07 million cold starts in Region 2; Linux VMs take about 56 s (AWS) to 124 s (GCP) on average, with stragglers of minutes (Hao et al., An Empirical Analysis of VM Startup Times in Public IaaS Clouds, IEEE CLOUD 2021). So the boot delay is swept from 0 to 6 minutes.
 
 Measured on the Azure training days: per-minute noise around 15%, about 24 bursts per app per day, and 72% of bursts peak in their first minute.
 
@@ -18,11 +24,14 @@ Test-only traffic from outside serverless, never trained on: two web-server logs
 
 ## Approach
 
-- `AutoscaleEnv` ([env.py](src/rl_autoscaler/env.py)) is a Gymnasium environment. One step is one minute. The agent adds or removes up to 5 servers (600 requests per minute each); new servers serve after a 3-minute boot delay but are billed at once. Requests not served in the minute they arrive are late; past 2 minutes of queue they are dropped. Each episode is 8 days: 7 days of history, then the day the agent acts on.
+- `AutoscaleEnv` ([env.py](src/rl_autoscaler/env.py)) is a Gymnasium environment. One step is one minute. The agent adds or removes up to 5 servers (600 requests per minute each); new servers serve after a 3-minute boot delay (calibrated servers: see below) but are billed at once. Requests not served in the minute they arrive are late; past 2 minutes of queue they are dropped. Each episode is 8 days: 7 days of history, then the day the agent acts on.
 - Observation: the last 10 minutes of load, yesterday's and last week's load for the next 10 minutes, running and booting servers, queue size, time of day.
 - Reward: minus server cost, minus a penalty per late request.
 - Baseline ([policies.py](src/rl_autoscaler/policies.py)): the HPA rule as Kubernetes documents it (desired servers = load / (capacity × target), 10% tolerance, 5-minute scale-down window), swept over targets from 40% to 90%. The first weeks also used rules we wrote ourselves (a linear-trend forecast and "same time yesterday"); they are not production autoscalers, so they are no longer baselines, and their code is at [commit 35e922d](https://github.com/lakshdhamija/rl-autoscaler/tree/35e922d).
 - Agent ([train.py](src/rl_autoscaler/train.py)): PPO (Stable-Baselines3) picks HPA's target utilization (40% to 90%) every minute, so it decides when to keep spare servers, and HPA turns that into a server count.
+- Calibrated servers (`train.CALIBRATED`): each episode draws a boot delay of 0, 1, 2, 4 or 6 minutes, and the agent sees it; 3 and 5 minutes are kept for testing. Requests carry their real cost per minute, so servers serve work (requests × cost) and HPA scales on that CPU-like load, as in production. Huawei Private functions use their own cost; every other trace borrows a stretch of one, training traces from the training functions' training days and test traces from the held-out functions, so no test cost is trained on.
+- Validation and test: every design choice (late penalty, tuning, algorithm) is made on the validation apps, on training days only. The test sets are scored once, at the end (`modal_train.py --final`, then `evaluate.py --test`), and every look at them is logged in `results/test-log.tsv`. [evaluate.py](scripts/evaluate.py) compares each run with HPA at the same cost twice: one target for every app, and a target per app, the best on that app's own earlier days, as an operator would tune it. The 95% ranges come from resampling the apps, with the runs summarised by their interquartile mean (Agarwal et al., NeurIPS 2021).
+- Training draws each domain (Azure, Huawei) equally often, so the smaller one is not drowned out.
 - Misleading history ([train.py](src/rl_autoscaler/train.py), `real_traffic`): optionally, 30% of training episodes change yesterday or last week before the agent sees it (scaled by 0.1x to 5x, or all zero), so the agent learns that history can be wrong. The day it acts on never changes.
 
 ## Results so far
@@ -52,7 +61,7 @@ Limits:
 - 4 of the 5 Azure held-out apps are 2 to 4 times burstier than the typical training app (mean minute-to-minute change over mean load), and Huawei is 414 of the 456 training days. On those apps the agents that run lean lose to HPA, and the agents that keep more spare servers beat it.
 - The test changes are of the same kinds as the training changes, at other sizes. Real irregular days are the stronger test.
 - The Huawei steadiness check looked at every day, including the unseen days, and dropped one function only for a spike on those days. It is fixed in the next data rebuild.
-- Every server serves 600 requests per minute, every request costs the same and every boot takes 3 minutes. HPA in production usually scales on CPU, checked every 15 seconds.
+- Every server serves 600 requests per minute, every request costs the same and every boot takes 3 minutes; the calibrated servers below vary the boot delay and the request cost. HPA in production is checked every 15 seconds, here every minute.
 
 ### Traffic it never saw (week of 23 Nov)
 
@@ -68,6 +77,35 @@ The same 30 agents, with no retraining, on the web-server logs; days 1-7 are his
 
 Trained only on serverless traffic, the agent does not carry over to web traffic: it mostly loses to HPA, which needs no training. The web logs are 3 to 6 times burstier than the training traffic (mean minute-to-minute change over mean load: NASA 0.311, ClarkNet 0.221; training apps, median 0.048 on Huawei and 0.065 on Azure), partly from counting noise, since their request rates are low and scaled up. The same pattern as the bursty Azure held-out apps: the agent needs varied training traffic.
 
+### Calibrated servers (week of 30 Nov)
+
+The agents retrained on calibrated servers, then each run against HPA at the same cost at every boot delay (`python scripts/calibrated.py`). 29 of the 30 runs finished; one stalled on Modal and was stopped. Runs better than HPA, and the median change in late requests, for the 15 runs trained on normal history:
+
+| Test set | Boot 0 min | Boot 3 min (never trained on) | Boot 6 min |
+|---|---|---|---|
+| Azure, unseen days | 15 of 15, 21% fewer | 14 of 15, 16% fewer | 14 of 15, 9% fewer |
+| Huawei, unseen days | 15 of 15, 9% fewer | 15 of 15, 10% fewer | 12 of 15, 9% fewer |
+| Huawei, held-out functions | 15 of 15, 13% fewer | 14 of 15, 10% fewer | 10 of 15, 4% fewer |
+| Azure, held-out apps | 14 of 15, 11% fewer | 9 of 15, 2% fewer | 4 of 15, 4% more |
+
+The 14 runs trained with misleading history do about the same or slightly worse ([calibrated.json](results/calibrated.json)).
+
+![Late requests against HPA at the same cost, by boot delay](results/calibrated.png)
+
+Real request cost and slower boots make HPA's job harder: at a 70% target its late requests rise from 2.6-3.4% with instant boots to 5.3-11.9% with 6-minute boots. The agent beats it on unseen days at every boot delay, including the 3 and 5 minutes it never trained on. On the bursty Azure held-out apps its lead shrinks as boots get slower, and HPA is ahead at 5 to 6 minutes: the same gap as before, the agent needs more varied training traffic.
+
+### Rebuilt data and validation (week of 30 Nov)
+
+Plain PPO (9 runs) against HPA with one target for every app, at the same cost, on the validation apps of the rebuilt data ([evaluate-val.json](results/evaluate-val.json)). Change in late requests, interquartile mean and 95% range:
+
+| Validation set | Boot 0 min | Boot 3 min | Boot 6 min |
+|---|---|---|---|
+| Huawei 2023 | -12.7% (-20.4 to -7.5) | -12.4% (-22.0 to -6.8) | -9.8% (-16.8 to -4.6) |
+| Azure | -0.3% (-1.7 to +10.4) | +2.4% (-0.7 to +13.9) | +2.6% (-0.4 to +14.4) |
+| Huawei 2025 | +3.5% (-0.3 to +28.5) | +5.1% (+1.5 to +24.8) | +3.8% (-0.3 to +13.0) |
+
+The agent beats HPA on Huawei 2023 at every boot delay. On Azure and Huawei 2025 it does not beat it yet.
+
 ## Run
 
 ```bash
@@ -77,11 +115,13 @@ pytest
 python scripts/frontier.py
 python scripts/stress.py
 python scripts/new_domains.py
+python scripts/calibrated.py
+python scripts/evaluate.py results/ppo-rebuild-all results/ppo-rebuild-azure results/ppo-rebuild-huawei
 ```
 
-To train the PPO agents again: `modal setup`, then `modal run --detach scripts/modal_train.py`, then `modal volume get rl-autoscaler-results ppo-hpa results/ --force`. The result files are in `results/`; the trained models stay on the Modal volume (`stress.py` needs them in `results/ppo-hpa/`).
+To train the PPO agents again: `modal setup`, then `modal run --detach scripts/modal_train.py`, then `modal volume get rl-autoscaler-results ppo-hpa results/ --force`. The result files are in `results/`; the trained models stay on the Modal volume (`stress.py` needs them in `results/ppo-hpa/`). For the calibrated servers: `modal run --detach scripts/modal_train.py --calibrated`, then `modal volume get rl-autoscaler-results ppo-calibrated results/ --force`. For the rebuilt data: `modal run --detach scripts/modal_train.py --rebuild` trains on both domains, on Azure only and on Huawei only (validation scores only), then `modal volume get rl-autoscaler-results ppo-rebuild-all results/ --force` (and `-azure`, `-huawei`). Runs save their progress on the volume every 250,000 steps, so a run Modal restarts continues from its last save.
 
-The processed data is in `data/`. To rebuild it, download the traces into `data/raw/azure2019` and `data/raw/huawei2023` (links in the two scripts), `pip install -e '.[data]'`, and run `python scripts/prepare_azure.py` and `python scripts/prepare_huawei.py`; for the web-server logs, download them into `data/raw` and run `python scripts/prepare_new_domains.py`.
+The processed data is in `data/`. To rebuild it, download the traces into `data/raw/azure2019` and `data/raw/huawei2023` (links in the two scripts), `pip install -e '.[data]'`, and run `python scripts/prepare_azure.py` and `python scripts/prepare_huawei.py`; for the web-server logs, download them into `data/raw` and run `python scripts/prepare_new_domains.py`; for the request cost, download `function_delay_minute.zip` (link in the script) into `data/raw/huawei2023/private-metrics` and run `python scripts/prepare_huawei_cost.py`.
 
 ## Plan
 
@@ -89,5 +129,5 @@ The processed data is in `data/`. To rebuild it, download the traces into `data/
 - Week of 9 Nov: plain and residual PPO with Stable-Baselines3 on Modal (done; code at 35e922d).
 - Week of 16 Nov: Huawei multi-week traces; HPA as the only baseline; PPO that sets HPA's target; training and testing with misleading history (done, results above).
 - Week of 23 Nov: web-server logs as test-only traffic; the agents tested on traffic they never saw (done, results above).
-- Week of 30 Nov: train on varied traffic, balanced across datasets, with bursty apps (more Azure apps, web logs) and a validation group for choosing the late penalty; fix the Huawei steadiness check, which looked at unseen days; keep one whole dataset out of training as the test. Servers with different capacities and boot delays, and capacity and request cost from measured data (Huawei's per-minute instance and CPU metrics), so HPA scales on CPU as in production. Which history inputs help: none, yesterday and last week, a longer window, or a model with memory.
+- Week of 30 Nov: servers calibrated from measured data, with boot delays of 0 to 6 minutes and real request cost, so HPA scales on CPU as in production; apps picked on training days only, a validation group, Huawei 2025 data and training balanced across datasets (done, results above).
 - Then: final tests, report, `SKILL.md`. If RL keeps beating HPA: the same method on KV-cache eviction or quantization choice in LLM serving.
