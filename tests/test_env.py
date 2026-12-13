@@ -149,13 +149,61 @@ def test_request_cost_is_real_and_borrowed_costs_never_use_test_functions_in_tra
         assert any(cost.tobytes() in p.tobytes() for p in pool)  # a stretch of a training function's training days
 
 
-def test_feedback_shows_recent_late_share_and_spare_capacity():
-    """With feedback_window, the last two numbers are the late share (x10) and spare capacity of the recent minutes."""
-    config = ClusterConfig(min_servers=1, max_servers=1, boot_delay=0, window=2, yesterday_window=0, feedback_window=2)
-    env = AutoscaleEnv(np.array([300.0, 1200.0, 1200.0]), config)  # 600 per server
-    obs, _ = env.reset()
-    assert obs.shape == (2 + 5 + 2,) and list(obs[-2:]) == [0.0, 0.0]
-    obs, *_ = env.step(5)  # 300 served, 300 spare
-    assert obs[-2:] == pytest.approx([0.0, 0.5])
-    obs, *_ = env.step(5)  # 1200 arrive, 600 served, 600 late
-    assert obs[-2:] == pytest.approx([10 * 600 / 1500, 300 / 1200])
+def test_mismatch_is_zero_when_today_repeats_yesterday_and_grows_when_it_does_not():
+    from dataclasses import replace
+
+    yesterday = np.tile([600.0, 1800.0], 720)  # a burst every other minute
+    c = replace(ClusterConfig(), match_window=60)
+    same = AutoscaleEnv(np.concatenate([yesterday, 2 * yesterday]), c)  # the same shape, twice as busy
+    other = AutoscaleEnv(np.concatenate([yesterday, np.roll(yesterday, 1)]), c)  # the bursts move by a minute
+    for env in (same, other):
+        obs, _ = env.reset(seed=0)
+        assert obs.shape == env.observation_space.shape and obs[-1] == 1.0  # no overlap yet
+        for _ in range(60):
+            obs, *_ = env.step(5)
+    assert np.isclose(same._obs()[-1], 0.0)
+    assert np.isclose(other._obs()[-1], 1.0)  # half the work sits in the other minutes: |0.25 - 0.75| x 2 per pair
+
+
+def test_forecast_is_yesterdays_busiest_coming_minute_times_how_busy_today_is():
+    from dataclasses import replace
+
+    yesterday = np.full(1440, 600.0)
+    yesterday[3] = 1800.0  # a spike yesterday at 00:03
+    today = np.full(1440, 1200.0)  # today runs twice as busy
+    c = replace(ClusterConfig(), forecast=True, boot_delay=3, max_servers=50)
+    env = AutoscaleEnv(np.concatenate([yesterday, today]), c)
+    obs, _ = env.reset(seed=0)
+    full = 50 * 600.0
+    # at 00:00 today: the busiest of yesterday's 00:00-00:03 (1800), x level 1.0 (yesterday's 23:50-23:59 is in no
+    # history, so the level falls back to 1)
+    assert obs.shape == env.observation_space.shape and np.isclose(obs[-1], 1800.0 / full)
+    for _ in range(20):
+        obs, *_ = env.step(5)
+    # at 00:20: yesterday's 00:20-00:23 is flat 600, today's last 10 minutes are 1200 vs 600 yesterday: 600 x 2
+    assert np.isclose(obs[-1], 1200.0 / full)
+
+
+def test_rise_is_the_forecast_over_the_last_10_minutes():
+    from dataclasses import replace
+
+    yesterday = np.full(1440, 600.0)
+    yesterday[23] = 1800.0  # a spike yesterday at 00:23
+    today = np.full(1440, 1200.0)  # today runs twice as busy
+    env = AutoscaleEnv(np.concatenate([yesterday, today]), replace(ClusterConfig(), rise=True, boot_delay=3))
+    env.reset(seed=0)
+    for _ in range(20):
+        obs, *_ = env.step(5)
+    # at 00:20: forecast = 1800 (yesterday's 00:20-00:23) x 2 (today is twice as busy) = 3600, over today's 1200
+    assert obs.shape == env.observation_space.shape and np.isclose(obs[-1], 3.0)
+
+
+def test_forecast_needs_the_history_days():
+    from dataclasses import replace
+
+    with pytest.raises(ValueError):
+        AutoscaleEnv(np.ones(2880), replace(ClusterConfig(), forecast=True, yesterday_window=0))
+    with pytest.raises(ValueError):
+        AutoscaleEnv(np.ones(2880), replace(ClusterConfig(), rise=True, yesterday_window=0))
+    with pytest.raises(ValueError):
+        AutoscaleEnv(np.ones(2880), replace(ClusterConfig(), match_window=60, yesterday_window=0))

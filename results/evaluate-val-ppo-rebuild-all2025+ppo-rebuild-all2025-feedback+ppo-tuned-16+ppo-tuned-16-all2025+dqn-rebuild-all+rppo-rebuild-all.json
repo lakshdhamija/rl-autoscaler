@@ -1,0 +1,1946 @@
+{
+ "ppo-rebuild-all2025/azure/val/boot-0": {
+  "main": {
+   "iqm_pct": 3.5922016511416865,
+   "ci95": [
+    -0.8799465774407298,
+    10.553350442435942
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 14.596581079126237,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 0.2705120726268804,
+   "ci95": [
+    -1.391285515608751,
+    16.27524306130936
+   ],
+   "runs_better": 7,
+   "runs_compared": 15,
+   "worst_run_pct": 3.455824025944243
+  },
+  "pooled per-app": {
+   "iqm_pct": -1.6490174699500513,
+   "ci95": [
+    -11.619040922834177,
+    13.19643831048343
+   ],
+   "runs_better": 10,
+   "runs_compared": 15,
+   "worst_run_pct": 2.8462428913320847
+  }
+ },
+ "ppo-rebuild-all2025-feedback/azure/val/boot-0": {
+  "main": {
+   "iqm_pct": 2.690197581809608,
+   "ci95": [
+    -2.6677716599549948,
+    15.247427220896354
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 15.463979663103267,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 0.41108077238026786,
+   "ci95": [
+    -1.2651047681329648,
+    17.94512592688472
+   ],
+   "runs_better": 6,
+   "runs_compared": 15,
+   "worst_run_pct": 4.101839011756758
+  },
+  "pooled per-app": {
+   "iqm_pct": -1.3891967005266106,
+   "ci95": [
+    -11.557380736776706,
+    18.28148557730503
+   ],
+   "runs_better": 8,
+   "runs_compared": 15,
+   "worst_run_pct": 1.7664023887597136
+  }
+ },
+ "ppo-tuned-16/azure/val/boot-0": {
+  "main": {
+   "iqm_pct": 9.164956430065812,
+   "ci95": [
+    -0.5587558339068145,
+    22.26432365257414
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 35.96007791429172,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 1.2818003049807811,
+   "ci95": [
+    -1.002462402142073,
+    19.99967376917725
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 3.6862447010758803
+  },
+  "pooled per-app": {
+   "iqm_pct": -0.8997585675257843,
+   "ci95": [
+    -13.574061824475285,
+    16.927411387459752
+   ],
+   "runs_better": 9,
+   "runs_compared": 15,
+   "worst_run_pct": 1.8968675747190078
+  }
+ },
+ "ppo-tuned-16-all2025/azure/val/boot-0": {
+  "main": {
+   "iqm_pct": 12.219577197074939,
+   "ci95": [
+    2.0601292145715067,
+    22.363823393651483
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 30.341522832475533,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 1.22505845501394,
+   "ci95": [
+    -0.9846282259607985,
+    22.431134984800604
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 4.730424540778921
+  },
+  "pooled per-app": {
+   "iqm_pct": -0.8738692128209338,
+   "ci95": [
+    -13.101972055852361,
+    19.74678969907693
+   ],
+   "runs_better": 10,
+   "runs_compared": 15,
+   "worst_run_pct": 1.5633843740572084
+  }
+ },
+ "dqn-rebuild-all/azure/val/boot-0": {
+  "main": {
+   "iqm_pct": 11.123569792358131,
+   "ci95": [
+    0.5665136965176538,
+    20.60296321732651
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 17.959065828964583,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 1.6593887511304157,
+   "ci95": [
+    -0.48333044574287004,
+    21.340709874705844
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 3.160000738193869
+  },
+  "pooled per-app": {
+   "iqm_pct": -0.1338073397157462,
+   "ci95": [
+    -11.853985093095845,
+    23.595797761000938
+   ],
+   "runs_better": 7,
+   "runs_compared": 15,
+   "worst_run_pct": 2.2304288966197294
+  }
+ },
+ "rppo-rebuild-all/azure/val/boot-0": {
+  "main": {
+   "iqm_pct": 2.904533628141471,
+   "ci95": [
+    -1.6565965991122138,
+    12.323096192237598
+   ],
+   "runs_better": 2,
+   "runs_compared": 9,
+   "worst_run_pct": 23.797899404186353,
+   "apps_skipped": 0,
+   "apps_compared": 108,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -0.5323383590687247,
+   "ci95": [
+    -2.0362944841302006,
+    7.694366918496826
+   ],
+   "runs_better": 6,
+   "runs_compared": 9,
+   "worst_run_pct": 1.6791455794463728
+  },
+  "pooled per-app": {
+   "iqm_pct": -2.6657153722340032,
+   "ci95": [
+    -15.869467261301484,
+    6.619879738139072
+   ],
+   "runs_better": 9,
+   "runs_compared": 9,
+   "worst_run_pct": -0.10016873001883475
+  }
+ },
+ "ppo-rebuild-all2025/azure/val/boot-3": {
+  "main": {
+   "iqm_pct": 4.861620096965982,
+   "ci95": [
+    -0.7569785170211256,
+    13.55910571401212
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 15.74676830392653,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 2.992519090938117,
+   "ci95": [
+    -0.3535170512041214,
+    20.774827214425425
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 11.668383915903346
+  },
+  "pooled per-app": {
+   "iqm_pct": 2.1983583490969023,
+   "ci95": [
+    -3.429783488498066,
+    29.63023933668895
+   ],
+   "runs_better": 5,
+   "runs_compared": 15,
+   "worst_run_pct": 13.368142519056093
+  }
+ },
+ "ppo-rebuild-all2025-feedback/azure/val/boot-3": {
+  "main": {
+   "iqm_pct": 8.814281949529665,
+   "ci95": [
+    1.2086719107714998,
+    17.36672997516442
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 25.58229251552675,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 3.917666929523731,
+   "ci95": [
+    -0.03733264820117201,
+    24.70129581810089
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 10.045886577351881
+  },
+  "pooled per-app": {
+   "iqm_pct": 3.35877398269768,
+   "ci95": [
+    -2.5374051224722027,
+    28.007341475296936
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 7.680880817363467
+  }
+ },
+ "ppo-tuned-16/azure/val/boot-3": {
+  "main": {
+   "iqm_pct": 13.697494300921957,
+   "ci95": [
+    5.155353056937038,
+    33.66764787050313
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 25.070625201656703,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 7.159480916406212,
+   "ci95": [
+    0.9308596064559934,
+    33.80761957779652
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 17.166830733169736
+  },
+  "pooled per-app": {
+   "iqm_pct": 5.278120677585969,
+   "ci95": [
+    -1.038470238766482,
+    33.05103691103598
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 15.099505272300151
+  }
+ },
+ "ppo-tuned-16-all2025/azure/val/boot-3": {
+  "main": {
+   "iqm_pct": 18.603880201891553,
+   "ci95": [
+    5.78856982471864,
+    34.39369087755384
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 39.715255271159606,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 8.024919640468736,
+   "ci95": [
+    1.4032669877841661,
+    41.648884815551185
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 21.335668168280584
+  },
+  "pooled per-app": {
+   "iqm_pct": 6.249538925385627,
+   "ci95": [
+    -0.07109327948644298,
+    38.35201556225328
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 20.44758891128968
+  }
+ },
+ "dqn-rebuild-all/azure/val/boot-3": {
+  "main": {
+   "iqm_pct": 11.520125848939408,
+   "ci95": [
+    5.0564443686850336,
+    33.200446423476635
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 33.25363426074879,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 5.472285106572534,
+   "ci95": [
+    1.2918398143342171,
+    31.382011622540453
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 26.369792808105853
+  },
+  "pooled per-app": {
+   "iqm_pct": 4.589030207972979,
+   "ci95": [
+    -0.14177952368064384,
+    34.07569640484817
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 20.607950431817514
+  }
+ },
+ "rppo-rebuild-all/azure/val/boot-3": {
+  "main": {
+   "iqm_pct": 6.601443111840472,
+   "ci95": [
+    0.38513568448006386,
+    13.578723896448619
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 16.076945056969116,
+   "apps_skipped": 0,
+   "apps_compared": 108,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 2.2669387846697875,
+   "ci95": [
+    -0.7924346956668681,
+    13.590780247028079
+   ],
+   "runs_better": 1,
+   "runs_compared": 9,
+   "worst_run_pct": 6.372931856057584
+  },
+  "pooled per-app": {
+   "iqm_pct": 1.7095228391576136,
+   "ci95": [
+    -3.8835528327992233,
+    16.104014249008912
+   ],
+   "runs_better": 2,
+   "runs_compared": 9,
+   "worst_run_pct": 7.084356443901507
+  }
+ },
+ "ppo-rebuild-all2025/azure/val/boot-6": {
+  "main": {
+   "iqm_pct": 6.8316903826992235,
+   "ci95": [
+    0.7400359835515782,
+    16.262547221025716
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 31.673852513405176,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 6.009908593738563,
+   "ci95": [
+    0.6041912257275432,
+    25.67633459492489
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 14.405385381622526
+  },
+  "pooled per-app": {
+   "iqm_pct": 6.257809127330818,
+   "ci95": [
+    -1.0493608177368976,
+    39.74201659948847
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 22.81417531419274
+  }
+ },
+ "ppo-rebuild-all2025-feedback/azure/val/boot-6": {
+  "main": {
+   "iqm_pct": 10.17749121238163,
+   "ci95": [
+    1.6777160223504046,
+    18.53304793182529
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 25.9411042479595,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 5.370680903011834,
+   "ci95": [
+    -0.2719195830725923,
+    26.615975669001926
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 13.676882033917792
+  },
+  "pooled per-app": {
+   "iqm_pct": 6.440457623204321,
+   "ci95": [
+    -1.280055952534572,
+    38.84364321788192
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 12.925645895545056
+  }
+ },
+ "ppo-tuned-16/azure/val/boot-6": {
+  "main": {
+   "iqm_pct": 20.46082902338685,
+   "ci95": [
+    8.995175920656788,
+    47.17555520259329
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 33.1533561769339,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 13.902706241776242,
+   "ci95": [
+    2.715445203009448,
+    51.66063827180519
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 22.21847625060862
+  },
+  "pooled per-app": {
+   "iqm_pct": 13.572713766564947,
+   "ci95": [
+    1.6328367777564614,
+    58.860683481424644
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 25.010889322268138
+  }
+ },
+ "ppo-tuned-16-all2025/azure/val/boot-6": {
+  "main": {
+   "iqm_pct": 23.387449559845674,
+   "ci95": [
+    9.562216570682518,
+    46.6040790804111
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 35.956007492361486,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 12.815222745693477,
+   "ci95": [
+    3.669920098850002,
+    50.51152090072056
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 31.033452985287614
+  },
+  "pooled per-app": {
+   "iqm_pct": 13.22315145746424,
+   "ci95": [
+    3.027368761140171,
+    57.87959155208907
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 33.27270347951794
+  }
+ },
+ "dqn-rebuild-all/azure/val/boot-6": {
+  "main": {
+   "iqm_pct": 18.871948723108215,
+   "ci95": [
+    8.112786256890228,
+    46.7703424611854
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 70.00660208526143,
+   "apps_skipped": 0,
+   "apps_compared": 180,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 9.579117015919723,
+   "ci95": [
+    3.376302887260172,
+    45.633091396288904
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 42.561309920432656
+  },
+  "pooled per-app": {
+   "iqm_pct": 10.877501024094052,
+   "ci95": [
+    2.8871998090558373,
+    49.362487673521954
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 39.41707326101618
+  }
+ },
+ "rppo-rebuild-all/azure/val/boot-6": {
+  "main": {
+   "iqm_pct": 8.18910960366136,
+   "ci95": [
+    2.237436164809653,
+    15.846036607555606
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 22.148574157264456,
+   "apps_skipped": 0,
+   "apps_compared": 108,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 4.929805934827081,
+   "ci95": [
+    0.29494723406643064,
+    18.691422143782198
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 19.20086752575978
+  },
+  "pooled per-app": {
+   "iqm_pct": 8.883917890834244,
+   "ci95": [
+    -0.8809891767237286,
+    30.99966143741141
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 16.19643737360912
+  }
+ },
+ "ppo-rebuild-all2025/huawei/val/boot-0": {
+  "main": {
+   "iqm_pct": -4.259512696834302,
+   "ci95": [
+    -10.986056112465215,
+    0.6434096934054827
+   ],
+   "runs_better": 11,
+   "runs_compared": 15,
+   "worst_run_pct": 6.765938542166817,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": true,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -6.666225304653252,
+   "ci95": [
+    -12.807519701819633,
+    -0.6259193942794169
+   ],
+   "runs_better": 12,
+   "runs_compared": 15,
+   "worst_run_pct": 9.318348668899311
+  },
+  "pooled per-app": {
+   "iqm_pct": 6.539951892377084,
+   "ci95": [
+    -8.415569980731027,
+    19.09711965252723
+   ],
+   "runs_better": 5,
+   "runs_compared": 15,
+   "worst_run_pct": 21.569879051765305
+  }
+ },
+ "ppo-rebuild-all2025-feedback/huawei/val/boot-0": {
+  "main": {
+   "iqm_pct": -5.1104480170742175,
+   "ci95": [
+    -13.912214252806592,
+    2.0103829292880278
+   ],
+   "runs_better": 13,
+   "runs_compared": 15,
+   "worst_run_pct": 3.3533574411010125,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": true,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -6.908767453353824,
+   "ci95": [
+    -15.134715351264,
+    -1.1212444425579782
+   ],
+   "runs_better": 12,
+   "runs_compared": 15,
+   "worst_run_pct": 2.883791950545622
+  },
+  "pooled per-app": {
+   "iqm_pct": 5.782613228738033,
+   "ci95": [
+    -11.1941956804044,
+    17.972034702639366
+   ],
+   "runs_better": 6,
+   "runs_compared": 15,
+   "worst_run_pct": 20.124879922684368
+  }
+ },
+ "ppo-tuned-16/huawei/val/boot-0": {
+  "main": {
+   "iqm_pct": -4.583256888733974,
+   "ci95": [
+    -12.551656747710396,
+    3.429915684539271
+   ],
+   "runs_better": 12,
+   "runs_compared": 15,
+   "worst_run_pct": 8.822318941157647,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": true,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -4.619645226985371,
+   "ci95": [
+    -13.214889377392778,
+    1.167383692397544
+   ],
+   "runs_better": 12,
+   "runs_compared": 15,
+   "worst_run_pct": 7.611251922293372
+  },
+  "pooled per-app": {
+   "iqm_pct": 9.16360154921155,
+   "ci95": [
+    -8.308562218716384,
+    24.690801415335905
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 25.055312159777586
+  }
+ },
+ "ppo-tuned-16-all2025/huawei/val/boot-0": {
+  "main": {
+   "iqm_pct": -5.785172576434967,
+   "ci95": [
+    -19.232726742308042,
+    1.9241961315153577
+   ],
+   "runs_better": 11,
+   "runs_compared": 15,
+   "worst_run_pct": 10.142601057936352,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -9.087876476650024,
+   "ci95": [
+    -17.811730361472513,
+    -0.8858987533879379
+   ],
+   "runs_better": 12,
+   "runs_compared": 15,
+   "worst_run_pct": 12.139932424940781
+  },
+  "pooled per-app": {
+   "iqm_pct": 4.346178710093329,
+   "ci95": [
+    -13.177138010799972,
+    19.469975692382917
+   ],
+   "runs_better": 6,
+   "runs_compared": 15,
+   "worst_run_pct": 33.26702619386835
+  }
+ },
+ "dqn-rebuild-all/huawei/val/boot-0": {
+  "main": {
+   "iqm_pct": 2.510814509639137,
+   "ci95": [
+    -8.62284914658295,
+    9.67271644655504
+   ],
+   "runs_better": 6,
+   "runs_compared": 15,
+   "worst_run_pct": 12.378921779761443,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 2.72085803206699,
+   "ci95": [
+    -7.20891849672971,
+    8.750628148389438
+   ],
+   "runs_better": 6,
+   "runs_compared": 15,
+   "worst_run_pct": 14.811174080482203
+  },
+  "pooled per-app": {
+   "iqm_pct": 18.566866633822997,
+   "ci95": [
+    -2.0679423210620493,
+    35.49478435423614
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 31.881028091272114
+  }
+ },
+ "rppo-rebuild-all/huawei/val/boot-0": {
+  "main": {
+   "iqm_pct": -8.179312444837361,
+   "ci95": [
+    -17.438083128153067,
+    -2.3197752764191137
+   ],
+   "runs_better": 8,
+   "runs_compared": 9,
+   "worst_run_pct": 0.0,
+   "apps_skipped": 0,
+   "apps_compared": 72,
+   "not_worse": true,
+   "passes": true
+  },
+  "pooled shared": {
+   "iqm_pct": -10.259513033717814,
+   "ci95": [
+    -21.259921410854524,
+    -2.713821707716731
+   ],
+   "runs_better": 8,
+   "runs_compared": 9,
+   "worst_run_pct": 0.0
+  },
+  "pooled per-app": {
+   "iqm_pct": 2.2276172625945927,
+   "ci95": [
+    -15.842542920734255,
+    13.632476553741116
+   ],
+   "runs_better": 3,
+   "runs_compared": 9,
+   "worst_run_pct": 10.706208076488121
+  }
+ },
+ "ppo-rebuild-all2025/huawei/val/boot-3": {
+  "main": {
+   "iqm_pct": -3.476466842522981,
+   "ci95": [
+    -9.948711919852604,
+    2.614512019095424
+   ],
+   "runs_better": 13,
+   "runs_compared": 15,
+   "worst_run_pct": 2.9152487107308667,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": true,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -8.077048579248919,
+   "ci95": [
+    -15.522284437430432,
+    0.6246204709585499
+   ],
+   "runs_better": 12,
+   "runs_compared": 15,
+   "worst_run_pct": 8.625333161810268
+  },
+  "pooled per-app": {
+   "iqm_pct": 7.651813649307154,
+   "ci95": [
+    -6.838969104543535,
+    24.870648630539215
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 25.3049912080356
+  }
+ },
+ "ppo-rebuild-all2025-feedback/huawei/val/boot-3": {
+  "main": {
+   "iqm_pct": -1.377561212002434,
+   "ci95": [
+    -11.968038457425914,
+    3.455759546856233
+   ],
+   "runs_better": 10,
+   "runs_compared": 15,
+   "worst_run_pct": 7.021780233410402,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": true,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -5.467199493422871,
+   "ci95": [
+    -15.532796229006067,
+    2.129153917177963
+   ],
+   "runs_better": 10,
+   "runs_compared": 15,
+   "worst_run_pct": 6.436576105001013
+  },
+  "pooled per-app": {
+   "iqm_pct": 12.142410625229736,
+   "ci95": [
+    -6.822384621480964,
+    25.833104516770504
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 27.955107096556574
+  }
+ },
+ "ppo-tuned-16/huawei/val/boot-3": {
+  "main": {
+   "iqm_pct": -0.9979557929650767,
+   "ci95": [
+    -13.54788373813793,
+    6.545952230261838
+   ],
+   "runs_better": 9,
+   "runs_compared": 15,
+   "worst_run_pct": 8.802831497817408,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": true,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -4.159641992802771,
+   "ci95": [
+    -13.266202510615587,
+    2.140133852522801
+   ],
+   "runs_better": 11,
+   "runs_compared": 15,
+   "worst_run_pct": 8.347795109367894
+  },
+  "pooled per-app": {
+   "iqm_pct": 14.891501545880917,
+   "ci95": [
+    -5.334929845683503,
+    30.712844658238254
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 29.357060617593532
+  }
+ },
+ "ppo-tuned-16-all2025/huawei/val/boot-3": {
+  "main": {
+   "iqm_pct": -1.6832969431340001,
+   "ci95": [
+    -14.901881220522121,
+    8.24697955502847
+   ],
+   "runs_better": 9,
+   "runs_compared": 15,
+   "worst_run_pct": 13.957096361164245,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -6.566516142678528,
+   "ci95": [
+    -16.989015923957087,
+    3.9707722396135905
+   ],
+   "runs_better": 9,
+   "runs_compared": 15,
+   "worst_run_pct": 15.165551155321655
+  },
+  "pooled per-app": {
+   "iqm_pct": 13.197030217026501,
+   "ci95": [
+    -9.590331063409181,
+    33.288028218466685
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 43.914410009439564
+  }
+ },
+ "dqn-rebuild-all/huawei/val/boot-3": {
+  "main": {
+   "iqm_pct": 0.7088793139402773,
+   "ci95": [
+    -6.97067102660081,
+    13.550153937012436
+   ],
+   "runs_better": 6,
+   "runs_compared": 15,
+   "worst_run_pct": 23.336543003968234,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 2.123209349636016,
+   "ci95": [
+    -7.008795271740216,
+    11.487879656007571
+   ],
+   "runs_better": 6,
+   "runs_compared": 15,
+   "worst_run_pct": 24.640064855393362
+  },
+  "pooled per-app": {
+   "iqm_pct": 24.793733962469815,
+   "ci95": [
+    -0.19808318106656803,
+    46.694663769291516
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 49.55369735127668
+  }
+ },
+ "rppo-rebuild-all/huawei/val/boot-3": {
+  "main": {
+   "iqm_pct": -5.8548453887464875,
+   "ci95": [
+    -18.214486438318506,
+    0.12920161710326444
+   ],
+   "runs_better": 8,
+   "runs_compared": 9,
+   "worst_run_pct": 0.0,
+   "apps_skipped": 0,
+   "apps_compared": 72,
+   "not_worse": true,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -9.3785895140059,
+   "ci95": [
+    -22.07716694489759,
+    -2.8277782286654887
+   ],
+   "runs_better": 8,
+   "runs_compared": 9,
+   "worst_run_pct": 0.0
+  },
+  "pooled per-app": {
+   "iqm_pct": 7.664721065559634,
+   "ci95": [
+    -14.544461643275108,
+    21.491646713645004
+   ],
+   "runs_better": 2,
+   "runs_compared": 9,
+   "worst_run_pct": 16.480962588796523
+  }
+ },
+ "ppo-rebuild-all2025/huawei/val/boot-6": {
+  "main": {
+   "iqm_pct": -0.6804497917223983,
+   "ci95": [
+    -9.490444299587224,
+    4.571627745425298
+   ],
+   "runs_better": 8,
+   "runs_compared": 15,
+   "worst_run_pct": 7.349768712133586,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": true,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -6.91325339964365,
+   "ci95": [
+    -15.833024671155304,
+    1.9111012333221307
+   ],
+   "runs_better": 11,
+   "runs_compared": 15,
+   "worst_run_pct": 10.481541485679568
+  },
+  "pooled per-app": {
+   "iqm_pct": 11.847989210537687,
+   "ci95": [
+    -6.998742517149614,
+    28.491923776840974
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 30.07663819887858
+  }
+ },
+ "ppo-rebuild-all2025-feedback/huawei/val/boot-6": {
+  "main": {
+   "iqm_pct": 0.8058780646601679,
+   "ci95": [
+    -6.531137493043685,
+    7.800248860272262
+   ],
+   "runs_better": 6,
+   "runs_compared": 15,
+   "worst_run_pct": 5.983624627133677,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -2.7357286365418862,
+   "ci95": [
+    -13.94423252694285,
+    5.207433229287876
+   ],
+   "runs_better": 9,
+   "runs_compared": 15,
+   "worst_run_pct": 9.703005865519486
+  },
+  "pooled per-app": {
+   "iqm_pct": 15.111478047390863,
+   "ci95": [
+    -5.18832896447859,
+    33.52674817987731
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 35.67777747735177
+  }
+ },
+ "ppo-tuned-16/huawei/val/boot-6": {
+  "main": {
+   "iqm_pct": 4.140026076393005,
+   "ci95": [
+    -1.903618002050232,
+    14.664779064762392
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 15.5922495463629,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -1.0391681273536095,
+   "ci95": [
+    -9.912569834775914,
+    7.410861974432995
+   ],
+   "runs_better": 7,
+   "runs_compared": 15,
+   "worst_run_pct": 11.741116197621015
+  },
+  "pooled per-app": {
+   "iqm_pct": 21.289390418236962,
+   "ci95": [
+    -0.016500812077586968,
+    39.32196297527866
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 42.53418527133368
+  }
+ },
+ "ppo-tuned-16-all2025/huawei/val/boot-6": {
+  "main": {
+   "iqm_pct": 4.68963569051493,
+   "ci95": [
+    -8.153232163444532,
+    15.636473888583028
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 16.36734939574368,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 1.1145300840702237,
+   "ci95": [
+    -13.625922219941412,
+    11.707158027264741
+   ],
+   "runs_better": 6,
+   "runs_compared": 15,
+   "worst_run_pct": 20.839877498234017
+  },
+  "pooled per-app": {
+   "iqm_pct": 23.947410200500897,
+   "ci95": [
+    -2.231803768146038,
+    45.45957328787305
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 50.87340514914847
+  }
+ },
+ "dqn-rebuild-all/huawei/val/boot-6": {
+  "main": {
+   "iqm_pct": 6.372431245478298,
+   "ci95": [
+    0.35954932349256846,
+    23.555710078250076
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 30.668736888961156,
+   "apps_skipped": 0,
+   "apps_compared": 120,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 10.239869992822285,
+   "ci95": [
+    -2.3691300542581826,
+    25.016058249776414
+   ],
+   "runs_better": 5,
+   "runs_compared": 15,
+   "worst_run_pct": 36.432311556140064
+  },
+  "pooled per-app": {
+   "iqm_pct": 36.188241365760554,
+   "ci95": [
+    4.61931740615067,
+    63.24442353200076
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 73.0748082909417
+  }
+ },
+ "rppo-rebuild-all/huawei/val/boot-6": {
+  "main": {
+   "iqm_pct": -2.2318034756257066,
+   "ci95": [
+    -10.979283645826195,
+    2.6960619004623676
+   ],
+   "runs_better": 6,
+   "runs_compared": 9,
+   "worst_run_pct": 3.538912179388054,
+   "apps_skipped": 0,
+   "apps_compared": 72,
+   "not_worse": true,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -5.304697224714672,
+   "ci95": [
+    -15.923345976576652,
+    -0.16654103885877408
+   ],
+   "runs_better": 8,
+   "runs_compared": 9,
+   "worst_run_pct": 0.0
+  },
+  "pooled per-app": {
+   "iqm_pct": 9.300245899520693,
+   "ci95": [
+    -7.201697876532672,
+    24.818377968675925
+   ],
+   "runs_better": 1,
+   "runs_compared": 9,
+   "worst_run_pct": 21.881917305067343
+  }
+ },
+ "ppo-rebuild-all2025/huawei2025/val/boot-0": {
+  "main": {
+   "iqm_pct": 21.26287048784567,
+   "ci95": [
+    -0.005835403931725675,
+    147.0905425748697
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 65.69179303870699,
+   "apps_skipped": 11,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 10.38548423228685,
+   "ci95": [
+    -0.35020227103037865,
+    26.783028197656108
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 38.6624385993326
+  },
+  "pooled per-app": {
+   "iqm_pct": 82.88318560209262,
+   "ci95": [
+    5.939677310018734,
+    161.51507591183275
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 135.7058498978655
+  }
+ },
+ "ppo-rebuild-all2025-feedback/huawei2025/val/boot-0": {
+  "main": {
+   "iqm_pct": 16.190264800311823,
+   "ci95": [
+    -4.100702329463701,
+    145.04133558728407
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 86.08572959731067,
+   "apps_skipped": 13,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 8.629227364953614,
+   "ci95": [
+    -3.616171968158765,
+    26.713692997306712
+   ],
+   "runs_better": 5,
+   "runs_compared": 15,
+   "worst_run_pct": 49.95724555045118
+  },
+  "pooled per-app": {
+   "iqm_pct": 73.15531479500847,
+   "ci95": [
+    3.831542636662867,
+    158.21348931786952
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 190.62797015589408
+  }
+ },
+ "ppo-tuned-16/huawei2025/val/boot-0": {
+  "main": {
+   "iqm_pct": 38.11089853213301,
+   "ci95": [
+    8.712245199606677,
+    268.6930500129718
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 90.04549436121512,
+   "apps_skipped": 14,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 19.923444775843425,
+   "ci95": [
+    7.433678833097821,
+    59.688799701709414
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 58.06450768707128
+  },
+  "pooled per-app": {
+   "iqm_pct": 110.58130171295453,
+   "ci95": [
+    21.47512540042826,
+    203.79693294133136
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 210.97784031463158
+  }
+ },
+ "ppo-tuned-16-all2025/huawei2025/val/boot-0": {
+  "main": {
+   "iqm_pct": 49.77841825998663,
+   "ci95": [
+    11.719886892522048,
+    291.70029766290827
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 126.869178727843,
+   "apps_skipped": 12,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 20.03215307728379,
+   "ci95": [
+    4.990074041434729,
+    63.24122927305439
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 64.02471483890557
+  },
+  "pooled per-app": {
+   "iqm_pct": 112.58570111020076,
+   "ci95": [
+    20.25031376299881,
+    195.7616928888042
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 151.23694065500723
+  }
+ },
+ "dqn-rebuild-all/huawei2025/val/boot-0": {
+  "main": {
+   "iqm_pct": 26.71019650929639,
+   "ci95": [
+    2.1168947399801072,
+    270.1255197647405
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 85.41515650812937,
+   "apps_skipped": 13,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 15.090120931318316,
+   "ci95": [
+    -1.3760202788129117,
+    39.17456765097217
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 38.76232443740093
+  },
+  "pooled per-app": {
+   "iqm_pct": 70.65577139222415,
+   "ci95": [
+    4.466789542066171,
+    161.9507554539197
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 134.1769847187067
+  }
+ },
+ "rppo-rebuild-all/huawei2025/val/boot-0": {
+  "main": {
+   "iqm_pct": 24.388377818803747,
+   "ci95": [
+    -5.672665847862259,
+    121.44089358473092
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 42.663943678795455,
+   "apps_skipped": 6,
+   "apps_compared": 63,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 6.075581875860022,
+   "ci95": [
+    -1.7408838881572344,
+    25.82077974741081
+   ],
+   "runs_better": 2,
+   "runs_compared": 9,
+   "worst_run_pct": 32.48333141853379
+  },
+  "pooled per-app": {
+   "iqm_pct": 99.24706115471713,
+   "ci95": [
+    8.637793363976675,
+    209.3652791456221
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 140.04556384926494
+  }
+ },
+ "ppo-rebuild-all2025/huawei2025/val/boot-3": {
+  "main": {
+   "iqm_pct": 15.459463565100496,
+   "ci95": [
+    -0.38820263499374025,
+    49.94857745956259
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 62.20965763149644,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 3.443112366466432,
+   "ci95": [
+    -6.371736095233291,
+    40.472720410614805
+   ],
+   "runs_better": 7,
+   "runs_compared": 15,
+   "worst_run_pct": 45.02080682836622
+  },
+  "pooled per-app": {
+   "iqm_pct": 93.88374395283647,
+   "ci95": [
+    11.186199582866138,
+    203.97402281186064
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 212.26023956095793
+  }
+ },
+ "ppo-rebuild-all2025-feedback/huawei2025/val/boot-3": {
+  "main": {
+   "iqm_pct": 9.35524210057237,
+   "ci95": [
+    -4.332366733192832,
+    38.23109100168472
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 51.76359479870945,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -0.8624730423757536,
+   "ci95": [
+    -10.30351599654046,
+    21.30024376618517
+   ],
+   "runs_better": 8,
+   "runs_compared": 15,
+   "worst_run_pct": 49.01609228369694
+  },
+  "pooled per-app": {
+   "iqm_pct": 87.5186889457533,
+   "ci95": [
+    13.151741883723172,
+    154.52827739184968
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 166.26161346882196
+  }
+ },
+ "ppo-tuned-16/huawei2025/val/boot-3": {
+  "main": {
+   "iqm_pct": 61.4570489187108,
+   "ci95": [
+    20.097626788327194,
+    148.72865171756817
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 159.8913437711585,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 17.967401687828996,
+   "ci95": [
+    5.661248079732368,
+    108.15502539055913
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 69.62860143911837
+  },
+  "pooled per-app": {
+   "iqm_pct": 159.28591388273105,
+   "ci95": [
+    38.27488605781256,
+    312.81200753254717
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 273.48355799632077
+  }
+ },
+ "ppo-tuned-16-all2025/huawei2025/val/boot-3": {
+  "main": {
+   "iqm_pct": 45.03104327689523,
+   "ci95": [
+    17.624451413174434,
+    120.8723298142047
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 133.26835901100273,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 17.940132493154213,
+   "ci95": [
+    -0.11183443352572034,
+    82.0157565155674
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 63.922913860657445
+  },
+  "pooled per-app": {
+   "iqm_pct": 156.45085056184203,
+   "ci95": [
+    22.703617037850407,
+    262.5802397441661
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 260.2459829360525
+  }
+ },
+ "dqn-rebuild-all/huawei2025/val/boot-3": {
+  "main": {
+   "iqm_pct": 42.908731626404645,
+   "ci95": [
+    11.452159509813324,
+    147.79721055771176
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 115.14920491798999,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 17.014370413441522,
+   "ci95": [
+    2.05055487688684,
+    83.66977528146131
+   ],
+   "runs_better": 3,
+   "runs_compared": 15,
+   "worst_run_pct": 62.29526190772299
+  },
+  "pooled per-app": {
+   "iqm_pct": 142.13673210960266,
+   "ci95": [
+    31.239639400805235,
+    236.65965439403928
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 253.50915062905943
+  }
+ },
+ "rppo-rebuild-all/huawei2025/val/boot-3": {
+  "main": {
+   "iqm_pct": 17.857085436522432,
+   "ci95": [
+    0.03664265134631287,
+    47.36540180679714
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 38.94426558665691,
+   "apps_skipped": 0,
+   "apps_compared": 63,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 3.539771601608193,
+   "ci95": [
+    -2.963044271579933,
+    28.76427158081889
+   ],
+   "runs_better": 2,
+   "runs_compared": 9,
+   "worst_run_pct": 39.11176471064775
+  },
+  "pooled per-app": {
+   "iqm_pct": 108.18407378585576,
+   "ci95": [
+    11.097853081072367,
+    265.2807160175739
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 225.7847741211159
+  }
+ },
+ "ppo-rebuild-all2025/huawei2025/val/boot-6": {
+  "main": {
+   "iqm_pct": 12.194006418816544,
+   "ci95": [
+    1.0965044144699472,
+    42.43233983061728
+   ],
+   "runs_better": 2,
+   "runs_compared": 15,
+   "worst_run_pct": 44.556050441911374,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 1.6337343307292922,
+   "ci95": [
+    -8.109318186139925,
+    39.125400547265876
+   ],
+   "runs_better": 8,
+   "runs_compared": 15,
+   "worst_run_pct": 42.118268154490735
+  },
+  "pooled per-app": {
+   "iqm_pct": 88.24671731560895,
+   "ci95": [
+    7.86558718124919,
+    179.40321529856715
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 210.5715468694117
+  }
+ },
+ "ppo-rebuild-all2025-feedback/huawei2025/val/boot-6": {
+  "main": {
+   "iqm_pct": 5.988815683274467,
+   "ci95": [
+    -4.941613008844607,
+    20.175886650951266
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 30.75333261970492,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": -1.0649949508099728,
+   "ci95": [
+    -13.022545968526254,
+    20.937018759546653
+   ],
+   "runs_better": 8,
+   "runs_compared": 15,
+   "worst_run_pct": 62.397088537626246
+  },
+  "pooled per-app": {
+   "iqm_pct": 76.3769990529915,
+   "ci95": [
+    5.428862472420062,
+    129.80980391433926
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 167.3322780594603
+  }
+ },
+ "ppo-tuned-16/huawei2025/val/boot-6": {
+  "main": {
+   "iqm_pct": 54.519060698943385,
+   "ci95": [
+    16.65924599494189,
+    144.33059674620876
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 112.69938448581524,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 17.803957550203716,
+   "ci95": [
+    3.271549426307246,
+    107.63606877801253
+   ],
+   "runs_better": 1,
+   "runs_compared": 15,
+   "worst_run_pct": 67.39230312761822
+  },
+  "pooled per-app": {
+   "iqm_pct": 146.2584366167767,
+   "ci95": [
+    28.733006830728005,
+    294.15906734927086
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 277.61608810558266
+  }
+ },
+ "ppo-tuned-16-all2025/huawei2025/val/boot-6": {
+  "main": {
+   "iqm_pct": 39.57363476683365,
+   "ci95": [
+    17.14263703208754,
+    125.97431039919071
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 118.58893240919505,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 19.552997865617503,
+   "ci95": [
+    1.8961408833493656,
+    82.24009539788445
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 59.64703555487403
+  },
+  "pooled per-app": {
+   "iqm_pct": 146.12184767086526,
+   "ci95": [
+    28.100285379400454,
+    245.29710145182133
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 240.69430772994207
+  }
+ },
+ "dqn-rebuild-all/huawei2025/val/boot-6": {
+  "main": {
+   "iqm_pct": 44.782905215310365,
+   "ci95": [
+    13.778555324096196,
+    155.26918663141723
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 209.32800651525181,
+   "apps_skipped": 0,
+   "apps_compared": 105,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 19.359926455157737,
+   "ci95": [
+    3.9375069044419595,
+    100.13257126745269
+   ],
+   "runs_better": 4,
+   "runs_compared": 15,
+   "worst_run_pct": 58.63294297883963
+  },
+  "pooled per-app": {
+   "iqm_pct": 150.52280783702108,
+   "ci95": [
+    34.354936891442975,
+    265.34244110493586
+   ],
+   "runs_better": 0,
+   "runs_compared": 15,
+   "worst_run_pct": 258.0435249164598
+  }
+ },
+ "rppo-rebuild-all/huawei2025/val/boot-6": {
+  "main": {
+   "iqm_pct": 17.121967352917387,
+   "ci95": [
+    1.2315925147172209,
+    38.123068192200414
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 25.05504804129761,
+   "apps_skipped": 0,
+   "apps_compared": 63,
+   "not_worse": false,
+   "passes": false
+  },
+  "pooled shared": {
+   "iqm_pct": 3.800902568140354,
+   "ci95": [
+    -2.3457804472336368,
+    29.740102795257677
+   ],
+   "runs_better": 3,
+   "runs_compared": 9,
+   "worst_run_pct": 46.805893112580236
+  },
+  "pooled per-app": {
+   "iqm_pct": 81.97491096217703,
+   "ci95": [
+    2.9245966479445085,
+    199.72543411716907
+   ],
+   "runs_better": 0,
+   "runs_compared": 9,
+   "worst_run_pct": 216.7144007037961
+  }
+ }
+}

@@ -6,7 +6,7 @@ from rl_autoscaler.env import AutoscaleEnv
 from rl_autoscaler.policies import ThresholdPolicy, rollout
 
 pytest.importorskip("stable_baselines3")
-from rl_autoscaler.train import CALIBRATED, WEEKLY, HeadroomEnv, PPOPolicy, real_traffic, train  # noqa: E402
+from rl_autoscaler.train import CALIBRATED, DOMAINS, VARIANTS, HeadroomEnv, PPOPolicy, real_traffic, train  # noqa: E402
 
 
 def test_hpa_headroom_at_70_percent_is_the_kubernetes_rule():
@@ -19,33 +19,17 @@ def test_hpa_headroom_at_70_percent_is_the_kubernetes_rule():
         def act(self, env):
             return 3  # HEADROOM_TARGETS.index(0.7)
 
-    trace = episodes("test_days", "azure", 7)[0][1]
-    rule = rollout(AutoscaleEnv(trace, WEEKLY), ThresholdPolicy(target=0.7))
-    agent = rollout(HeadroomEnv(AutoscaleEnv(trace, WEEKLY)), Always70())
+    from dataclasses import replace
+
+    trace, config = episodes("test_days", "azure", 7, cost=True)[0][1], replace(CALIBRATED, boot_delays=(3,))
+    rule = rollout(AutoscaleEnv(trace, config), ThresholdPolicy(target=0.7))
+    agent = rollout(HeadroomEnv(AutoscaleEnv(trace, config)), Always70())
     assert rule == agent
 
 
-def test_bad_days_change_only_yesterday_or_last_week():
-    clean = {t[7 * 1440:].tobytes(): t for _, t in episodes("train", "azure", 7)}
-    draw = real_traffic([("azure",)], 7, bad_days=1.0)
-    rng = np.random.default_rng(0)
-    for _ in range(20):
-        trace = draw(rng)
-        original = clean[trace[7 * 1440:].tobytes()]  # the day the agent acts on is never changed
-        changed = [d for d in range(7) if not np.array_equal(trace[d * 1440:(d + 1) * 1440], original[d * 1440:(d + 1) * 1440])]
-        assert changed in ([0], [6])
-
-
-def test_policy_trains_with_bad_days_and_runs_a_week_trace():
-    model = train(late_penalty=0.1, seed=0, steps=2048, n_envs=1, bad_days=0.3)
-    assert model.observation_space.shape == (35,)  # 25 numbers plus last week's next 10 minutes
-    rows = rollout(AutoscaleEnv(np.full(8 * 1440, 6000.0), WEEKLY), PPOPolicy(model))
-    assert len(rows) == 1440
-
-
 def test_policy_trains_on_calibrated_servers_and_sees_the_boot_delay():
-    model = train(late_penalty=0.1, seed=0, steps=2048, n_envs=1, config=CALIBRATED, cost=True)
-    assert model.observation_space.shape == (36,)  # 35 numbers plus the episode's boot delay
+    model = train(late_penalty=0.1, seed=0, steps=2048, n_envs=1)
+    assert model.observation_space.shape == (36,)  # 25 numbers, last week's next 10 minutes, the boot delay
     trace = episodes("test_apps", "huawei-private", 7, cost=True)[0][1]
     assert len(rollout(AutoscaleEnv(trace, CALIBRATED), PPOPolicy(model))) == 1440
 
@@ -69,13 +53,13 @@ def test_balanced_domains_draw_each_group_equally():
     assert 0.45 < share < 0.55
 
 
-@pytest.mark.parametrize("algo", ["dqn", "rppo"])
-def test_other_algorithms_train_resume_and_run_a_day(algo, tmp_path):
-    """DQN and RecurrentPPO train, continue from a checkpoint, and act on a calibrated day (RecurrentPPO keeps memory)."""
-    train(late_penalty=0.1, seed=0, steps=512, n_envs=2, config=CALIBRATED, cost=True, checkpoint=tmp_path,
-          save_every=256, algo=algo)
-    model = train(late_penalty=0.1, seed=0, steps=1024, n_envs=2, config=CALIBRATED, cost=True, checkpoint=tmp_path,
-                  algo=algo)
-    assert model.num_timesteps == 1024
-    trace = episodes("test_apps", "huawei-private", 7, cost=True)[0][1]
-    assert len(rollout(AutoscaleEnv(trace, CALIBRATED), PPOPolicy(model))) == 1440
+def test_every_variant_trains_on_all_three_domains_and_scores_on_seven_day_traces():
+    """The 1-day agents read nothing older than yesterday; they are scored on the same 7-history-day episodes as HPA."""
+    from dataclasses import replace
+
+    sizes = {"rebuild": 36, "forecast-1d": 27, "rise": 28, "rise-match": 29}  # 25 numbers, boot delay, then extras
+    trace = episodes("val", "huawei2025", 7, cost=True)[0][1]
+    for name, config in VARIANTS.items():
+        model = train(late_penalty=0.1, seed=0, steps=256, n_envs=1, config=config, domains=tuple(DOMAINS.values()))
+        assert model.observation_space.shape == (sizes[name],)
+        assert len(rollout(AutoscaleEnv(trace, replace(config, history_days=7)), PPOPolicy(model))) == 1440

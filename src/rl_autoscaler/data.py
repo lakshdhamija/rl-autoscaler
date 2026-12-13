@@ -3,7 +3,6 @@
 azure:          busy HTTP apps from the Azure Functions 2019 trace, 14 days (scripts/prepare_azure.py)
 huawei-public:  busy functions from the Huawei Public Cloud 2023 trace, 26 days (scripts/prepare_huawei.py)
 huawei-private: busy functions from the Huawei Private Cloud 2023 trace, 33 days (scripts/prepare_huawei.py)
-nasa, clarknet:  test only (NEW_DOMAINS): NASA and ClarkNet web servers, 1995 (scripts/prepare_new_domains.py)
 huawei-private-cost: request cost per minute of the huawei-private functions (scripts/prepare_huawei_cost.py)
 huawei2025:     busy functions from the Huawei Public time series 2025, regions 1-5, 31 days, with their own
                 request cost (huawei2025-cost) (scripts/prepare_huawei2025.py)
@@ -19,11 +18,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2] / "data"
 DATASETS = {"azure": "azure2019_http_apps", "huawei-public": "huawei2023_public", "huawei-private": "huawei2023_private",
-            "nasa": "nasa1995_http", "clarknet": "clarknet1995_http", "huawei-private-cost": "huawei2023_private_cost",
+            "huawei-private-cost": "huawei2023_private_cost",
             "huawei2025": "huawei2025", "huawei2025-cost": "huawei2025_cost"}
 OWN_COST = {"huawei-private": "huawei-private-cost", "huawei2025": "huawei2025-cost"}  # traces with their own cost
 HUAWEI = ("huawei-public", "huawei-private")
-NEW_DOMAINS = ("nasa", "clarknet")  # never trained on
 P99_TARGET = 14_700.0  # busiest 1% of minutes need ~35 of 50 servers at 70% utilization; bursts go higher
 
 

@@ -25,8 +25,10 @@ class ClusterConfig:
     yesterday_window: int = 10          # minutes of yesterday's load from this time on (0 = off); needs a 2-day trace
     lastweek_window: int = 0            # minutes of last week's load from this time on (0 = off); needs history_days = 7
     history_days: int = 1               # days at the start of the trace that are history only (1 or 7)
-    feedback_window: int = 0            # if set, the agent also sees its late share and spare capacity over the last
-                                        # this many minutes, as latency and CPU dashboards show them (0 = off)
+    forecast: bool = False              # the agent also sees a forecast from yesterday (_forecast); needs a 2-day trace
+    rise: bool = False                  # the agent also sees that forecast over the last 10 minutes' mean load (_rise)
+    match_window: int = 0               # if set, the agent also sees how far today's last this many minutes were from
+                                        # yesterday's same minutes (_mismatch), so it can tell when yesterday is a guide
 
 
 class AutoscaleEnv(gym.Env):
@@ -57,7 +59,10 @@ class AutoscaleEnv(gym.Env):
         # What the agent sees: 25 numbers by default, built in _obs() below.
         if c.lastweek_window and c.history_days < 7:
             raise ValueError("lastweek_window > 0 needs history_days = 7")
-        size = c.window + c.yesterday_window + c.lastweek_window + 5 + bool(c.boot_delays) + 2 * bool(c.feedback_window)
+        if (c.forecast or c.rise or c.match_window) and not (c.yesterday_window or c.lastweek_window):
+            raise ValueError("forecast needs the history days: set yesterday_window or lastweek_window")
+        size = (c.window + c.yesterday_window + c.lastweek_window + 5 + bool(c.boot_delays) + c.forecast + c.rise
+                + bool(c.match_window))
         self.observation_space = gym.spaces.Box(-1.0, np.inf, shape=(size,), dtype=np.float32)
 
     def reset(self, *, seed=None, options=None):
@@ -82,7 +87,6 @@ class AutoscaleEnv(gym.Env):
         # Load of the last `window` minutes. Without history, assume the first minute's level (warm start).
         past = self.load[max(self.t - c.window, 0):self.t]
         self.history = deque(past if len(past) == c.window else [self.load[0]] * c.window, maxlen=c.window)
-        self.recent = deque(maxlen=c.feedback_window or 1)  # (late, requests, spare work, capacity) per minute
         return self._obs(), self._info(0.0, 0.0, 0.0, 0.0, 0.0)
 
     def step(self, action):
@@ -117,7 +121,6 @@ class AutoscaleEnv(gym.Env):
         # 7. Move the clock one minute.
         self.booting = [m - 1 for m in self.booting]
         self.history.append(arrivals)
-        self.recent.append((late, self.requests[self.t], capacity - served_old - served_new, capacity))
         self.t += 1
         truncated = self.t >= len(self.load)  # the trace has ended; the episode stops
         info = self._info(self.requests[self.t - 1], (served_old + served_new) / per_request, late, dropped, cost)
@@ -154,16 +157,35 @@ class AutoscaleEnv(gym.Env):
              math.sin(angle),                      # time of day as a point on a circle,
              math.cos(angle),                      # so 23:59 and 00:00 are close together
              *([self.boot_delay / 10] if c.boot_delays else []),  # this episode's boot delay, when it varies
-             *(self._feedback() if c.feedback_window else [])],
+             *([min(self._forecast() / full, 2.0)] if c.forecast else []),  # capped: past 2x every server, no action differs
+             *([self._rise()] if c.rise else []),
+             *([self._mismatch()] if c.match_window else [])],
             dtype=np.float32,
         )
 
-    def _feedback(self):
-        """Late share (x10, so 5% reads 0.5) and spare capacity share over the last feedback_window minutes."""
-        if not self.recent:
-            return [0.0, 0.0]
-        late, requests, spare, capacity = (sum(x) for x in zip(*self.recent))
-        return [10 * late / max(requests, 1.0), spare / max(capacity, 1.0)]
+    def _forecast(self):
+        """The load the servers started now will meet if today repeats yesterday: the busiest of yesterday's next
+        boot_delay + 1 minutes, times how busy the last minutes are compared with the same minutes yesterday."""
+        y = self.t - 1440
+        before = self.load[max(y - len(self.history), 0):y]
+        level = np.mean(self.history) / before.mean() if before.size and before.mean() > 0 else 1.0
+        return float(self.load[y:y + self.boot_delay + 1].max()) * level
+
+    def _rise(self):
+        """The forecast over the mean load of the last 10 minutes: 2 means yesterday says the load is about to double.
+        It reads the same for a small app and a large one, and maps straight to a target (70% now, 35% for a doubling).
+        Capped at 5; a near-empty last 10 minutes counts as 1 work unit per minute."""
+        return min(self._forecast() / max(np.mean(self.history), 1.0), 5.0)
+
+    def _mismatch(self):
+        """How far today's last match_window minutes were from yesterday's same minutes, each scaled to sum to 1, so a
+        busier or quieter day still matches: 0 when today repeats yesterday's shape, up to 2 when they share nothing.
+        1 before there is any overlap (the first minute after the history days)."""
+        start = max(self.t - self.config.match_window, 1440)
+        today, yesterday = self.load[start:self.t], self.load[start - 1440:self.t - 1440]
+        if not today.size or today.sum() <= 0 or yesterday.sum() <= 0:
+            return 1.0
+        return float(np.abs(today / today.sum() - yesterday / yesterday.sum()).sum())
 
     def _info(self, load, served, late, dropped, cost):
         """Raw numbers for this minute, for plots and metrics. The agent does not see these."""

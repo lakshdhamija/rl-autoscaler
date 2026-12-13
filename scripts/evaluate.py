@@ -1,15 +1,24 @@
 """Trained agents against HPA at the same cost, with 95% confidence ranges, on the validation sets (default) or,
 once at the end, on the test sets.
 
-Two HPA references, each taken at a run's own cost (linear between points, frontier.rule_late_at):
-  shared target   one target for every app, 40% to 90%, as in the earlier results
+HPA runs at every target from 20% to 95% in steps of 1%, so the straight lines between targets
+(rule_late_at) barely flatter the agent.
+
+Main score (the pass criteria use it): each app is compared with HPA on that app alone, at the app's own cost; the
+median over apps gives one number per run, so a few large apps cannot decide it. An app is skipped when its cost
+is outside HPA's range or HPA has no late requests there.
+Two pooled scores, all apps added up and compared at a run's total cost, are reported next to it:
+  shared target   one target for every app
   per-app target  each app gets the target that is best on its own earlier days for a given late penalty, as an
                   operator would tune it; sweeping the penalty gives the curve. An agent that beats the shared
                   target but not this one is only setting HPA's level per app, not timing its spare servers.
-Confidence: the apps are resampled with replacement 1,000 times. In each sample every run is compared with HPA
-at its cost, and the runs are summarised by their interquartile mean (IQM, the mean of the middle half; Agarwal
-et al., Deep Reinforcement Learning at the Edge of the Statistical Precipice, NeurIPS 2021). The range is the
-middle 95% of the samples; a range entirely below 0 means fewer late requests than HPA.
+Confidence: the apps and the runs are resampled with replacement 1,000 times, and in each sample the runs are
+summarised by their interquartile mean (IQM, the mean of the middle half; Agarwal et al., Deep Reinforcement
+Learning at the Edge of the Statistical Precipice, NeurIPS 2021). The range is the middle 95% of the samples; a
+range entirely below 0 means fewer late requests than HPA.
+Criteria (README, fixed before retraining): pass = main score below 0 with its whole range below 0, at least 80% of
+runs better (12 of 15), and no run more than 10% worse (Huawei 2023); not worse = main score at or below 0 and no
+run more than 10% worse (Azure, Huawei 2025).
 
   python scripts/evaluate.py results/ppo-rebuild-all [more folders]       validation sets
   python scripts/evaluate.py --test results/ppo-rebuild-all [...]         test sets, from the *.test.json files
@@ -27,7 +36,6 @@ from pathlib import Path
 
 import numpy as np
 
-from frontier import TARGETS, rule_late_at
 from rl_autoscaler.data import HUAWEI, load, request_cost, scale
 from rl_autoscaler.env import AutoscaleEnv
 from rl_autoscaler.policies import ThresholdPolicy, rollout
@@ -37,8 +45,22 @@ DATA = {"azure": ("azure",), "huawei": HUAWEI, "huawei2025": ("huawei2025",)}
 VAL_PANELS = ("azure/val", "huawei/val", "huawei2025/val")
 TEST_PANELS = ("azure/test_days", "azure/test_apps", "huawei/test_days", "huawei/test_apps",
                "huawei2025/test_days", "huawei2025/test_apps")
+TARGETS = tuple(round(0.2 + 0.01 * i, 2) for i in range(76))  # HPA's targets, 20% to 95%
 PENALTIES = (0.0, *np.geomspace(1e-4, 1e3, 36))  # per-app HPA: late penalties to sweep
 SAMPLES = 1000
+
+
+def rule_late_at(cost, curves):
+    """Late % of the best rule at this cost: the lower envelope of the rules' cost-late curves (linear between
+    targets). None when the cost is outside every curve's range."""
+    best = None
+    for points in curves:
+        pts = sorted((p["cost_per_day"], p["late_pct"]) for p in points)
+        for (c0, l0), (c1, l1) in zip(pts, pts[1:]):
+            if c0 <= cost <= c1:
+                late = l0 + (l1 - l0) * (cost - c0) / (c1 - c0)
+                best = late if best is None else min(best, late)
+    return best
 
 
 def config(boot):
@@ -74,45 +96,65 @@ def hpa_tune(job):
 
 def per_app_choice(tune, penalty):
     """For each app, the target with the lowest cost + penalty x late on its own earlier days."""
-    apps = tune[TARGETS[0]]
-    return {a: min(TARGETS, key=lambda t: tune[t][a][0] + penalty * tune[t][a][1]) for a in apps}
+    targets = sorted(tune)
+    return {a: min(targets, key=lambda t: tune[t][a][0] + penalty * tune[t][a][1]) for a in tune[targets[0]]}
 
 
 def iqm(values):
     v = np.sort(np.asarray(values, dtype=float))
+    v = v[~np.isnan(v)]
     k = len(v) // 4
-    return float(v[k:len(v) - k].mean())
+    return float(v[k:len(v) - k].mean()) if len(v) else np.nan
+
+
+def point(totals):
+    """[cost, late, dropped, requests, days] -> cost per day and late %."""
+    return {"cost_per_day": totals[0] / totals[4], "late_pct": 100 * totals[1] / totals[3]}
+
+
+def change(p, curve):
+    """Late % of point p vs HPA's curve at p's cost (%); NaN when the cost is outside the curve or HPA has no late
+    requests there."""
+    late = rule_late_at(p["cost_per_day"], [curve])
+    return 100 * (p["late_pct"] / late - 1) if late else np.nan
+
+
+def summary(table, rng):
+    """table: runs x samples of per-run scores, column 0 on all apps. IQM over runs, and its 95% range over samples
+    that also resample the runs."""
+    runs = len(table)
+    stats = [iqm(table[rng.integers(runs, size=runs), s]) for s in range(1, table.shape[1])]
+    lo, hi = np.nanpercentile(stats, [2.5, 97.5])
+    full = table[:, 0]
+    return {"iqm_pct": iqm(full), "ci95": [float(lo), float(hi)], "runs_better": int((full < 0).sum()),
+            "runs_compared": int((~np.isnan(full)).sum()), "worst_run_pct": float(np.nanmax(full)) if (~np.isnan(full)).any() else np.nan}
 
 
 def compare(runs, shared, tuned, apps, rng):
-    """IQM over runs of late requests vs HPA at the same cost (%), on all apps and on resampled apps."""
+    """Late requests vs HPA at the same cost (%): the main per-app score and the two pooled scores."""
     def arrays(per_app):
         return np.array([per_app[a] for a in apps], dtype=float)  # apps x [cost, late, dropped, requests, days]
 
-    def point(totals):
-        return {"cost_per_day": totals[0] / totals[4], "late_pct": 100 * totals[1] / totals[3]}
-
     run_arr = [arrays(r) for r in runs]
-    curves = {"shared": [arrays(shared[t]) for t in TARGETS], "per-app": [arrays(t) for t in tuned]}
-    weights = [np.ones(len(apps))] + [np.bincount(rng.integers(len(apps), size=len(apps)), minlength=len(apps))
-                                      for _ in range(SAMPLES)]
-    out = {}
+    picks = [np.arange(len(apps))] + [rng.integers(len(apps), size=len(apps)) for _ in range(SAMPLES)]
+    curves = {"shared": [arrays(shared[t]) for t in sorted(shared)], "per-app": [arrays(t) for t in tuned]}
+
+    # main: runs x apps, each app against HPA on that app alone; a sample's score per run is the median over its apps
+    per_app = np.array([[change(point(r[i]), [point(c[i]) for c in curves["shared"]]) for i in range(len(apps))]
+                        for r in run_arr])
+    with np.errstate(all="ignore"):  # a run whose sampled apps are all skipped gives NaN, which iqm drops
+        main = np.array([[np.nanmedian(row[p]) if not np.isnan(row[p]).all() else np.nan for p in picks]
+                         for row in per_app])
+    out = {"main": summary(main, rng) | {"apps_skipped": int(np.isnan(per_app).sum()), "apps_compared": per_app.size}}
+    m = out["main"]
+    m["not_worse"] = bool(m["iqm_pct"] <= 0 and m["worst_run_pct"] <= 10)  # Azure and Huawei 2025 (README)
+    m["passes"] = bool(m["not_worse"] and m["iqm_pct"] < 0 and m["ci95"][1] < 0 and m["runs_better"] >= 0.8 * len(runs))
+
+    # pooled: all sampled apps added up, compared at the run's total cost
     for name, curve in curves.items():
-        stats, better = [], None
-        for w in weights:
-            ref = [point(w @ c) for c in curve]
-            vs = []
-            for r in run_arr:
-                p = point(w @ r)
-                late = rule_late_at(p["cost_per_day"], [ref])
-                if late:  # None: cost outside HPA's range; 0: no late requests to compare with
-                    vs.append(100 * (p["late_pct"] / late - 1))
-            if better is None:
-                better = (int(sum(v < 0 for v in vs)), len(vs))
-            stats.append(iqm(vs) if vs else np.nan)
-        lo, hi = np.nanpercentile(stats[1:], [2.5, 97.5])
-        out[name] = {"iqm_pct": stats[0], "ci95": [float(lo), float(hi)], "runs_better": better[0],
-                     "runs_compared": better[1]}
+        weights = [np.bincount(p, minlength=len(apps)) for p in picks]
+        pooled = np.array([[change(point(w @ r), [point(w @ c) for c in curve]) for w in weights] for r in run_arr])
+        out[f"pooled {name}"] = summary(pooled, rng)
     return out
 
 
@@ -166,12 +208,17 @@ def main():
                 key = f"{panel}/boot-{b}"
                 res = compare([r[key]["apps"] for r in group], shared, tuned, apps, rng)
                 out[f"{folder.name}/{key}"] = res
-                print(f"  {folder.name:22}" + "".join(
-                    f" | vs {k} target: {v['iqm_pct']:+5.1f}% [{v['ci95'][0]:+.1f}, {v['ci95'][1]:+.1f}],"
-                    f" {v['runs_better']}/{v['runs_compared']} runs better" for k, v in res.items()))
-    name = "test" if args.test else "val"
-    Path(f"results/evaluate-{name}.json").write_text(json.dumps(out, indent=1))
-    print(f"\nsaved results/evaluate-{name}.json")
+                m = res["main"]
+                print(f"  {folder.name:22} main {m['iqm_pct']:+5.1f}% [{m['ci95'][0]:+.1f}, {m['ci95'][1]:+.1f}],"
+                      f" {m['runs_better']}/{m['runs_compared']} runs better, worst {m['worst_run_pct']:+.1f}%,"
+                      f" {m['apps_skipped']}/{m['apps_compared']} app scores skipped -> {'PASS' if m['passes'] else 'not worse' if m['not_worse'] else 'fail'}")
+                print(f"  {'':22}" + "".join(
+                    f" | {k}: {v['iqm_pct']:+5.1f}% [{v['ci95'][0]:+.1f}, {v['ci95'][1]:+.1f}],"
+                    f" {v['runs_better']}/{v['runs_compared']}" for k, v in res.items() if k != "main"))
+    # one file per set of folders, so scoring other folders does not overwrite these results
+    path = Path(f"results/evaluate-{'test' if args.test else 'val'}-{'+'.join(f.name for f in args.folders)}.json")
+    path.write_text(json.dumps(out, indent=1))
+    print(f"\nsaved {path}")
 
 
 if __name__ == "__main__":
