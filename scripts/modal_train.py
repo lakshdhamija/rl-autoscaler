@@ -9,6 +9,13 @@ Usage: modal run --detach scripts/modal_train.py --variant rise --train-on all20
 --train-on: all (Azure and Huawei 2023), all2025 (also Huawei 2025), azure or huawei; each domain drawn equally often.
 Results go to results/ppo-{variant}-{train_on}/; --smoke: short runs to test the setup, kept out of results.
 --score FOLDER --panels huawei2025/val: score the saved models of a folder on more validation sets ({name}.more.json).
+--finetune FOLDER --variant forecast-1d: for every saved model of a folder and every validation app, fine-tune a
+copy on that app's days 2-7 (FINETUNE_STEPS steps), then score it on that app's days 8 onward, the days every agent
+is scored on. Results go to results/{FOLDER}-finetuned/, one file per model, in the format scripts/evaluate.py reads.
+The variant must read nothing older than yesterday: Azure's validation apps have days 1-10 only, so an agent that
+reads last week would have no earlier days to fine-tune on.
+--more FOLDER --variant forecast-1d: the check for --finetune: the same extra steps, on the training apps the model
+was trained on (Azure and Huawei 2023) instead of one app. Results go to results/{FOLDER}-more/.
 --final FOLDER: score the saved models of a folder once on the test sets (*.test.json next to them), and log it in
 results/test-log.tsv. Then: python scripts/evaluate.py --test results/FOLDER
 Runs save to the Modal volume rl-autoscaler-results, so they finish even if this laptop disconnects, and save their
@@ -29,6 +36,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PENALTIES = (0.01, 0.03, 0.1, 0.3, 1.0)
 SEEDS = (0, 1, 2)
 STEPS = 3_000_000
+FINETUNE_STEPS = 300_000  # about 35 passes over one app's 6 earlier days
+FIRST_SCORED_DAY = 8  # agents are scored from day 8, after 7 history days; a fine-tuned copy trains on the days before
 TRAIN_ON = {"all": ("azure", "huawei"), "all2025": ("azure", "huawei", "huawei2025"), "azure": ("azure",),
             "huawei": ("huawei",)}
 VAL_SETS = {"azure": ("azure",), "huawei": ("huawei-public", "huawei-private"), "huawei2025": ("huawei2025",)}
@@ -115,6 +124,55 @@ def score_one(folder: str, name: str, panels: list):
     return name
 
 
+@app.function(cpu=1, timeout=60 * 60, retries=2, max_containers=200, volumes={"/results": volume})  # free plan: 250 at once
+def finetune_one(folder: str, variant: str, name: str, val_set: str, dataset: str, app_id: str):
+    """Fine-tune one saved model on one validation app's earlier days and score it on that app at boot delays 0, 3
+    and 6. Each finished copy is saved on the volume, so a relaunch skips it (the volume is the checkpoint)."""
+    from rl_autoscaler.data import episodes
+    from rl_autoscaler.train import VARIANTS, PPOPolicy, app_name, finetune, score
+
+    part = Path(f"/results/{folder}-finetuned/parts/{name}__{app_id}.json")
+    volume.reload()
+    if part.exists():
+        return json.loads(part.read_text())
+    meta, model = load_model(folder, name)
+    config = VARIANTS[variant]
+    days = [t for n, t in episodes("val", dataset, config.history_days, cost=True)
+            if app_name(n) == app_id and int(n.rsplit(" ", 1)[1]) < FIRST_SCORED_DAY]
+    model = finetune(model, days, meta["penalty"], meta["seed"], FINETUNE_STEPS, config)
+    result = {"name": name, "app": app_id, "val_set": val_set, "train_days": len(days),
+              **{f"{val_set}/val/boot-{b}": score(lambda: PPOPolicy(model), "val", dataset, scoring(variant, b),
+                                                  cost=True, apps={app_id})["apps"][app_id] for b in (0, 3, 6)}}
+    part.parent.mkdir(parents=True, exist_ok=True)
+    part.write_text(json.dumps(result))
+    volume.commit()
+    return result
+
+
+@app.function(cpu=1, timeout=60 * 60, retries=2, volumes={"/results": volume})
+def more_one(folder: str, variant: str, name: str):
+    """The check for finetune_one: FINETUNE_STEPS more steps on the training apps (not one app), scored on every
+    validation app, so a gain from fine-tuning can be told apart from a gain from training longer."""
+    from rl_autoscaler.train import DOMAINS, VARIANTS, PPOPolicy, finetune, real_traffic, score
+
+    out = Path(f"/results/{folder}-more/{name}.json")
+    volume.reload()
+    if out.exists():
+        return json.loads(out.read_text())
+    meta, model = load_model(folder, name)
+    config = VARIANTS[variant]
+    traffic = real_traffic(tuple(DOMAINS[d] for d in TRAIN_ON["all"]), config.history_days, cost=True)
+    model = finetune(model, traffic, meta["penalty"], meta["seed"], FINETUNE_STEPS, config)
+    result = {"variant": variant, "base": folder, "more_steps": FINETUNE_STEPS, "penalty": meta["penalty"],
+              "seed": meta["seed"],
+              **{f"{v}/val/boot-{b}": score(lambda: PPOPolicy(model), "val", data, scoring(variant, b), cost=True)
+                 for b in (0, 3, 6) for v, data in VAL_SETS.items()}}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=1))
+    volume.commit()
+    return result
+
+
 @app.function(cpu=2, timeout=90 * 60, retries=2, volumes={"/results": volume})
 def test_one(folder: str, name: str):
     """The final test: one saved model on the test sets at boot delays 0, 3 and 6."""
@@ -131,7 +189,44 @@ def test_one(folder: str, name: str):
 
 @app.local_entrypoint()
 def main(variant: str = "", train_on: str = "all", smoke: bool = False, penalties: str = "", final: str = "",
-         score: str = "", panels: str = "huawei2025/val"):
+         score: str = "", panels: str = "huawei2025/val", finetune: str = "", more: str = ""):
+    if more:
+        names = sorted(e.path.rsplit("/", 1)[-1][:-4] for e in volume.listdir(more) if e.path.endswith(".zip"))
+        out = ROOT / "results" / f"{more}-more"
+        out.mkdir(parents=True, exist_ok=True)
+        for name, r in zip(names, more_one.starmap([(more, variant, n) for n in names], return_exceptions=True)):
+            if isinstance(r, Exception):
+                print(f"FAILED: {name} {r!r}")
+            else:
+                (out / f"{name}.json").write_text(json.dumps(r, indent=1))
+        print(f"saved {out}")
+        return
+    if finetune:
+        from rl_autoscaler.data import load
+        from rl_autoscaler.train import VARIANTS
+
+        assert VARIANTS[variant].history_days == 1, "fine-tuning needs a variant that reads only yesterday"
+        names = sorted(e.path.rsplit("/", 1)[-1][:-4] for e in volume.listdir(finetune) if e.path.endswith(".zip"))
+        apps = [(v, d, a) for v, sets in VAL_SETS.items() for d in sets for a in load(d)[1]["val_apps"]]
+        jobs = [(finetune, variant, n, v, d, a) for n in names for v, d, a in apps]
+        print(f"{len(names)} models x {len(apps)} apps = {len(jobs)} fine-tuned copies")
+        parts = [p for p in finetune_one.starmap(jobs, return_exceptions=True) if not isinstance(p, Exception)]
+        print(f"{len(parts)} of {len(jobs)} done")
+        out = ROOT / "results" / f"{finetune}-finetuned"
+        out.mkdir(parents=True, exist_ok=True)
+        for n in names:  # one file per model, as scripts/evaluate.py reads it
+            mine = [p for p in parts if p["name"] == n]
+            result = {"variant": variant, "base": finetune, "finetune_steps": FINETUNE_STEPS,
+                      **json.loads((ROOT / "results" / finetune / f"{n}.json").read_text()) | {"steps": STEPS}}
+            result = {k: v for k, v in result.items() if "/" not in k}
+            for key in sorted({k for p in mine for k in p if "/boot-" in k}):
+                per_app = {p["app"]: p[key] for p in mine if key in p}
+                cost, late, dropped, load_, days = (sum(x) for x in zip(*per_app.values()))
+                result[key] = {"cost_per_day": cost / days, "late_pct": 100 * late / load_,
+                               "dropped_pct": 100 * dropped / load_, "apps": per_app}
+            (out / f"{n}.json").write_text(json.dumps(result, indent=1))
+        print(f"saved {out}")
+        return
     if score:
         names = sorted(e.path.rsplit("/", 1)[-1][:-4] for e in volume.listdir(score) if e.path.endswith(".zip"))
         for name in score_one.starmap([(score, n, panels.split(",")) for n in names], return_exceptions=True):

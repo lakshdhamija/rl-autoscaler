@@ -127,7 +127,8 @@ def summary(table, rng):
     lo, hi = np.nanpercentile(stats, [2.5, 97.5])
     full = table[:, 0]
     return {"iqm_pct": iqm(full), "ci95": [float(lo), float(hi)], "runs_better": int((full < 0).sum()),
-            "runs_compared": int((~np.isnan(full)).sum()), "worst_run_pct": float(np.nanmax(full)) if (~np.isnan(full)).any() else np.nan}
+            "runs_compared": int((~np.isnan(full)).sum()), "worst_run_pct": float(np.nanmax(full)) if (~np.isnan(full)).any() else np.nan,
+            "per_run": [float(x) for x in full]}
 
 
 def compare(runs, shared, tuned, apps, rng):

@@ -6,7 +6,7 @@ from rl_autoscaler.env import AutoscaleEnv
 from rl_autoscaler.policies import ThresholdPolicy, rollout
 
 pytest.importorskip("stable_baselines3")
-from rl_autoscaler.train import CALIBRATED, DOMAINS, VARIANTS, HeadroomEnv, PPOPolicy, real_traffic, train  # noqa: E402
+from rl_autoscaler.train import CALIBRATED, DOMAINS, VARIANTS, HeadroomEnv, PPOPolicy, app_name, finetune, real_traffic, score, train  # noqa: E402
 
 
 def test_hpa_headroom_at_70_percent_is_the_kubernetes_rule():
@@ -63,3 +63,20 @@ def test_every_variant_trains_on_all_three_domains_and_scores_on_seven_day_trace
         model = train(late_penalty=0.1, seed=0, steps=256, n_envs=1, config=config, domains=tuple(DOMAINS.values()))
         assert model.observation_space.shape == (sizes[name],)
         assert len(rollout(AutoscaleEnv(trace, replace(config, history_days=7)), PPOPolicy(model))) == 1440
+
+
+def test_finetuning_trains_on_one_apps_earlier_days_and_scores_only_that_app():
+    """A copy of an agent keeps training on one validation app's days before day 8, then is scored on that app alone."""
+    config = VARIANTS["forecast-1d"]
+    model = train(late_penalty=0.1, seed=0, steps=2048, n_envs=1, config=config)
+    first = episodes("val", "azure", 1, cost=True)[0][0]
+    app = app_name(first)
+    days = [t for n, t in episodes("val", "azure", 1, cost=True) if app_name(n) == app and int(n.rsplit(" ", 1)[1]) < 8]
+    assert len(days) == 6  # days 2-7, each with the day before as history
+    model = finetune(model, days, late_penalty=0.1, seed=0, steps=2048, config=config, n_envs=1)
+    assert model.num_timesteps == 2048
+    from dataclasses import replace
+
+    s = score(lambda: PPOPolicy(model), "val", "azure", replace(config, boot_delays=(3,), history_days=7), cost=True,
+              apps={app})
+    assert list(s["apps"]) == [app] and s["apps"][app][4] == 3  # days 8-10 only

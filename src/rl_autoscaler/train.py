@@ -122,12 +122,30 @@ def train(late_penalty, seed, steps, n_envs=8, config=CALIBRATED, cost=True, che
     return model
 
 
-def score(make_policy, split, dataset="azure", config=None, cost=False):
+def finetune(model, traces, late_penalty, seed, steps, config, n_envs=8):
+    """Keep training a trained agent on one app's own earlier days (traces: (requests, request cost) pairs, or a
+    function rng -> one such pair), as an operator would before running it on that app. Same PPO settings as the shared run; the reward scale is learned
+    again from these days, since the shared run does not save it."""
+    import torch
+    from stable_baselines3.common.env_util import make_vec_env
+    from stable_baselines3.common.vec_env import VecNormalize
+
+    torch.set_num_threads(1)
+    config = replace(config, late_penalty=late_penalty)
+    days = traces if callable(traces) else lambda rng: traces[rng.integers(len(traces))]  # a draw function, or a list
+    venv = make_vec_env(lambda: HeadroomEnv(AutoscaleEnv(days, config)), n_envs=n_envs, seed=seed)
+    model.set_env(VecNormalize(venv, norm_obs=False, norm_reward=True))
+    model.set_random_seed(seed)
+    model.learn(total_timesteps=steps)
+    return model
+
+
+def score(make_policy, split, dataset="azure", config=None, cost=False, apps=None):
     """Run a policy on every episode of a split. Returns server-minutes per day and late/dropped %, and per app
     [server-minutes, late, dropped, requests, days], so results can be resampled by app (scripts/evaluate.py).
-    cost: traces carry their real request cost (data.episodes)."""
+    cost: traces carry their real request cost (data.episodes). apps: only these apps' episodes."""
     config = config or ClusterConfig()
-    traces = episodes(split, dataset, config.history_days, cost)
+    traces = [t for t in episodes(split, dataset, config.history_days, cost) if apps is None or app_name(t[0]) in apps]
     apps = {}
     for name, trace in traces:
         rows = rollout(AutoscaleEnv(trace, config), make_policy())
